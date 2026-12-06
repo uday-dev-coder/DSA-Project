@@ -1,0 +1,2105 @@
+[
+  {
+    "locationId": "university_entrance",
+    "officialName": "University Main Entrance (Main Gate)",
+    "alternativeNames": [
+      "Main Gate",
+      "Entrance",
+      "University Entrance",
+      "Gate 1"
+    ],
+    "category": "Entrance",
+    "description": "Primary gated entrance to Presidency University off Kakolu Road (SH265). Default starting location.",
+    "latitude": 13.171714,
+    "longitude": 77.536045,
+    "entranceCoordinates": {
+      "latitude": 13.171714,
+      "longitude": 77.536045,
+      "graphNodeId": "node_main_gate"
+    },
+    "markerCoordinates": {
+      "latitude": 13.171714,
+      "longitude": 77.536045
+    },
+    "openingHours": "24/7 Security",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (node: 5300259317) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & Official 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "gate_2",
+    "officialName": "Gate 2",
+    "alternativeNames": [
+      "North-East Gate",
+      "Gate Two"
+    ],
+    "category": "Entrance",
+    "description": "Secondary north-east vehicular and pedestrian gate near Bus Point 2.",
+    "latitude": 13.171742,
+    "longitude": 77.536218,
+    "entranceCoordinates": {
+      "latitude": 13.171742,
+      "longitude": 77.536218,
+      "graphNodeId": "node_gate_2"
+    },
+    "markerCoordinates": {
+      "latitude": 13.171742,
+      "longitude": 77.536218
+    },
+    "openingHours": "24/7 Security",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (node: 7285523218) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & Official 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "entry_exit_west_gate",
+    "officialName": "Entry / Exit West Gate",
+    "alternativeNames": [
+      "Student 2-Wheeler Gate",
+      "West Gate",
+      "Campus Gate South/West"
+    ],
+    "category": "Entrance",
+    "description": "North-west campus gate adjacent to Student 2-Wheeler Parking.",
+    "latitude": 13.171773,
+    "longitude": 77.535475,
+    "entranceCoordinates": {
+      "latitude": 13.171773,
+      "longitude": 77.535475,
+      "graphNodeId": "node_west_gate"
+    },
+    "markerCoordinates": {
+      "latitude": 13.171773,
+      "longitude": 77.535475
+    },
+    "openingHours": "Campus Hours",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (node: 12198804187) & Campus-navigation",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "bus_point_2",
+    "officialName": "Bus Point 2 & Shuttle Platform",
+    "alternativeNames": [
+      "Bus Point 2",
+      "Shuttle Stop",
+      "East Gate"
+    ],
+    "category": "Entrance",
+    "description": "Campus shuttle boarding platform serving hostels and Rajanukunte main road.",
+    "latitude": 13.171448,
+    "longitude": 77.536801,
+    "entranceCoordinates": {
+      "latitude": 13.171911,
+      "longitude": 77.537177,
+      "graphNodeId": "node_shuttle_platform"
+    },
+    "markerCoordinates": {
+      "latitude": 13.171448,
+      "longitude": 77.536801
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 1467932865) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & Official 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "school_of_management",
+    "officialName": "School of Management (MBA / SOM Block)",
+    "alternativeNames": [
+      "MBA/SOM Block",
+      "SOM",
+      "MBA Block",
+      "MCA",
+      "MCA Department",
+      "Master of Computer Applications",
+      "Management Block"
+    ],
+    "category": "Academic",
+    "description": "Houses Presidency School of Management (BBA, MBA) and the MCA Department. Also hosts the Main Library / Knowledge Resource Center.",
+    "latitude": 13.168254,
+    "longitude": 77.535442,
+    "entranceCoordinates": {
+      "latitude": 13.168305,
+      "longitude": 77.53566,
+      "graphNodeId": "node_som_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168254,
+      "longitude": 77.535442
+    },
+    "openingHours": "8:30 AM - 5:30 PM",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [
+      {
+        "id": "mca_dept",
+        "name": "MCA Department",
+        "floor": "Pending verification",
+        "status": "Active (School of Management)",
+        "source": "Project Confirmation & Official Website",
+        "verificationStatus": "Pending verification"
+      },
+      {
+        "id": "main_library_ref",
+        "name": "Main Library / Knowledge Resource Center",
+        "floor": "Management Block",
+        "status": "Active",
+        "source": "presidencyuniversity.in",
+        "verificationStatus": "Estimated"
+      }
+    ],
+    "provenance": {
+      "source": "OpenStreetMap (relation: 10816384 / way: 780259635) & Official Website",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Multipolygon & Official 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "d_block",
+    "officialName": "D Block",
+    "alternativeNames": [
+      "Block D",
+      "School of Engineering D Block"
+    ],
+    "category": "Academic",
+    "description": "Academic building situated directly west of the Central Fountain on the official 2026 campus map.",
+    "latitude": 13.169337,
+    "longitude": 77.533478,
+    "entranceCoordinates": {
+      "latitude": 13.169598,
+      "longitude": 77.533266,
+      "graphNodeId": "node_d_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.169337,
+      "longitude": 77.533478
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 780259658) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Building Footprint & 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "e_block",
+    "officialName": "E Block",
+    "alternativeNames": [
+      "Block E",
+      "Seminar Hall 4"
+    ],
+    "category": "Academic",
+    "description": "Academic block west of the central plaza. Official 2026 Aurora schedule confirms Seminar Hall 4 is located in E Block.",
+    "latitude": 13.16908,
+    "longitude": 77.533271,
+    "entranceCoordinates": {
+      "latitude": 13.169025,
+      "longitude": 77.533107,
+      "graphNodeId": "node_e_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16908,
+      "longitude": 77.533271
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [
+      {
+        "id": "seminar_hall_4",
+        "name": "Seminar Hall 4",
+        "floor": "E Block",
+        "status": "Available",
+        "source": "Official 2026 PDF (p.3-4)",
+        "verificationStatus": "Verified"
+      }
+    ],
+    "provenance": {
+      "source": "OpenStreetMap (way: 780259657), Campus-navigation & 2026 PDF",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "Cross-checked OSM, Campus-navigation & 2026 PDF",
+      "confidenceLevel": "High",
+      "conflictNote": "Campus-navigation lists Seminar Hall 1 & 2 in E Block; Official 2026 PDF (p.3-4) confirms Seminar Hall 4 is in E Block and Seminar Hall 1 & 2 are in F Block."
+    }
+  },
+  {
+    "locationId": "f_block",
+    "officialName": "F Block (Seminar Hall 1 & 2)",
+    "alternativeNames": [
+      "Block F",
+      "Seminar Hall 1",
+      "Seminar Hall 2"
+    ],
+    "category": "Academic",
+    "description": "Academic block south of E Block. Official 2026 Campus Map and Orientation Schedule confirm Seminar Hall 1 & 2 are in F Block.",
+    "latitude": 13.168657,
+    "longitude": 77.533328,
+    "entranceCoordinates": {
+      "latitude": 13.168749,
+      "longitude": 77.533027,
+      "graphNodeId": "node_f_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168657,
+      "longitude": 77.533328
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [
+      {
+        "id": "seminar_hall_1",
+        "name": "Seminar Hall 1",
+        "floor": "F Block",
+        "status": "Available",
+        "source": "Official 2026 PDF (p.3-5)",
+        "verificationStatus": "Verified"
+      },
+      {
+        "id": "seminar_hall_2",
+        "name": "Seminar Hall 2",
+        "floor": "F Block",
+        "status": "Available",
+        "source": "Official 2026 PDF (p.4-5)",
+        "verificationStatus": "Verified"
+      }
+    ],
+    "provenance": {
+      "source": "OpenStreetMap (way: 780259656), Campus-navigation & 2026 PDF",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "Cross-checked OSM & Official 2026 PDF",
+      "confidenceLevel": "High",
+      "conflictNote": "Campus-navigation lists Seminar Hall 3 & 4 in F Block; Official 2026 PDF (p.3-5) explicitly marks F Block as Seminar Hall 1 & 2."
+    }
+  },
+  {
+    "locationId": "l_block",
+    "officialName": "L Block",
+    "alternativeNames": [
+      "Block L",
+      "Indoor Games",
+      "Gym L Block",
+      "PSoLAS"
+    ],
+    "category": "Academic",
+    "description": "Academic and student activity block south of F Block. Official 2026 PDF confirms Indoor Games & Gym on L Block 5th Floor.",
+    "latitude": 13.168367,
+    "longitude": 77.533049,
+    "entranceCoordinates": {
+      "latitude": 13.168279,
+      "longitude": 77.53275,
+      "graphNodeId": "node_l_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168367,
+      "longitude": 77.533049
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [
+      {
+        "id": "l_block_gym",
+        "name": "Indoor Games & Gym",
+        "floor": "5th Floor, L Block",
+        "status": "Available",
+        "source": "Official 2026 PDF (p.4)",
+        "verificationStatus": "Verified"
+      }
+    ],
+    "provenance": {
+      "source": "OpenStreetMap (way: 1303226374), Campus-navigation & 2026 PDF",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "Cross-checked OSM, Campus-navigation & 2026 PDF",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "h_block",
+    "officialName": "H Block",
+    "alternativeNames": [
+      "Block H"
+    ],
+    "category": "Academic",
+    "description": "Academic block positioned inside the H/J/K complex south of Admission Block on the 2026 map.",
+    "latitude": 13.168671,
+    "longitude": 77.533954,
+    "entranceCoordinates": {
+      "latitude": 13.168264,
+      "longitude": 77.534157,
+      "graphNodeId": "node_h_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168671,
+      "longitude": 77.533954
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 780259654) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Multi-Wing Footprint Centroid",
+      "confidenceLevel": "Medium",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "j_block",
+    "officialName": "J Block",
+    "alternativeNames": [
+      "Block J"
+    ],
+    "category": "Academic",
+    "description": "Academic block between F Block and K Block on the 2026 campus map.",
+    "latitude": 13.168489,
+    "longitude": 77.533596,
+    "entranceCoordinates": {
+      "latitude": 13.16838,
+      "longitude": 77.53352,
+      "graphNodeId": "node_j_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168489,
+      "longitude": 77.533596
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 780259655) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Building Wing Centroid",
+      "confidenceLevel": "Medium",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "k_block",
+    "officialName": "K Block",
+    "alternativeNames": [
+      "Block K"
+    ],
+    "category": "Academic",
+    "description": "Academic block adjacent to J Block in the central-west academic cluster.",
+    "latitude": 13.16838,
+    "longitude": 77.53392,
+    "entranceCoordinates": {
+      "latitude": 13.168265,
+      "longitude": 77.53388,
+      "graphNodeId": "node_k_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16838,
+      "longitude": 77.53392
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Building Complex (way: 780259654) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Complex Estimate",
+      "confidenceLevel": "Low",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "n_block",
+    "officialName": "N Block",
+    "alternativeNames": [
+      "Block N"
+    ],
+    "category": "Academic",
+    "description": "Academic block south of J/K Block in the N/P/Q/R complex.",
+    "latitude": 13.16808,
+    "longitude": 77.5336,
+    "entranceCoordinates": {
+      "latitude": 13.168044,
+      "longitude": 77.534062,
+      "graphNodeId": "node_n_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16808,
+      "longitude": 77.5336
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Complex (way: 1303226373) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Multi-Block Polygon Estimate",
+      "confidenceLevel": "Medium",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "p_block",
+    "officialName": "P Block",
+    "alternativeNames": [
+      "Block P"
+    ],
+    "category": "Academic",
+    "description": "Academic block within the south-west N/P/Q/R complex.",
+    "latitude": 13.167878,
+    "longitude": 77.533513,
+    "entranceCoordinates": {
+      "latitude": 13.167823,
+      "longitude": 77.533967,
+      "graphNodeId": "node_p_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.167878,
+      "longitude": 77.533513
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Complex (way: 1303226373) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Multi-Block Polygon Centroid",
+      "confidenceLevel": "Medium",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "q_block",
+    "officialName": "Q Block",
+    "alternativeNames": [
+      "Block Q"
+    ],
+    "category": "Academic",
+    "description": "Academic block within the south-west N/P/Q/R complex.",
+    "latitude": 13.16765,
+    "longitude": 77.53345,
+    "entranceCoordinates": {
+      "latitude": 13.16759,
+      "longitude": 77.533867,
+      "graphNodeId": "node_q_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16765,
+      "longitude": 77.53345
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Complex (way: 1303226373) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Multi-Block Polygon Estimate",
+      "confidenceLevel": "Low",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "r_block",
+    "officialName": "R Block",
+    "alternativeNames": [
+      "Block R"
+    ],
+    "category": "Academic",
+    "description": "Academic block at the southern end of the N/P/Q/R complex.",
+    "latitude": 13.16742,
+    "longitude": 77.53338,
+    "entranceCoordinates": {
+      "latitude": 13.167038,
+      "longitude": 77.533629,
+      "graphNodeId": "node_r_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16742,
+      "longitude": 77.53338
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Complex (way: 1303226373) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Multi-Block Polygon Estimate",
+      "confidenceLevel": "Low",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "s_block",
+    "officialName": "S Block",
+    "alternativeNames": [
+      "Block S"
+    ],
+    "category": "Academic",
+    "description": "Southern academic block complex (S & U Blocks) near food point on 2026 campus map.",
+    "latitude": 13.16696,
+    "longitude": 77.53312,
+    "entranceCoordinates": {
+      "latitude": 13.167171,
+      "longitude": 77.533008,
+      "graphNodeId": "node_s_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16696,
+      "longitude": 77.53312
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Complex (way: 1303226372) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Southern Block Polygon Estimate",
+      "confidenceLevel": "Medium",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "u_block",
+    "officialName": "U Block",
+    "alternativeNames": [
+      "Block U"
+    ],
+    "category": "Academic",
+    "description": "Southernmost academic block in the S/U complex.",
+    "latitude": 13.16682,
+    "longitude": 77.53322,
+    "entranceCoordinates": {
+      "latitude": 13.167009,
+      "longitude": 77.533481,
+      "graphNodeId": "node_u_block_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16682,
+      "longitude": 77.53322
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Complex (way: 1303226372) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Southern Block Polygon Estimate",
+      "confidenceLevel": "Medium",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "school_of_engineering",
+    "officialName": "School of Engineering",
+    "alternativeNames": [
+      "SOE",
+      "Engineering Block",
+      "CSE",
+      "Engineering"
+    ],
+    "category": "Academic",
+    "description": "Presidency School of Engineering & Computer Science across the western academic complex.",
+    "latitude": 13.168791,
+    "longitude": 77.533774,
+    "entranceCoordinates": {
+      "latitude": 13.168866,
+      "longitude": 77.534391,
+      "graphNodeId": "node_soe_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168791,
+      "longitude": 77.533774
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (relation: 10816385) & Official Website",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Multipolygon Centroid",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "school_of_law",
+    "officialName": "School of Law",
+    "alternativeNames": [
+      "SOL",
+      "Law School",
+      "Moot Court"
+    ],
+    "category": "Academic",
+    "description": "Presidency School of Law. Exact block/floor assignment requires campus survey verification.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official Website (presidencyuniversity.in)",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "school_of_commerce",
+    "officialName": "School of Commerce",
+    "alternativeNames": [
+      "SOC",
+      "Commerce"
+    ],
+    "category": "Academic",
+    "description": "Presidency School of Commerce. Exact block/floor assignment requires campus survey verification.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official Website (presidencyuniversity.in)",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "school_of_design",
+    "officialName": "School of Design",
+    "alternativeNames": [
+      "SOD",
+      "Design"
+    ],
+    "category": "Academic",
+    "description": "Presidency School of Design. Exact block/floor assignment requires campus survey verification.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official Website (presidencyuniversity.in)",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "school_of_media_studies",
+    "officialName": "School of Media Studies",
+    "alternativeNames": [
+      "SOMS",
+      "Media Studies"
+    ],
+    "category": "Academic",
+    "description": "Presidency School of Media Studies. Exact block/floor assignment requires campus survey verification.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official Website (presidencyuniversity.in)",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "admission_block",
+    "officialName": "Admission Office & Block",
+    "alternativeNames": [
+      "Admission Block",
+      "Admissions",
+      "Admission Block & Registrar Office"
+    ],
+    "category": "Administrative",
+    "description": "University admission inquiries and registration office.",
+    "latitude": 13.169155,
+    "longitude": 77.534019,
+    "entranceCoordinates": {
+      "latitude": 13.169113,
+      "longitude": 77.534254,
+      "graphNodeId": "node_admission_approach"
+    },
+    "markerCoordinates": {
+      "latitude": 13.169155,
+      "longitude": 77.534019
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 1473784187) & Campus-navigation",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Building Footprint",
+      "confidenceLevel": "High",
+      "conflictNote": "OSM places Admission Office at (13.169155, 77.534019) NW of Fountain; 2026 PDF labels 'Admission Block & Register Office' slightly south between E/F and H Blocks."
+    }
+  },
+  {
+    "locationId": "fee_counter",
+    "officialName": "Fee Counter (Fee & Payments Centre)",
+    "alternativeNames": [
+      "Fee Counter",
+      "Accounts",
+      "Fee and other payments"
+    ],
+    "category": "Administrative",
+    "description": "Academic fee payments and student accounting counter (cards, cash, UPI).",
+    "latitude": 13.168668,
+    "longitude": 77.535289,
+    "entranceCoordinates": {
+      "latitude": 13.168675,
+      "longitude": 77.53531,
+      "graphNodeId": "node_fee_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168668,
+      "longitude": 77.535289
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (node: 13463527992) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Node & 2026 Campus Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "hr_block",
+    "officialName": "HR Block",
+    "alternativeNames": [
+      "HR",
+      "Human Resources"
+    ],
+    "category": "Administrative",
+    "description": "Located along the central administrative plaza wing south of the Fountain on the 2026 map.",
+    "latitude": 13.168653,
+    "longitude": 77.534943,
+    "entranceCoordinates": {
+      "latitude": 13.16874,
+      "longitude": 77.534405,
+      "graphNodeId": "node_hr_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168653,
+      "longitude": 77.534943
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 780259636) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Plaza Wing Centroid + 2026 Map",
+      "confidenceLevel": "Medium",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "coe_office",
+    "officialName": "Controller of Examination (COE)",
+    "alternativeNames": [
+      "COE",
+      "Exam Cell",
+      "Examination Office"
+    ],
+    "category": "Administrative",
+    "description": "Controller of Examination office located in the central plaza administrative wing on the 2026 map.",
+    "latitude": 13.1685,
+    "longitude": 77.53505,
+    "entranceCoordinates": {
+      "latitude": 13.16846,
+      "longitude": 77.53506,
+      "graphNodeId": "node_coe_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.1685,
+      "longitude": 77.53505
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Plaza Wing (way: 780259636) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Plaza Wing Estimate",
+      "confidenceLevel": "Low",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "dsa_office",
+    "officialName": "DSA Office (Student Affairs)",
+    "alternativeNames": [
+      "DSA",
+      "Department of Student Affairs",
+      "DSA Lawn"
+    ],
+    "category": "Administrative",
+    "description": "Department of Student Affairs near Fee Counter and MBA/SOM Block on the 2026 map.",
+    "latitude": 13.16842,
+    "longitude": 77.53525,
+    "entranceCoordinates": {
+      "latitude": 13.16843,
+      "longitude": 77.53535,
+      "graphNodeId": "node_dsa_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16842,
+      "longitude": 77.53525
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OSM Management Wing (relation: 10816384) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "2026 Campus Map Placement Estimate",
+      "confidenceLevel": "Low",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "office_of_registrar",
+    "officialName": "Office of Registrar",
+    "alternativeNames": [
+      "Registrar",
+      "Registrar Office"
+    ],
+    "category": "Administrative",
+    "description": "Co-located with Admission Block & Registrar Office on 2026 map; exact entrance pending survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official 2026 Campus Map",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "transport_office",
+    "officialName": "Transport Office",
+    "alternativeNames": [
+      "Bus Pass Office",
+      "Transport"
+    ],
+    "category": "Administrative",
+    "description": "University bus and transport coordination office. Coordinates pending campus survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Campus Directory Requirement",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "central_fountain",
+    "officialName": "Central Fountain",
+    "alternativeNames": [
+      "Fountain",
+      "Roundabout",
+      "Plaza Fountain"
+    ],
+    "category": "Landmark",
+    "description": "Iconic circular fountain and roundabout at the southern end of Main Lawn.",
+    "latitude": 13.169295,
+    "longitude": 77.534897,
+    "entranceCoordinates": {
+      "latitude": 13.169486,
+      "longitude": 77.535012,
+      "graphNodeId": "node_fountain_north"
+    },
+    "markerCoordinates": {
+      "latitude": 13.169295,
+      "longitude": 77.534897
+    },
+    "openingHours": "Always Open",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 548649162) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & Official 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "main_lawn",
+    "officialName": "Main Lawn (Big Lawn)",
+    "alternativeNames": [
+      "Big Lawn",
+      "Central Lawn",
+      "Main Lawn"
+    ],
+    "category": "Landmark",
+    "description": "Central green lawn stretching from Main Gate to Central Fountain.",
+    "latitude": 13.170685,
+    "longitude": 77.53588,
+    "entranceCoordinates": {
+      "latitude": 13.1707,
+      "longitude": 77.53572,
+      "graphNodeId": "node_main_lawn_center_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.170685,
+      "longitude": 77.53588
+    },
+    "openingHours": "Always Open",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 1467932864) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & Official 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "plaza",
+    "officialName": "Central Plaza",
+    "alternativeNames": [
+      "Plaza",
+      "Small Lawn"
+    ],
+    "category": "Landmark",
+    "description": "Open pedestrian plaza connecting Fountain, Fee Counter, Cafe Coffee Day, and academic wings.",
+    "latitude": 13.16939,
+    "longitude": 77.535473,
+    "entranceCoordinates": {
+      "latitude": 13.168948,
+      "longitude": 77.53537,
+      "graphNodeId": "node_small_lawn_south"
+    },
+    "markerCoordinates": {
+      "latitude": 13.16939,
+      "longitude": 77.535473
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 1467932863) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & Official 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "canteen",
+    "officialName": "Main Canteen & Cafeteria",
+    "alternativeNames": [
+      "Canteen",
+      "Cafeteria",
+      "Food Point",
+      "Dining Hall"
+    ],
+    "category": "Dining",
+    "description": "Primary student and faculty dining hall with indoor/outdoor seating.",
+    "latitude": 13.168393,
+    "longitude": 77.536134,
+    "entranceCoordinates": {
+      "latitude": 13.168558,
+      "longitude": 77.536114,
+      "graphNodeId": "node_canteen_west"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168393,
+      "longitude": 77.536134
+    },
+    "openingHours": "8:00 AM - 8:00 PM",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 548649895) & Campus-navigation",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Building Footprint",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "cafe_coffee_day",
+    "officialName": "Cafe Coffee Day (CCD)",
+    "alternativeNames": [
+      "CCD",
+      "Coffee Shop",
+      "Food Point"
+    ],
+    "category": "Dining",
+    "description": "Campus Cafe Coffee Day kiosk with outdoor seating near Central Plaza.",
+    "latitude": 13.168634,
+    "longitude": 77.535277,
+    "entranceCoordinates": {
+      "latitude": 13.168801,
+      "longitude": 77.535317,
+      "graphNodeId": "node_ccd_footway"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168634,
+      "longitude": 77.535277
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (node: 13463527993) & Campus-navigation",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Node",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "federal_bank_atm",
+    "officialName": "Federal Bank ATM",
+    "alternativeNames": [
+      "ATM",
+      "Bank",
+      "Federal Bank"
+    ],
+    "category": "Banking",
+    "description": "24/7 Federal Bank ATM kiosk near Fee Counter and Central Plaza.",
+    "latitude": 13.168662,
+    "longitude": 77.535307,
+    "entranceCoordinates": {
+      "latitude": 13.168635,
+      "longitude": 77.53531,
+      "graphNodeId": "node_atm_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168662,
+      "longitude": 77.535307
+    },
+    "openingHours": "24/7",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (node: 13463527991) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Node",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "campus_restrooms",
+    "officialName": "Campus Restrooms (Accessible)",
+    "alternativeNames": [
+      "Restrooms",
+      "Washroom",
+      "Toilet"
+    ],
+    "category": "Restroom",
+    "description": "Wheelchair-accessible public campus restrooms near Cafe Coffee Day.",
+    "latitude": 13.168596,
+    "longitude": 77.535293,
+    "entranceCoordinates": {
+      "latitude": 13.168894,
+      "longitude": 77.535347,
+      "graphNodeId": "node_plaza_hub"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168596,
+      "longitude": 77.535293
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": true,
+      "hasRamp": true,
+      "hasElevator": false,
+      "accessibleRestroom": true,
+      "notes": "OSM verified wheelchair=yes flush toilets (male/female).",
+      "verified": true
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (node: 13463527994)",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Node (wheelchair=yes)",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "auditorium",
+    "officialName": "University Auditorium",
+    "alternativeNames": [
+      "Main Auditorium",
+      "Auditorium",
+      "Seminar / Convocation Hall"
+    ],
+    "category": "Facility",
+    "description": "Centrally air-conditioned ~650-seat main auditorium east of MBA/SOM Block.",
+    "latitude": 13.168114,
+    "longitude": 77.536561,
+    "entranceCoordinates": {
+      "latitude": 13.16818,
+      "longitude": 77.53647,
+      "graphNodeId": "node_auditorium_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168114,
+      "longitude": 77.536561
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 780259633) & 2026 Campus Map",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "OSM Footprint Matched to 2026 Map (Campus-navigation had pending_location)",
+      "confidenceLevel": "Medium",
+      "conflictNote": "Saikat-Shil/Campus-navigation marked Auditorium pending_location=true; OSM way 780259633 matches the 2026 PDF position east of MBA/SOM and requires final on-site pin confirmation."
+    }
+  },
+  {
+    "locationId": "central_library",
+    "officialName": "Central Library (Knowledge Resource Center)",
+    "alternativeNames": [
+      "Library",
+      "KRC",
+      "Library Annexe"
+    ],
+    "category": "Facility",
+    "description": "Main Library located inside Management Block, with Library Annexe across from it.",
+    "latitude": 13.168084,
+    "longitude": 77.535966,
+    "entranceCoordinates": {
+      "latitude": 13.168185,
+      "longitude": 77.53612,
+      "graphNodeId": "node_library_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.168084,
+      "longitude": 77.535966
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official Website (presidencyuniversity.in) & OSM Management Block (rel: 10816384)",
+      "verificationStatus": "Estimated",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Co-located in Management Block (exact door pending survey)",
+      "confidenceLevel": "Medium",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "football_court",
+    "officialName": "Football Court",
+    "alternativeNames": [
+      "Football Ground",
+      "Soccer Field",
+      "Sports Field"
+    ],
+    "category": "Sports",
+    "description": "Outdoor football field west of Main Lawn.",
+    "latitude": 13.17144,
+    "longitude": 77.53499,
+    "entranceCoordinates": {
+      "latitude": 13.17126,
+      "longitude": 77.5352,
+      "graphNodeId": "node_football_entry"
+    },
+    "markerCoordinates": {
+      "latitude": 13.17144,
+      "longitude": 77.53499
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Campus-navigation (Admin Ground Truth) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "Ground Truth Dataset & 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "university_pitch",
+    "officialName": "Sports Field / University Pitch",
+    "alternativeNames": [
+      "Sports Field",
+      "Cricket Pitch",
+      "Cricket Nets",
+      "Recreation Ground"
+    ],
+    "category": "Sports",
+    "description": "Campus recreation ground and sports pitch north of D Block.",
+    "latitude": 13.169873,
+    "longitude": 77.533873,
+    "entranceCoordinates": {
+      "latitude": 13.169377,
+      "longitude": 77.534181,
+      "graphNodeId": "node_pitch_south"
+    },
+    "markerCoordinates": {
+      "latitude": 13.169873,
+      "longitude": 77.533873
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 548650200)",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap Polygon",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "student_2w_parking",
+    "officialName": "Student Two-Wheeler Parking",
+    "alternativeNames": [
+      "South Bike Parking",
+      "2 Wheeler Parking",
+      "Bike Parking"
+    ],
+    "category": "Parking",
+    "description": "Dedicated two-wheeler parking inside Entry/Exit West Gate.",
+    "latitude": 13.171551,
+    "longitude": 77.53557,
+    "entranceCoordinates": {
+      "latitude": 13.171694,
+      "longitude": 77.535552,
+      "graphNodeId": "node_2w_parking_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.171551,
+      "longitude": 77.53557
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 1367295458) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "main_student_parking",
+    "officialName": "Main Student Parking (North)",
+    "alternativeNames": [
+      "North Bike Parking",
+      "Main Student Parking"
+    ],
+    "category": "Parking",
+    "description": "Large north student parking lot across Kakolu Road.",
+    "latitude": 13.173087,
+    "longitude": 77.535734,
+    "entranceCoordinates": {
+      "latitude": 13.17265,
+      "longitude": 77.53569,
+      "graphNodeId": "node_main_parking_entrance"
+    },
+    "markerCoordinates": {
+      "latitude": 13.173087,
+      "longitude": 77.535734
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (way: 1468464791) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "faculty_4w_parking",
+    "officialName": "Faculty Four-Wheeler Parking",
+    "alternativeNames": [
+      "Faculty Parking",
+      "Surface Car Parking",
+      "4 Wheeler Parking"
+    ],
+    "category": "Parking",
+    "description": "Surface car parking area along the east edge of Main Lawn.",
+    "latitude": 13.169827,
+    "longitude": 77.535984,
+    "entranceCoordinates": {
+      "latitude": 13.169769,
+      "longitude": 77.535929,
+      "graphNodeId": "node_faculty_parking_walk"
+    },
+    "markerCoordinates": {
+      "latitude": 13.169827,
+      "longitude": 77.535984
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "OpenStreetMap (node: 7285523389) & 2026 Campus Map",
+      "verificationStatus": "Verified",
+      "lastVerifiedAt": "2026-12-05T00:00:00.000Z",
+      "verificationMethod": "OpenStreetMap & 2026 Map",
+      "confidenceLevel": "High",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "medical_room",
+    "officialName": "Medical Room / Health Clinic",
+    "alternativeNames": [
+      "Health Clinic",
+      "Infirmary",
+      "Medical Center",
+      "First Aid"
+    ],
+    "category": "Health",
+    "description": "Campus medical clinic near Fee Counter and Auditorium path on 2026 map. Exact GPS entrance pending survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official 2026 Campus Map",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "hostel_mess",
+    "officialName": "Hostel Mess",
+    "alternativeNames": [
+      "Mess",
+      "Dining Mess"
+    ],
+    "category": "Dining",
+    "description": "Hostel dining mess on the eastern campus road on 2026 map. Exact GPS entrance pending survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official 2026 Campus Map",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "oat",
+    "officialName": "O.A.T. (Open Air Theatre)",
+    "alternativeNames": [
+      "OAT",
+      "Open Air Theatre",
+      "Amphitheatre"
+    ],
+    "category": "Landmark",
+    "description": "Open Air Theatre north of Auditorium on 2026 map. Exact GPS coordinates pending survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official 2026 Campus Map",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "basketball_court",
+    "officialName": "Basketball Court",
+    "alternativeNames": [
+      "Basketball"
+    ],
+    "category": "Sports",
+    "description": "Outdoor basketball court southwest of Football Court on 2026 map. Exact GPS coordinates pending survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official 2026 Campus Map",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "volleyball_nets",
+    "officialName": "Volleyball Area",
+    "alternativeNames": [
+      "Volleyball Nets",
+      "Volleyball Court"
+    ],
+    "category": "Sports",
+    "description": "Outdoor volleyball nets south of Football Court on 2026 map. Exact GPS coordinates pending survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official 2026 Campus Map",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "visitor_parking",
+    "officialName": "Visitor Parking",
+    "alternativeNames": [
+      "Guest Parking"
+    ],
+    "category": "Parking",
+    "description": "Visitor parking area between Main Gate and Gate 2 on 2026 map. Exact GPS polygon pending survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official 2026 Campus Map",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "bus_boarding",
+    "officialName": "Bus Boarding Bay",
+    "alternativeNames": [
+      "University Bus Boarding"
+    ],
+    "category": "Facility",
+    "description": "Bus boarding zone along the western edge of Main Lawn on 2026 map. Exact GPS coordinates pending survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Official 2026 Campus Map",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  },
+  {
+    "locationId": "workshop",
+    "officialName": "Engineering Workshop",
+    "alternativeNames": [
+      "Workshop"
+    ],
+    "category": "Facility",
+    "description": "Campus engineering workshop. Exact GPS coordinates pending campus survey.",
+    "latitude": null,
+    "longitude": null,
+    "entranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "markerCoordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "openingHours": "Not verified",
+    "accessibilityDetails": {
+      "wheelchairAccessible": false,
+      "hasRamp": false,
+      "hasElevator": false,
+      "accessibleRestroom": false,
+      "notes": "Accessibility details pending on-site verification.",
+      "verified": false
+    },
+    "subFacilities": [],
+    "provenance": {
+      "source": "Campus Directory Requirement",
+      "verificationStatus": "Pending verification",
+      "lastVerifiedAt": null,
+      "verificationMethod": "Pending Field Survey",
+      "confidenceLevel": "Unverified",
+      "conflictNote": ""
+    }
+  }
+]

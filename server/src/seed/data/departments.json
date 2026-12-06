@@ -1,0 +1,87 @@
+[
+  {
+    "departmentId": "dept_mca",
+    "name": "MCA Department (Master of Computer Applications)",
+    "shortName": "MCA",
+    "schoolName": "Presidency School of Management",
+    "buildingLocationId": "school_of_management",
+    "floor": "Pending on-site verification",
+    "roomInfo": "Located in School of Management (MBA/SOM Block); exact classroom/lab floor pending survey.",
+    "aliases": [
+      "MCA",
+      "MCA Department",
+      "Master of Computer Applications",
+      "MCA Block",
+      "School of Management"
+    ],
+    "provenance": {
+      "source": "Confirmed University Structure & Official Website",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Official School Mapping (classroom pending survey)"
+    }
+  },
+  {
+    "departmentId": "dept_mba_bba",
+    "name": "Department of Management (MBA / BBA)",
+    "shortName": "MBA / SOM",
+    "schoolName": "Presidency School of Management",
+    "buildingLocationId": "school_of_management",
+    "floor": "Multiple Floors",
+    "roomInfo": "MBA/SOM Block",
+    "aliases": [
+      "MBA",
+      "BBA",
+      "Management",
+      "SOM",
+      "School of Management"
+    ],
+    "provenance": {
+      "source": "presidencyuniversity.in & 2026 PDF",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Official Website"
+    }
+  },
+  {
+    "departmentId": "dept_cse",
+    "name": "Computer Science & Engineering / Information Science",
+    "shortName": "CSE / ISE",
+    "schoolName": "Presidency School of Computer Science & Engineering",
+    "buildingLocationId": "school_of_engineering",
+    "floor": "Academic Blocks",
+    "roomInfo": "Engineering Block Complex (D-L Blocks)",
+    "aliases": [
+      "CSE",
+      "Computer Science",
+      "ISE",
+      "B.Tech CSE",
+      "Engineering"
+    ],
+    "provenance": {
+      "source": "presidencyuniversity.in & OSM rel:10816385",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM + Official Website"
+    }
+  },
+  {
+    "departmentId": "dept_psolas",
+    "name": "Presidency School of Liberal Arts & Sciences (PSoLAS)",
+    "shortName": "PSoLAS",
+    "schoolName": "Presidency School of Liberal Arts & Sciences",
+    "buildingLocationId": "f_block",
+    "floor": "E, F & L Blocks (2026 Schedule)",
+    "roomInfo": "Seminar Hall 1 & 2 (F Block), Seminar Hall 4 (E Block), Psychology Lab",
+    "aliases": [
+      "PSoLAS",
+      "SOLAS",
+      "Psychology",
+      "Liberal Arts",
+      "BA",
+      "B.Sc Psychology"
+    ],
+    "provenance": {
+      "source": "Official 2026 PDF (Aurora 2026)",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Official 2026 Orientation Schedule"
+    }
+  }
+]

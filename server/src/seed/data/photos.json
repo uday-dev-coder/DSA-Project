@@ -1,0 +1,65 @@
+[
+  {
+    "locationId": "university_entrance",
+    "imageUrl": "/uploads/campus/main-gate-day.png",
+    "caption": "Presidency University Main Entrance Canopy (Daylight View)",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "university_entrance",
+    "imageUrl": "/uploads/campus/main-canopy-evening.jpg",
+    "caption": "Presidency University Main Entrance & Plaza Canopy (Evening)",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "auditorium",
+    "imageUrl": "/uploads/campus/auditorium-interior.jpg",
+    "caption": "Presidency University Main Auditorium Interior (~650 Seating)",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "canteen",
+    "imageUrl": "/uploads/campus/cafeteria-seating.jpg",
+    "caption": "Main Campus Cafeteria & Indoor Dining Area",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "central_library",
+    "imageUrl": "/uploads/campus/library-reading-room.jpg",
+    "caption": "Presidency University Central Library Reading Hall & Stacks",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "plaza",
+    "imageUrl": "/uploads/campus/campus-courtyard.jpg",
+    "caption": "Presidency University Academic Plaza & Walkway Surroundings",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "school_of_management",
+    "imageUrl": "/uploads/campus/main-gate-day.png",
+    "caption": "Campus Academic & Management Block Complex Entrance",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  }
+]

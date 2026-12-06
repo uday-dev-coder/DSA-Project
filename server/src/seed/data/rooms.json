@@ -1,0 +1,3484 @@
+[
+  {
+    "roomId": "som_room_lobby",
+    "buildingId": "school_of_management",
+    "floorId": "som_gf",
+    "roomNumber": "GF-LOBBY",
+    "name": "MBA/SOM Main Entrance Lobby",
+    "roomType": "reception",
+    "department": "School of Management",
+    "description": "Main Ground Floor entrance & security lobby.",
+    "aliases": [
+      "SOM Lobby"
+    ],
+    "x": 320,
+    "y": 375,
+    "width": 160,
+    "height": 65,
+    "graphNodeId": "som_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "OSM & 2026 Map",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "som_room_reception",
+    "buildingId": "school_of_management",
+    "floorId": "som_gf",
+    "roomNumber": "GF-REC",
+    "name": "School of Management Reception & Dean Wing",
+    "roomType": "department_office",
+    "department": "School of Management",
+    "description": "Administrative reception & Dean area (exact room number pending survey).",
+    "aliases": [
+      "Dean Office",
+      "SOM Reception"
+    ],
+    "x": 110,
+    "y": 310,
+    "width": 170,
+    "height": 80,
+    "graphNodeId": "som_gf_dean_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Official Website",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "som_room_mca",
+    "buildingId": "school_of_management",
+    "floorId": "som_gf",
+    "roomNumber": "SOM-MCA",
+    "name": "MCA Department — School of Management",
+    "roomType": "department_office",
+    "department": "MCA / School of Management",
+    "description": "MCA Department inside School of Management (MBA/SOM Block). Exact classroom/room number pending survey.",
+    "aliases": [
+      "MCA",
+      "MCA Department",
+      "MCA Office"
+    ],
+    "x": 520,
+    "y": 90,
+    "width": 190,
+    "height": 85,
+    "graphNodeId": "som_gf_mca_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Confirmed School Mapping",
+      "verificationStatus": "Verified"
+    }
+  },
+  {
+    "roomId": "som_room_library",
+    "buildingId": "school_of_management",
+    "floorId": "som_gf",
+    "roomNumber": "SOM-LIB",
+    "name": "Main Library / Knowledge Resource Center",
+    "roomType": "library",
+    "department": "Central Library",
+    "description": "Main Library located in Management Block with 40,500+ books and KOHA OPAC.",
+    "aliases": [
+      "Library",
+      "Main Library",
+      "KRC"
+    ],
+    "x": 520,
+    "y": 305,
+    "width": 190,
+    "height": 90,
+    "graphNodeId": "som_gf_lib_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "presidencyuniversity.in/library/",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "som_room_stairs_gf",
+    "buildingId": "school_of_management",
+    "floorId": "som_gf",
+    "roomNumber": "STAIR-A",
+    "name": "Main Staircase (Ground Floor)",
+    "roomType": "staircase",
+    "department": "Common",
+    "description": "Vertical staircase connecting Ground Floor and First Floor.",
+    "aliases": [
+      "Staircase"
+    ],
+    "x": 95,
+    "y": 100,
+    "width": 90,
+    "height": 75,
+    "graphNodeId": "som_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Pending floor accessibility check"
+    },
+    "provenance": {
+      "source": "Survey Model",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "som_room_lift_gf",
+    "buildingId": "school_of_management",
+    "floorId": "som_gf",
+    "roomNumber": "LIFT-A",
+    "name": "Elevator A (Ground Floor)",
+    "roomType": "elevator",
+    "department": "Common",
+    "description": "Accessible elevator connecting floors.",
+    "aliases": [
+      "Lift",
+      "Elevator"
+    ],
+    "x": 205,
+    "y": 100,
+    "width": 90,
+    "height": 75,
+    "graphNodeId": "som_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Survey Model",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "som_room_stairs_f1",
+    "buildingId": "school_of_management",
+    "floorId": "som_f1",
+    "roomNumber": "STAIR-A-1F",
+    "name": "Main Staircase (First Floor)",
+    "roomType": "staircase",
+    "department": "Common",
+    "description": "First Floor staircase landing.",
+    "aliases": [
+      "Staircase"
+    ],
+    "x": 95,
+    "y": 100,
+    "width": 90,
+    "height": 75,
+    "graphNodeId": "som_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Pending floor accessibility check"
+    },
+    "provenance": {
+      "source": "Survey Model",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "som_room_lift_f1",
+    "buildingId": "school_of_management",
+    "floorId": "som_f1",
+    "roomNumber": "LIFT-A-1F",
+    "name": "Elevator A (First Floor)",
+    "roomType": "elevator",
+    "department": "Common",
+    "description": "First Floor elevator landing.",
+    "aliases": [
+      "Lift",
+      "Elevator"
+    ],
+    "x": 205,
+    "y": 100,
+    "width": 90,
+    "height": 75,
+    "graphNodeId": "som_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Survey Model",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "som_room_mca_class",
+    "buildingId": "school_of_management",
+    "floorId": "som_f1",
+    "roomNumber": "1F-MCA-TBD",
+    "name": "MCA Classroom Wing (Pending Verification)",
+    "roomType": "classroom",
+    "department": "MCA / School of Management",
+    "description": "Survey-ready classroom zone; exact room numbers to be verified on site.",
+    "aliases": [
+      "MCA Classroom",
+      "MBA Classroom"
+    ],
+    "x": 490,
+    "y": 90,
+    "width": 200,
+    "height": 85,
+    "graphNodeId": "som_f1_mca_class_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "som_room_faculty_wing",
+    "buildingId": "school_of_management",
+    "floorId": "som_f1",
+    "roomNumber": "1F-FAC-TBD",
+    "name": "SOM Faculty Cabin Wing (Pending Verification)",
+    "roomType": "faculty_cabin",
+    "department": "School of Management",
+    "description": "Survey-ready faculty cabin corridor. Individual cabins require field verification.",
+    "aliases": [
+      "MCA Faculty Cabin",
+      "Faculty Room"
+    ],
+    "x": 490,
+    "y": 305,
+    "width": 200,
+    "height": 90,
+    "graphNodeId": "som_f1_faculty_hub",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "f_room_lobby",
+    "buildingId": "f_block",
+    "floorId": "f_block_gf",
+    "roomNumber": "GF-LOBBY",
+    "name": "F Block Entrance Lobby",
+    "roomType": "reception",
+    "department": "F Block",
+    "description": "Main entrance to F Block.",
+    "aliases": [],
+    "x": 320,
+    "y": 360,
+    "width": 160,
+    "height": 60,
+    "graphNodeId": "f_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Official 2026 Map",
+      "verificationStatus": "Verified"
+    }
+  },
+  {
+    "roomId": "f_room_sh1",
+    "buildingId": "f_block",
+    "floorId": "f_block_gf",
+    "roomNumber": "SH-1",
+    "name": "Seminar Hall 1",
+    "roomType": "seminar_hall",
+    "department": "PSoLAS / F Block",
+    "description": "Verified venue for Orientation & Academic Sessions (Aurora 2026 PDF p.3-5).",
+    "aliases": [
+      "Seminar Hall 1",
+      "F Block Seminar Hall 1"
+    ],
+    "x": 120,
+    "y": 75,
+    "width": 220,
+    "height": 95,
+    "graphNodeId": "f_gf_sh1",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Official 2026 PDF",
+      "verificationStatus": "Verified"
+    }
+  },
+  {
+    "roomId": "f_room_sh2",
+    "buildingId": "f_block",
+    "floorId": "f_block_gf",
+    "roomNumber": "SH-2",
+    "name": "Seminar Hall 2",
+    "roomType": "seminar_hall",
+    "department": "PSoLAS / F Block",
+    "description": "Verified venue for Theatre & Media Sessions (Aurora 2026 PDF p.4-5).",
+    "aliases": [
+      "Seminar Hall 2",
+      "F Block Seminar Hall 2"
+    ],
+    "x": 460,
+    "y": 75,
+    "width": 220,
+    "height": 95,
+    "graphNodeId": "f_gf_sh2",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Official 2026 PDF",
+      "verificationStatus": "Verified"
+    }
+  },
+  {
+    "roomId": "e_room_lobby",
+    "buildingId": "e_block",
+    "floorId": "e_block_gf",
+    "roomNumber": "GF-LOBBY",
+    "name": "E Block Entrance Lobby",
+    "roomType": "reception",
+    "department": "E Block",
+    "description": "Main entrance to E Block.",
+    "aliases": [],
+    "x": 320,
+    "y": 360,
+    "width": 160,
+    "height": 60,
+    "graphNodeId": "e_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Official 2026 Map",
+      "verificationStatus": "Verified"
+    }
+  },
+  {
+    "roomId": "e_room_sh4",
+    "buildingId": "e_block",
+    "floorId": "e_block_gf",
+    "roomNumber": "SH-4",
+    "name": "Seminar Hall 4",
+    "roomType": "seminar_hall",
+    "department": "E Block",
+    "description": "Verified venue for Orientation & Cyber Safety Sessions (Aurora 2026 PDF p.3-4).",
+    "aliases": [
+      "Seminar Hall 4",
+      "E Block Seminar Hall 4"
+    ],
+    "x": 280,
+    "y": 70,
+    "width": 240,
+    "height": 95,
+    "graphNodeId": "e_gf_sh4",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Official 2026 PDF",
+      "verificationStatus": "Verified"
+    }
+  },
+  {
+    "roomId": "l_room_lobby",
+    "buildingId": "l_block",
+    "floorId": "l_block_gf",
+    "roomNumber": "GF-LOBBY",
+    "name": "L Block Main Entrance",
+    "roomType": "reception",
+    "department": "L Block",
+    "description": "Ground Floor entrance to L Block.",
+    "aliases": [],
+    "x": 320,
+    "y": 355,
+    "width": 160,
+    "height": 60,
+    "graphNodeId": "l_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "OSM & 2026 PDF",
+      "verificationStatus": "Verified"
+    }
+  },
+  {
+    "roomId": "l_room_stairs_gf",
+    "buildingId": "l_block",
+    "floorId": "l_block_gf",
+    "roomNumber": "STAIR-L-GF",
+    "name": "L Block Staircase (GF)",
+    "roomType": "staircase",
+    "department": "Common",
+    "description": "Staircase to upper floors.",
+    "aliases": [],
+    "x": 140,
+    "y": 200,
+    "width": 110,
+    "height": 75,
+    "graphNodeId": "l_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Pending floor accessibility check"
+    },
+    "provenance": {
+      "source": "Survey Model",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "l_room_lift_gf",
+    "buildingId": "l_block",
+    "floorId": "l_block_gf",
+    "roomNumber": "LIFT-L-GF",
+    "name": "L Block Elevator (GF)",
+    "roomType": "elevator",
+    "department": "Common",
+    "description": "Elevator to upper floors.",
+    "aliases": [],
+    "x": 550,
+    "y": 200,
+    "width": 110,
+    "height": 75,
+    "graphNodeId": "l_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Survey Model",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "l_room_stairs_f5",
+    "buildingId": "l_block",
+    "floorId": "l_block_f5",
+    "roomNumber": "STAIR-L-5F",
+    "name": "L Block Staircase (5th Floor)",
+    "roomType": "staircase",
+    "department": "Common",
+    "description": "5th Floor staircase landing.",
+    "aliases": [],
+    "x": 140,
+    "y": 200,
+    "width": 110,
+    "height": 75,
+    "graphNodeId": "l_f5_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Pending floor accessibility check"
+    },
+    "provenance": {
+      "source": "Survey Model",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "l_room_lift_f5",
+    "buildingId": "l_block",
+    "floorId": "l_block_f5",
+    "roomNumber": "LIFT-L-5F",
+    "name": "L Block Elevator (5th Floor)",
+    "roomType": "elevator",
+    "department": "Common",
+    "description": "5th Floor elevator landing.",
+    "aliases": [],
+    "x": 550,
+    "y": 200,
+    "width": 110,
+    "height": 75,
+    "graphNodeId": "l_f5_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Survey Model",
+      "verificationStatus": "Estimated"
+    }
+  },
+  {
+    "roomId": "l_room_gym",
+    "buildingId": "l_block",
+    "floorId": "l_block_f5",
+    "roomNumber": "5F-GYM",
+    "name": "Indoor Games & Gym",
+    "roomType": "facility",
+    "department": "Sports & Student Affairs",
+    "description": "Verified location from Aurora 2026 Schedule (p.4): L Block 5th Floor.",
+    "aliases": [
+      "Indoor Games",
+      "Gym",
+      "L Block 5th Floor"
+    ],
+    "x": 280,
+    "y": 75,
+    "width": 240,
+    "height": 90,
+    "graphNodeId": "l_f5_gym_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Official 2026 PDF (p.4)",
+      "verificationStatus": "Verified"
+    }
+  },
+  {
+    "roomId": "d_block_room_lobby",
+    "buildingId": "d_block",
+    "floorId": "d_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "D Block Main Entrance",
+    "roomType": "reception",
+    "department": "D Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "d_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "h_block_room_lobby",
+    "buildingId": "h_block",
+    "floorId": "h_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "H Block Main Entrance",
+    "roomType": "reception",
+    "department": "H Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "h_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "j_block_room_lobby",
+    "buildingId": "j_block",
+    "floorId": "j_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "J Block Main Entrance",
+    "roomType": "reception",
+    "department": "J Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "j_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "k_block_room_lobby",
+    "buildingId": "k_block",
+    "floorId": "k_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "K Block Main Entrance",
+    "roomType": "reception",
+    "department": "K Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "k_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "n_block_room_lobby",
+    "buildingId": "n_block",
+    "floorId": "n_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "N Block Main Entrance",
+    "roomType": "reception",
+    "department": "N Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "n_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "p_block_room_lobby",
+    "buildingId": "p_block",
+    "floorId": "p_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "P Block Main Entrance",
+    "roomType": "reception",
+    "department": "P Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "p_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "q_block_room_lobby",
+    "buildingId": "q_block",
+    "floorId": "q_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "Q Block Main Entrance",
+    "roomType": "reception",
+    "department": "Q Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "q_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "r_block_room_lobby",
+    "buildingId": "r_block",
+    "floorId": "r_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "R Block Main Entrance",
+    "roomType": "reception",
+    "department": "R Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "r_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "s_block_room_lobby",
+    "buildingId": "s_block",
+    "floorId": "s_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "S Block Main Entrance",
+    "roomType": "reception",
+    "department": "S Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "s_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "u_block_room_lobby",
+    "buildingId": "u_block",
+    "floorId": "u_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "U Block Main Entrance",
+    "roomType": "reception",
+    "department": "U Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "u_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "admission_block_room_lobby",
+    "buildingId": "admission_block",
+    "floorId": "admission_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "Admission Office & Block Main Entrance",
+    "roomType": "reception",
+    "department": "Admission Office & Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "admission_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "hr_block_room_lobby",
+    "buildingId": "hr_block",
+    "floorId": "hr_block_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "HR Block Main Entrance",
+    "roomType": "reception",
+    "department": "HR Block",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "hr_block_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "coe_office_room_lobby",
+    "buildingId": "coe_office",
+    "floorId": "coe_office_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "Controller of Examination (COE) Main Entrance",
+    "roomType": "reception",
+    "department": "Controller of Examination (COE)",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "coe_office_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "dsa_office_room_lobby",
+    "buildingId": "dsa_office",
+    "floorId": "dsa_office_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "DSA Office (Student Affairs) Main Entrance",
+    "roomType": "reception",
+    "department": "DSA Office (Student Affairs)",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "dsa_office_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "auditorium_room_lobby",
+    "buildingId": "auditorium",
+    "floorId": "auditorium_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "University Auditorium Main Entrance",
+    "roomType": "reception",
+    "department": "University Auditorium",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "auditorium_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "canteen_room_lobby",
+    "buildingId": "canteen",
+    "floorId": "canteen_gf",
+    "roomNumber": "GF-ENTRY",
+    "name": "Main Canteen & Cafeteria Main Entrance",
+    "roomType": "reception",
+    "department": "Main Canteen & Cafeteria",
+    "description": "Building entrance lobby. Use Admin Survey Floor Editor to map classrooms and offices on this floor.",
+    "aliases": [],
+    "x": 280,
+    "y": 310,
+    "width": 240,
+    "height": 80,
+    "graphNodeId": "canteen_gf_lobby",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Verified step-free"
+    },
+    "provenance": {
+      "source": "Building Survey Template",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "d_block_gf_room_stairs",
+    "buildingId": "d_block",
+    "floorId": "d_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "D Block Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "d_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "d_block_gf_room_lift",
+    "buildingId": "d_block",
+    "floorId": "d_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "D Block Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "d_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "e_block_gf_room_stairs",
+    "buildingId": "e_block",
+    "floorId": "e_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "E Block Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "e_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "e_block_gf_room_lift",
+    "buildingId": "e_block",
+    "floorId": "e_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "E Block Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "e_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "f_block_gf_room_stairs",
+    "buildingId": "f_block",
+    "floorId": "f_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "F Block (Seminar Hall 1 & 2) Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "f_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "f_block_gf_room_lift",
+    "buildingId": "f_block",
+    "floorId": "f_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "F Block (Seminar Hall 1 & 2) Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "f_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "h_block_gf_room_stairs",
+    "buildingId": "h_block",
+    "floorId": "h_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "H Block Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "h_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "h_block_gf_room_lift",
+    "buildingId": "h_block",
+    "floorId": "h_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "H Block Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "h_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "j_block_gf_room_stairs",
+    "buildingId": "j_block",
+    "floorId": "j_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "J Block Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "j_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "j_block_gf_room_lift",
+    "buildingId": "j_block",
+    "floorId": "j_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "J Block Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "j_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "k_block_gf_room_stairs",
+    "buildingId": "k_block",
+    "floorId": "k_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "K Block Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "k_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "k_block_gf_room_lift",
+    "buildingId": "k_block",
+    "floorId": "k_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "K Block Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "k_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "n_block_gf_room_stairs",
+    "buildingId": "n_block",
+    "floorId": "n_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "N Block Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "n_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "n_block_gf_room_lift",
+    "buildingId": "n_block",
+    "floorId": "n_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "N Block Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "n_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "p_block_gf_room_stairs",
+    "buildingId": "p_block",
+    "floorId": "p_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "P Block Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "p_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "p_block_gf_room_lift",
+    "buildingId": "p_block",
+    "floorId": "p_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "P Block Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "p_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "q_block_gf_room_stairs",
+    "buildingId": "q_block",
+    "floorId": "q_block_gf",
+    "roomNumber": "GF-STAIRS",
+    "name": "Q Block Main Staircase (GF)",
+    "roomType": "staircase",
+    "description": "Provisional staircase access node for floor transitions.",
+    "x": 590,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "q_block_gf_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase only"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "q_block_gf_room_lift",
+    "buildingId": "q_block",
+    "floorId": "q_block_gf",
+    "roomNumber": "GF-LIFT",
+    "name": "Q Block Elevator Bay (GF)",
+    "roomType": "elevator",
+    "description": "Provisional elevator bay for step-free multi-floor demonstration.",
+    "x": 120,
+    "y": 195,
+    "width": 85,
+    "height": 62,
+    "graphNodeId": "q_block_gf_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Provisional step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Topology",
+      "verificationStatus": "Pending verification"
+    }
+  },
+  {
+    "roomId": "som_f2_room_stairs",
+    "buildingId": "school_of_management",
+    "floorId": "som_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "som_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "som_f2_room_lift",
+    "buildingId": "school_of_management",
+    "floorId": "som_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "som_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "som_f2_demo_zone_a",
+    "buildingId": "school_of_management",
+    "floorId": "som_f2",
+    "roomNumber": "SOM-F2-A",
+    "name": "Demo SOM Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo SOM Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo SOM Faculty Zone",
+      "SOM"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "som_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "som_f2_demo_zone_b",
+    "buildingId": "school_of_management",
+    "floorId": "som_f2",
+    "roomNumber": "SOM-F2-B",
+    "name": "Demo SOM Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo SOM Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo SOM Faculty Zone",
+      "SOM"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "som_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "d_block_f1_room_stairs",
+    "buildingId": "d_block",
+    "floorId": "d_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "d_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "d_block_f1_room_lift",
+    "buildingId": "d_block",
+    "floorId": "d_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "d_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "d_block_f1_demo_zone_a",
+    "buildingId": "d_block",
+    "floorId": "d_block_f1",
+    "roomNumber": "PSIS-F1-A",
+    "name": "Demo Info Science Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Info Science Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Info Science Faculty Zone",
+      "PSIS"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "d_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "d_block_f1_demo_zone_b",
+    "buildingId": "d_block",
+    "floorId": "d_block_f1",
+    "roomNumber": "PSIS-F1-B",
+    "name": "Demo Info Science Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Info Science Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Info Science Faculty Zone",
+      "PSIS"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "d_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "d_block_f2_room_stairs",
+    "buildingId": "d_block",
+    "floorId": "d_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "d_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "d_block_f2_room_lift",
+    "buildingId": "d_block",
+    "floorId": "d_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "d_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "d_block_f2_demo_zone_a",
+    "buildingId": "d_block",
+    "floorId": "d_block_f2",
+    "roomNumber": "PSIS-F2-A",
+    "name": "Demo Info Science Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Info Science Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Info Science Faculty Zone",
+      "PSIS"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "d_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "d_block_f2_demo_zone_b",
+    "buildingId": "d_block",
+    "floorId": "d_block_f2",
+    "roomNumber": "PSIS-F2-B",
+    "name": "Demo Info Science Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Info Science Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Info Science Faculty Zone",
+      "PSIS"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "d_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f1_room_stairs",
+    "buildingId": "e_block",
+    "floorId": "e_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "e_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f1_room_lift",
+    "buildingId": "e_block",
+    "floorId": "e_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "e_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f1_demo_zone_a",
+    "buildingId": "e_block",
+    "floorId": "e_block_f1",
+    "roomNumber": "CSE-F1-A",
+    "name": "Demo CSE Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo CSE Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo CSE Faculty Zone",
+      "CSE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "e_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f1_demo_zone_b",
+    "buildingId": "e_block",
+    "floorId": "e_block_f1",
+    "roomNumber": "CSE-F1-B",
+    "name": "Demo CSE Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo CSE Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo CSE Faculty Zone",
+      "CSE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "e_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f2_room_stairs",
+    "buildingId": "e_block",
+    "floorId": "e_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "e_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f2_room_lift",
+    "buildingId": "e_block",
+    "floorId": "e_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "e_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f2_demo_zone_a",
+    "buildingId": "e_block",
+    "floorId": "e_block_f2",
+    "roomNumber": "CSE-F2-A",
+    "name": "Demo CSE Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo CSE Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo CSE Faculty Zone",
+      "CSE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "e_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f2_demo_zone_b",
+    "buildingId": "e_block",
+    "floorId": "e_block_f2",
+    "roomNumber": "CSE-F2-B",
+    "name": "Demo CSE Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo CSE Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo CSE Faculty Zone",
+      "CSE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "e_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f3_room_stairs",
+    "buildingId": "e_block",
+    "floorId": "e_block_f3",
+    "roomNumber": "F3-STAIRS",
+    "name": "Third Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "e_block_f3_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f3_room_lift",
+    "buildingId": "e_block",
+    "floorId": "e_block_f3",
+    "roomNumber": "F3-LIFT",
+    "name": "Third Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "e_block_f3_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f3_demo_zone_a",
+    "buildingId": "e_block",
+    "floorId": "e_block_f3",
+    "roomNumber": "CSE-F3-A",
+    "name": "Demo CSE Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo CSE Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo CSE Faculty Zone",
+      "CSE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "e_block_f3_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "e_block_f3_demo_zone_b",
+    "buildingId": "e_block",
+    "floorId": "e_block_f3",
+    "roomNumber": "CSE-F3-B",
+    "name": "Demo CSE Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo CSE Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo CSE Faculty Zone",
+      "CSE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "e_block_f3_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f1_room_stairs",
+    "buildingId": "h_block",
+    "floorId": "h_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "h_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f1_room_lift",
+    "buildingId": "h_block",
+    "floorId": "h_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "h_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f1_demo_zone_a",
+    "buildingId": "h_block",
+    "floorId": "h_block_f1",
+    "roomNumber": "SOE-F1-A",
+    "name": "Demo Engineering Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "h_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f1_demo_zone_b",
+    "buildingId": "h_block",
+    "floorId": "h_block_f1",
+    "roomNumber": "SOE-F1-B",
+    "name": "Demo Engineering Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "h_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f2_room_stairs",
+    "buildingId": "h_block",
+    "floorId": "h_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "h_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f2_room_lift",
+    "buildingId": "h_block",
+    "floorId": "h_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "h_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f2_demo_zone_a",
+    "buildingId": "h_block",
+    "floorId": "h_block_f2",
+    "roomNumber": "SOE-F2-A",
+    "name": "Demo Engineering Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "h_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f2_demo_zone_b",
+    "buildingId": "h_block",
+    "floorId": "h_block_f2",
+    "roomNumber": "SOE-F2-B",
+    "name": "Demo Engineering Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "h_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f3_room_stairs",
+    "buildingId": "h_block",
+    "floorId": "h_block_f3",
+    "roomNumber": "F3-STAIRS",
+    "name": "Third Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "h_block_f3_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f3_room_lift",
+    "buildingId": "h_block",
+    "floorId": "h_block_f3",
+    "roomNumber": "F3-LIFT",
+    "name": "Third Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "h_block_f3_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f3_demo_zone_a",
+    "buildingId": "h_block",
+    "floorId": "h_block_f3",
+    "roomNumber": "SOE-F3-A",
+    "name": "Demo Engineering Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "h_block_f3_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "h_block_f3_demo_zone_b",
+    "buildingId": "h_block",
+    "floorId": "h_block_f3",
+    "roomNumber": "SOE-F3-B",
+    "name": "Demo Engineering Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "h_block_f3_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f1_room_stairs",
+    "buildingId": "j_block",
+    "floorId": "j_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "j_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f1_room_lift",
+    "buildingId": "j_block",
+    "floorId": "j_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "j_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f1_demo_zone_a",
+    "buildingId": "j_block",
+    "floorId": "j_block_f1",
+    "roomNumber": "SOE-F1-A",
+    "name": "Demo Engineering Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "j_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f1_demo_zone_b",
+    "buildingId": "j_block",
+    "floorId": "j_block_f1",
+    "roomNumber": "SOE-F1-B",
+    "name": "Demo Engineering Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "j_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f2_room_stairs",
+    "buildingId": "j_block",
+    "floorId": "j_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "j_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f2_room_lift",
+    "buildingId": "j_block",
+    "floorId": "j_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "j_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f2_demo_zone_a",
+    "buildingId": "j_block",
+    "floorId": "j_block_f2",
+    "roomNumber": "SOE-F2-A",
+    "name": "Demo Engineering Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "j_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f2_demo_zone_b",
+    "buildingId": "j_block",
+    "floorId": "j_block_f2",
+    "roomNumber": "SOE-F2-B",
+    "name": "Demo Engineering Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "j_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f3_room_stairs",
+    "buildingId": "j_block",
+    "floorId": "j_block_f3",
+    "roomNumber": "F3-STAIRS",
+    "name": "Third Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "j_block_f3_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f3_room_lift",
+    "buildingId": "j_block",
+    "floorId": "j_block_f3",
+    "roomNumber": "F3-LIFT",
+    "name": "Third Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "j_block_f3_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f3_demo_zone_a",
+    "buildingId": "j_block",
+    "floorId": "j_block_f3",
+    "roomNumber": "SOE-F3-A",
+    "name": "Demo Engineering Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "j_block_f3_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "j_block_f3_demo_zone_b",
+    "buildingId": "j_block",
+    "floorId": "j_block_f3",
+    "roomNumber": "SOE-F3-B",
+    "name": "Demo Engineering Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Engineering Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Engineering Faculty Zone",
+      "SOE"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "j_block_f3_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "f_block_f1_room_stairs",
+    "buildingId": "f_block",
+    "floorId": "f_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "f_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "f_block_f1_room_lift",
+    "buildingId": "f_block",
+    "floorId": "f_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "f_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "f_block_f1_demo_zone_a",
+    "buildingId": "f_block",
+    "floorId": "f_block_f1",
+    "roomNumber": "PSLAS-F1-A",
+    "name": "Demo Liberal Arts Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Liberal Arts Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Liberal Arts Faculty Zone",
+      "PSLAS"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "f_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "f_block_f1_demo_zone_b",
+    "buildingId": "f_block",
+    "floorId": "f_block_f1",
+    "roomNumber": "PSLAS-F1-B",
+    "name": "Demo Liberal Arts Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Liberal Arts Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Liberal Arts Faculty Zone",
+      "PSLAS"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "f_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "f_block_f2_room_stairs",
+    "buildingId": "f_block",
+    "floorId": "f_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "f_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "f_block_f2_room_lift",
+    "buildingId": "f_block",
+    "floorId": "f_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "f_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "f_block_f2_demo_zone_a",
+    "buildingId": "f_block",
+    "floorId": "f_block_f2",
+    "roomNumber": "PSLAS-F2-A",
+    "name": "Demo Liberal Arts Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Liberal Arts Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Liberal Arts Faculty Zone",
+      "PSLAS"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "f_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "f_block_f2_demo_zone_b",
+    "buildingId": "f_block",
+    "floorId": "f_block_f2",
+    "roomNumber": "PSLAS-F2-B",
+    "name": "Demo Liberal Arts Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Liberal Arts Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Liberal Arts Faculty Zone",
+      "PSLAS"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "f_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "k_block_f1_room_stairs",
+    "buildingId": "k_block",
+    "floorId": "k_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "k_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "k_block_f1_room_lift",
+    "buildingId": "k_block",
+    "floorId": "k_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "k_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "k_block_f1_demo_zone_a",
+    "buildingId": "k_block",
+    "floorId": "k_block_f1",
+    "roomNumber": "PSOC-F1-A",
+    "name": "Demo Commerce Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Commerce Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Commerce Faculty Zone",
+      "PSOC"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "k_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "k_block_f1_demo_zone_b",
+    "buildingId": "k_block",
+    "floorId": "k_block_f1",
+    "roomNumber": "PSOC-F1-B",
+    "name": "Demo Commerce Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Commerce Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Commerce Faculty Zone",
+      "PSOC"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "k_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "k_block_f2_room_stairs",
+    "buildingId": "k_block",
+    "floorId": "k_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "k_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "k_block_f2_room_lift",
+    "buildingId": "k_block",
+    "floorId": "k_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "k_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "k_block_f2_demo_zone_a",
+    "buildingId": "k_block",
+    "floorId": "k_block_f2",
+    "roomNumber": "PSOC-F2-A",
+    "name": "Demo Commerce Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Commerce Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Commerce Faculty Zone",
+      "PSOC"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "k_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "k_block_f2_demo_zone_b",
+    "buildingId": "k_block",
+    "floorId": "k_block_f2",
+    "roomNumber": "PSOC-F2-B",
+    "name": "Demo Commerce Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Commerce Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Commerce Faculty Zone",
+      "PSOC"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "k_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "n_block_f1_room_stairs",
+    "buildingId": "n_block",
+    "floorId": "n_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "n_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "n_block_f1_room_lift",
+    "buildingId": "n_block",
+    "floorId": "n_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "n_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "n_block_f1_demo_zone_a",
+    "buildingId": "n_block",
+    "floorId": "n_block_f1",
+    "roomNumber": "PSOL-F1-A",
+    "name": "Demo Law Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Law Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Law Faculty Zone",
+      "PSOL"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "n_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "n_block_f1_demo_zone_b",
+    "buildingId": "n_block",
+    "floorId": "n_block_f1",
+    "roomNumber": "PSOL-F1-B",
+    "name": "Demo Law Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Law Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Law Faculty Zone",
+      "PSOL"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "n_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "n_block_f2_room_stairs",
+    "buildingId": "n_block",
+    "floorId": "n_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "n_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "n_block_f2_room_lift",
+    "buildingId": "n_block",
+    "floorId": "n_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "n_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "n_block_f2_demo_zone_a",
+    "buildingId": "n_block",
+    "floorId": "n_block_f2",
+    "roomNumber": "PSOL-F2-A",
+    "name": "Demo Law Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Law Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Law Faculty Zone",
+      "PSOL"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "n_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "n_block_f2_demo_zone_b",
+    "buildingId": "n_block",
+    "floorId": "n_block_f2",
+    "roomNumber": "PSOL-F2-B",
+    "name": "Demo Law Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Law Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Law Faculty Zone",
+      "PSOL"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "n_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "p_block_f1_room_stairs",
+    "buildingId": "p_block",
+    "floorId": "p_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "p_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "p_block_f1_room_lift",
+    "buildingId": "p_block",
+    "floorId": "p_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "p_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "p_block_f1_demo_zone_a",
+    "buildingId": "p_block",
+    "floorId": "p_block_f1",
+    "roomNumber": "PSOD-F1-A",
+    "name": "Demo Design Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Design Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Design Faculty Zone",
+      "PSOD"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "p_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "p_block_f1_demo_zone_b",
+    "buildingId": "p_block",
+    "floorId": "p_block_f1",
+    "roomNumber": "PSOD-F1-B",
+    "name": "Demo Design Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Design Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Design Faculty Zone",
+      "PSOD"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "p_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "p_block_f2_room_stairs",
+    "buildingId": "p_block",
+    "floorId": "p_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "p_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "p_block_f2_room_lift",
+    "buildingId": "p_block",
+    "floorId": "p_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "p_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "p_block_f2_demo_zone_a",
+    "buildingId": "p_block",
+    "floorId": "p_block_f2",
+    "roomNumber": "PSOD-F2-A",
+    "name": "Demo Design Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Design Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Design Faculty Zone",
+      "PSOD"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "p_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "p_block_f2_demo_zone_b",
+    "buildingId": "p_block",
+    "floorId": "p_block_f2",
+    "roomNumber": "PSOD-F2-B",
+    "name": "Demo Design Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Design Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Design Faculty Zone",
+      "PSOD"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "p_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "q_block_f1_room_stairs",
+    "buildingId": "q_block",
+    "floorId": "q_block_f1",
+    "roomNumber": "F1-STAIRS",
+    "name": "First Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "q_block_f1_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "q_block_f1_room_lift",
+    "buildingId": "q_block",
+    "floorId": "q_block_f1",
+    "roomNumber": "F1-LIFT",
+    "name": "First Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "q_block_f1_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "q_block_f1_demo_zone_a",
+    "buildingId": "q_block",
+    "floorId": "q_block_f1",
+    "roomNumber": "PSMS-F1-A",
+    "name": "Demo Media Studies Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Media Studies Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Media Studies Faculty Zone",
+      "PSMS"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "q_block_f1_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "q_block_f1_demo_zone_b",
+    "buildingId": "q_block",
+    "floorId": "q_block_f1",
+    "roomNumber": "PSMS-F1-B",
+    "name": "Demo Media Studies Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Media Studies Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Media Studies Faculty Zone",
+      "PSMS"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "q_block_f1_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "q_block_f2_room_stairs",
+    "buildingId": "q_block",
+    "floorId": "q_block_f2",
+    "roomNumber": "F2-STAIRS",
+    "name": "Second Floor Staircase",
+    "roomType": "staircase",
+    "description": "Vertical staircase transition.",
+    "x": 590,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "q_block_f2_stairs",
+    "accessibility": {
+      "wheelchairAccessible": false,
+      "notes": "Staircase access"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "q_block_f2_room_lift",
+    "buildingId": "q_block",
+    "floorId": "q_block_f2",
+    "roomNumber": "F2-LIFT",
+    "name": "Second Floor Elevator",
+    "roomType": "elevator",
+    "description": "Provisional step-free elevator access.",
+    "x": 115,
+    "y": 285,
+    "width": 90,
+    "height": 62,
+    "graphNodeId": "q_block_f2_lift",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Layout",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "q_block_f2_demo_zone_a",
+    "buildingId": "q_block",
+    "floorId": "q_block_f2",
+    "roomNumber": "PSMS-F2-A",
+    "name": "Demo Media Studies Faculty Zone — Wing A",
+    "roomType": "faculty_cabin",
+    "department": "Demo Media Studies Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Media Studies Faculty Zone",
+      "PSMS"
+    ],
+    "x": 95,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "q_block_f2_demo_zone_a_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  },
+  {
+    "roomId": "q_block_f2_demo_zone_b",
+    "buildingId": "q_block",
+    "floorId": "q_block_f2",
+    "roomNumber": "PSMS-F2-B",
+    "name": "Demo Media Studies Faculty Zone — Wing B",
+    "roomType": "faculty_cabin",
+    "department": "Demo Media Studies Faculty Zone",
+    "description": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone for project demonstration.",
+    "aliases": [
+      "Demo Media Studies Faculty Zone",
+      "PSMS"
+    ],
+    "x": 455,
+    "y": 78,
+    "width": 245,
+    "height": 92,
+    "graphNodeId": "q_block_f2_demo_zone_b_node",
+    "accessibility": {
+      "wheelchairAccessible": true,
+      "notes": "Step-free via demo elevator"
+    },
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone",
+      "verificationStatus": "Provisional"
+    }
+  }
+]

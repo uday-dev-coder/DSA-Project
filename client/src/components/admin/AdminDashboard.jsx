@@ -1,0 +1,1009 @@
+import { useEffect, useState } from 'react';
+import {
+  Activity,
+  CheckCircle,
+  ClipboardCheck,
+  Download,
+  Lock,
+  LogOut,
+  MapPin,
+  RefreshCw,
+  Route,
+  Shield,
+  UserCheck,
+  X
+} from 'lucide-react';
+import { api, resolveAssetUrl } from '../../services/api.js';
+
+export default function AdminDashboard({
+  isOpen,
+  onClose,
+  locations,
+  pathways,
+  graphNodes,
+  userPosition,
+  onDataChanged,
+  onStartPlacementMode,
+  initialFacultyForCabin = null
+}) {
+  const [user, setUser] = useState(null);
+  const [username, setUsername] = useState('admin');
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [tab, setTab] = useState('overview'); // overview | locations | pathways | moderation | faculty | survey
+  const [dashboardData, setDashboardData] = useState(null);
+  const [reports, setReports] = useState([]);
+  const [photoQueue, setPhotoQueue] = useState([]);
+  const [surveyRecords, setSurveyRecords] = useState([]);
+  const [osmSyncResult, setOsmSyncResult] = useState(null);
+  const [statusMsg, setStatusMsg] = useState('');
+
+  // Faculty Cabin Verification state
+  const [buildingsList, setBuildingsList] = useState([]);
+  const [facultyQuery, setFacultyQuery] = useState('');
+  const [facultyFilters, setFacultyFilters] = useState({
+    school: 'All',
+    department: 'All',
+    buildingId: 'All',
+    floorId: 'All',
+    status: 'All'
+  });
+  const [facultyMeta, setFacultyMeta] = useState({ schools: [], departments: [], floors: [] });
+  const [facultyList, setFacultyList] = useState([]);
+  const [cabinForm, setCabinForm] = useState({
+    facultyId: '',
+    facultyName: '',
+    buildingId: 'school_of_management',
+    floorId: 'som_f1',
+    cabinNumber: '',
+    department: '',
+    verificationStatus: 'Verified'
+  });
+
+  // New location form
+  const [newLoc, setNewLoc] = useState({
+    locationId: '',
+    officialName: '',
+    category: 'Academic',
+    description: ''
+  });
+
+  // New pathway form
+  const [newPath, setNewPath] = useState({
+    fromNode: '',
+    toNode: '',
+    distanceMeters: ''
+  });
+
+  // Campus Survey form
+  const [surveyTargetId, setSurveyTargetId] = useState('');
+  const [surveyName, setSurveyName] = useState('');
+  const [surveyNotes, setSurveyNotes] = useState('');
+  const [surveyPhoto, setSurveyPhoto] = useState(null);
+  const [walkTrack, setWalkTrack] = useState([]);
+  const [isRecordingWalk, setIsRecordingWalk] = useState(false);
+
+  const loadFacultyList = async (qVal = facultyQuery, filters = facultyFilters) => {
+    const res = await api.getFaculty({
+      q: qVal,
+      school: filters.school,
+      department: filters.department,
+      buildingId: filters.buildingId,
+      floorId: filters.floorId,
+      status: filters.status,
+      limit: 30
+    });
+    setFacultyList(res.faculty || []);
+    setFacultyMeta({
+      schools: res.schools || [],
+      departments: res.departments || [],
+      floors: res.floors || []
+    });
+  };
+
+  const loadAdminData = async () => {
+    try {
+      const [dash, rep, ph, srv, blds] = await Promise.all([
+        api.adminDashboard(),
+        api.adminReports(),
+        api.adminPhotoQueue().catch(() => ({ photos: [] })),
+        api.getSurveyRecords(),
+        api.getBuildings().catch(() => ({ buildings: [] }))
+      ]);
+      setDashboardData(dash);
+      setReports(rep.reports || []);
+      setPhotoQueue(ph.photos || []);
+      setSurveyRecords(srv.records || []);
+      setBuildingsList(blds.buildings || []);
+      await loadFacultyList();
+    } catch {
+      // Ignore if surveyor lacks admin-only photo queue
+    }
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (initialFacultyForCabin) {
+      setTab('faculty');
+      setCabinForm((prev) => ({
+        ...prev,
+        facultyId: initialFacultyForCabin.facultyId,
+        facultyName: initialFacultyForCabin.name,
+        buildingId: initialFacultyForCabin.buildingId || prev.buildingId,
+        floorId: initialFacultyForCabin.floorId || prev.floorId,
+        cabinNumber: initialFacultyForCabin.cabinNumber || '',
+        department: initialFacultyForCabin.department || initialFacultyForCabin.school,
+        verificationStatus: initialFacultyForCabin.verificationStatus === 'Verified' ? 'Verified' : 'Provisional'
+      }));
+    }
+    api
+      .adminMe()
+      .then((res) => {
+        setUser(res.user);
+        loadAdminData();
+      })
+      .catch(() => setUser(null));
+  }, [isOpen, initialFacultyForCabin]);
+
+  // Append GPS points while Survey Walk Mode is active
+  useEffect(() => {
+    if (!isRecordingWalk || !userPosition) return;
+    setWalkTrack((prev) => {
+      const last = prev[prev.length - 1];
+      if (last && last[0] === userPosition.latitude && last[1] === userPosition.longitude) {
+        return prev;
+      }
+      return [...prev, [userPosition.latitude, userPosition.longitude]];
+    });
+  }, [isRecordingWalk, userPosition]);
+
+  if (!isOpen) return null;
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoginError('');
+    try {
+      const res = await api.adminLogin({ username, password });
+      sessionStorage.setItem('pm_auth_token', res.token);
+      setUser(res.user);
+      setPassword('');
+      await loadAdminData();
+    } catch (err) {
+      setLoginError(err.message);
+    }
+  };
+
+  const handleLogout = async () => {
+    await api.adminLogout();
+    sessionStorage.removeItem('pm_auth_token');
+    setUser(null);
+  };
+
+  const handlePathwayUpdate = async (edgeId, patch) => {
+    try {
+      await api.adminUpdatePathway(edgeId, patch);
+      setStatusMsg(`Updated pathway ${edgeId}`);
+      await onDataChanged();
+      await loadAdminData();
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleCreatePathway = async (e) => {
+    e.preventDefault();
+    const nA = graphNodes.find((n) => n.nodeId === newPath.fromNode);
+    const nB = graphNodes.find((n) => n.nodeId === newPath.toNode);
+    if (!nA || !nB) return;
+    try {
+      await api.adminCreatePathway({
+        fromNode: nA.nodeId,
+        toNode: nB.nodeId,
+        geometry: [
+          [nA.latitude, nA.longitude],
+          [nB.latitude, nB.longitude]
+        ],
+        distanceMeters: newPath.distanceMeters ? Number(newPath.distanceMeters) : undefined
+      });
+      setNewPath({ fromNode: '', toNode: '', distanceMeters: '' });
+      setStatusMsg('New pathway segment saved to campus graph.');
+      await onDataChanged();
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleCreateLocation = async (e) => {
+    e.preventDefault();
+    try {
+      await api.adminCreateLocation(newLoc);
+      const createdId = newLoc.locationId;
+      const createdName = newLoc.officialName;
+      setNewLoc({ locationId: '', officialName: '', category: 'Academic', description: '' });
+      await onDataChanged();
+      setStatusMsg(`Created "${createdName}". Now click map to place coordinates.`);
+      onClose();
+      onStartPlacementMode(createdId, createdName);
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleMarkVerified = async (loc) => {
+    try {
+      await api.adminUpdateLocation(loc.locationId, { markVerified: true });
+      await onDataChanged();
+      await loadAdminData();
+      setStatusMsg(`Marked "${loc.officialName}" as Verified.`);
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleReviewReport = async (reportId, status) => {
+    try {
+      await api.adminReviewReport(reportId, { status });
+      await onDataChanged();
+      await loadAdminData();
+      setStatusMsg(`Report ${reportId} marked ${status}.`);
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleModeratePhoto = async (id, verificationStatus) => {
+    try {
+      await api.adminModeratePhoto(id, { verificationStatus });
+      await loadAdminData();
+      setStatusMsg(`Photo ${verificationStatus}.`);
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleOsmSync = async () => {
+    setStatusMsg('Syncing with OpenStreetMap API (read-only validation)...');
+    try {
+      const res = await api.adminSyncOsm();
+      setOsmSyncResult(res);
+      setStatusMsg(`OSM sync completed: ${res.totalOsmElements} elements scanned; ${res.protectedVerifiedCount} verified records protected.`);
+    } catch (err) {
+      setStatusMsg(`OSM Sync Error: ${err.message}`);
+    }
+  };
+
+  const handleSubmitLocationSurvey = async (e) => {
+    e.preventDefault();
+    if (!userPosition) {
+      setStatusMsg('Enable live GPS first to capture accurate entrance coordinates.');
+      return;
+    }
+    try {
+      const fd = new FormData();
+      fd.append('recordType', 'Location');
+      fd.append('targetId', surveyTargetId);
+      fd.append('name', surveyName || surveyTargetId);
+      fd.append('capturedLatitude', String(userPosition.latitude));
+      fd.append('capturedLongitude', String(userPosition.longitude));
+      fd.append('gpsAccuracyMeters', String(userPosition.accuracy));
+      fd.append('measurementMethod', 'Walked GPS Track');
+      fd.append('notes', surveyNotes);
+      if (surveyPhoto) fd.append('photo', surveyPhoto);
+
+      await api.createSurveyRecord(fd);
+      setSurveyName('');
+      setSurveyNotes('');
+      setSurveyPhoto(null);
+      await loadAdminData();
+      setStatusMsg('GPS survey point captured and queued for approval.');
+    } catch (err) {
+      setStatusMsg(`Survey Error: ${err.message}`);
+    }
+  };
+
+  const handleSubmitWalkedPathway = async () => {
+    if (walkTrack.length < 2) {
+      setStatusMsg('Walk along a pathway with GPS active until at least 2 points are recorded.');
+      return;
+    }
+    try {
+      const fd = new FormData();
+      fd.append('recordType', 'Pathway');
+      fd.append('name', surveyName || 'Walked Campus Pathway');
+      fd.append('geometry', JSON.stringify(walkTrack));
+      fd.append('gpsAccuracyMeters', String(userPosition?.accuracy || 0));
+      fd.append('measurementMethod', 'Walked GPS Track');
+      fd.append('notes', surveyNotes);
+      await api.createSurveyRecord(fd);
+      setIsRecordingWalk(false);
+      setWalkTrack([]);
+      await loadAdminData();
+      setStatusMsg('Walked pathway geometry saved to survey records.');
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleApproveSurvey = async (surveyId) => {
+    try {
+      await api.approveSurveyRecord(surveyId);
+      await onDataChanged();
+      await loadAdminData();
+      setStatusMsg('Survey record approved and applied to verified campus database.');
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleVerifyFacultyCabin = async (e) => {
+    e.preventDefault();
+    if (!cabinForm.facultyId || !cabinForm.buildingId || !cabinForm.floorId || !cabinForm.cabinNumber) {
+      setStatusMsg('Error: Select a faculty member, building, floor, and enter cabin number.');
+      return;
+    }
+    try {
+      await api.verifyFacultyCabin(cabinForm.facultyId, {
+        buildingId: cabinForm.buildingId,
+        floorId: cabinForm.floorId,
+        cabinNumber: cabinForm.cabinNumber,
+        department: cabinForm.department,
+        verificationStatus: cabinForm.verificationStatus || 'Verified'
+      });
+      setStatusMsg(
+        `${cabinForm.verificationStatus === 'Verified' ? 'Verified' : 'Assigned provisional'} cabin ${cabinForm.cabinNumber} for ${cabinForm.facultyName || cabinForm.facultyId}.`
+      );
+      await onDataChanged();
+      await loadAdminData();
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  return (
+    <div className="pm-modal-backdrop" onClick={onClose}>
+      <div className="pm-modal pm-modal-wide" onClick={(e) => e.stopPropagation()}>
+        <div className="pm-modal-header">
+          <div className="pm-modal-title">
+            <Shield size={18} /> Presidency Maps — Admin & Campus Survey Console
+          </div>
+          <div className="pm-inline-row">
+            {user && (
+              <button type="button" className="pm-btn-sm" onClick={handleLogout}>
+                <LogOut size={14} /> Logout ({user.username})
+              </button>
+            )}
+            <button type="button" className="pm-icon-ghost" onClick={onClose}>
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+
+        <div className="pm-modal-body">
+          {!user ? (
+            <form onSubmit={handleLogin} className="pm-login-box">
+              <Lock size={28} />
+              <h3>Administrator / Surveyor Sign In</h3>
+              <p>Sign in with your role-based account configured in environment variables.</p>
+              {loginError && <div className="pm-error-box">{loginError}</div>}
+              <input
+                type="text"
+                placeholder="Username (admin or surveyor)"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button type="submit" className="pm-btn-primary">Sign In</button>
+            </form>
+          ) : (
+            <>
+              <div className="pm-admin-tabs">
+                <button type="button" className={tab === 'overview' ? 'active' : ''} onClick={() => setTab('overview')}>
+                  <Activity size={15} /> Quality & Analytics
+                </button>
+                <button type="button" className={tab === 'locations' ? 'active' : ''} onClick={() => setTab('locations')}>
+                  <MapPin size={15} /> Locations ({locations.length})
+                </button>
+                <button type="button" className={tab === 'pathways' ? 'active' : ''} onClick={() => setTab('pathways')}>
+                  <Route size={15} /> Live Pathways ({pathways.length})
+                </button>
+                <button type="button" className={tab === 'moderation' ? 'active' : ''} onClick={() => setTab('moderation')}>
+                  <CheckCircle size={15} /> Moderation ({reports.filter((r) => r.status === 'Pending').length + photoQueue.filter((p) => p.verificationStatus === 'Pending').length})
+                </button>
+                <button type="button" className={tab === 'faculty' ? 'active' : ''} onClick={() => setTab('faculty')}>
+                  <UserCheck size={15} /> Faculty Cabins
+                </button>
+                <button type="button" className={tab === 'survey' ? 'active' : ''} onClick={() => setTab('survey')}>
+                  <ClipboardCheck size={15} /> Survey & Sync
+                </button>
+              </div>
+
+              {statusMsg && <div className="pm-inline-notice">{statusMsg}</div>}
+
+              {/* TAB 1: QUALITY & ANALYTICS */}
+              {tab === 'overview' && dashboardData && (
+                <div className="pm-admin-panel">
+                  <div className="pm-stat-grid">
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.dataQuality.locations.verified}</strong>
+                      <span>Verified Locations</span>
+                    </div>
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.dataQuality.locations.estimated}</strong>
+                      <span>Estimated Locations</span>
+                    </div>
+                    <div className="pm-stat-card warn">
+                      <strong>{dashboardData.dataQuality.locations.pendingVerification}</strong>
+                      <span>Pending Survey</span>
+                    </div>
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.dataQuality.pathways.open}/{dashboardData.dataQuality.pathways.total}</strong>
+                      <span>Open Pathways</span>
+                    </div>
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.dataQuality.indoorAndDirectory?.buildingsTotal ?? buildingsList.length} / {dashboardData.dataQuality.indoorAndDirectory?.floorsTotal ?? 0}</strong>
+                      <span>Buildings / Floors</span>
+                    </div>
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.dataQuality.indoorAndDirectory?.facultyVerified ?? 0} / {dashboardData.dataQuality.indoorAndDirectory?.facultyTotal ?? 0}</strong>
+                      <span>Verified Cabins / Faculty</span>
+                    </div>
+                    <div className="pm-stat-card warn">
+                      <strong>{dashboardData.dataQuality.indoorAndDirectory?.facultyProvisional ?? 0}</strong>
+                      <span>Provisional Demo Cabins</span>
+                    </div>
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.analytics.totalNavigationSessions}</strong>
+                      <span>Dijkstra Sessions</span>
+                    </div>
+                    <div className="pm-stat-card warn">
+                      <strong>{dashboardData.dataQuality.locations.conflictingRecords}</strong>
+                      <span>Map Conflicts Flagged</span>
+                    </div>
+                  </div>
+
+                  <div className="pm-two-col">
+                    <div className="pm-card-section">
+                      <h4>Top Navigated Destinations</h4>
+                      {dashboardData.analytics.popularDestinations.length === 0 ? (
+                        <small>No navigation sessions recorded yet.</small>
+                      ) : (
+                        dashboardData.analytics.popularDestinations.map((d) => (
+                          <div key={d.locationId} className="pm-list-row">
+                            <span>{d.officialName}</span>
+                            <b>{d.popularityCount} trips</b>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                    <div className="pm-card-section">
+                      <h4>Frequently Searched Facilities</h4>
+                      {dashboardData.analytics.topSearched.length === 0 ? (
+                        <small>No searches logged yet.</small>
+                      ) : (
+                        dashboardData.analytics.topSearched.map((s) => (
+                          <div key={s.locationId} className="pm-list-row">
+                            <span>{s.officialName}</span>
+                            <b>{s.searchCount} searches</b>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 2: LOCATIONS */}
+              {tab === 'locations' && (
+                <div className="pm-admin-panel">
+                  {user.role === 'admin' && (
+                    <form onSubmit={handleCreateLocation} className="pm-card-section pm-form-grid">
+                      <h4>Add New Campus Location</h4>
+                      <input
+                        type="text"
+                        placeholder="Unique ID (e.g. robotics_lab)"
+                        value={newLoc.locationId}
+                        onChange={(e) => setNewLoc({ ...newLoc, locationId: e.target.value })}
+                        required
+                      />
+                      <input
+                        type="text"
+                        placeholder="Official Name"
+                        value={newLoc.officialName}
+                        onChange={(e) => setNewLoc({ ...newLoc, officialName: e.target.value })}
+                        required
+                      />
+                      <select
+                        value={newLoc.category}
+                        onChange={(e) => setNewLoc({ ...newLoc, category: e.target.value })}
+                      >
+                        <option value="Academic">Academic</option>
+                        <option value="Administrative">Administrative</option>
+                        <option value="Facility">Facility</option>
+                        <option value="Dining">Dining</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Parking">Parking</option>
+                        <option value="Health">Health</option>
+                      </select>
+                      <button type="submit" className="pm-btn-primary">Create & Place on Map</button>
+                    </form>
+                  )}
+
+                  <div className="pm-table-list">
+                    {locations.map((loc) => (
+                      <div key={loc.locationId} className="pm-list-row">
+                        <div>
+                          <strong>{loc.officialName}</strong>{' '}
+                          <span className="pm-sub-badge">{loc.provenance?.verificationStatus}</span>
+                          <div className="pm-sub-meta">
+                            {loc.latitude != null ? `${loc.latitude.toFixed(5)}, ${loc.longitude.toFixed(5)}` : 'Missing coordinates'} • {loc.provenance?.source}
+                          </div>
+                        </div>
+                        {user.role === 'admin' && (
+                          <div className="pm-inline-row">
+                            <button
+                              type="button"
+                              className="pm-btn-sm"
+                              onClick={() => {
+                                onClose();
+                                onStartPlacementMode(loc.locationId, loc.officialName);
+                              }}
+                            >
+                              Set Pin on Map
+                            </button>
+                            {loc.provenance?.verificationStatus !== 'Verified' && loc.latitude != null && (
+                              <button
+                                type="button"
+                                className="pm-btn-sm-primary"
+                                onClick={() => handleMarkVerified(loc)}
+                              >
+                                Mark Verified
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 3: LIVE PATHWAYS */}
+              {tab === 'pathways' && (
+                <div className="pm-admin-panel">
+                  <form onSubmit={handleCreatePathway} className="pm-card-section pm-form-grid">
+                    <h4>Connect Two Graph Nodes</h4>
+                    <select
+                      value={newPath.fromNode}
+                      onChange={(e) => setNewPath({ ...newPath, fromNode: e.target.value })}
+                      required
+                    >
+                      <option value="">From Node...</option>
+                      {graphNodes.map((n) => (
+                        <option key={n.nodeId} value={n.nodeId}>{n.name} ({n.nodeId})</option>
+                      ))}
+                    </select>
+                    <select
+                      value={newPath.toNode}
+                      onChange={(e) => setNewPath({ ...newPath, toNode: e.target.value })}
+                      required
+                    >
+                      <option value="">To Node...</option>
+                      {graphNodes.map((n) => (
+                        <option key={n.nodeId} value={n.nodeId}>{n.name} ({n.nodeId})</option>
+                      ))}
+                    </select>
+                    <input
+                      type="number"
+                      step="0.1"
+                      placeholder="Measured distance (m, optional)"
+                      value={newPath.distanceMeters}
+                      onChange={(e) => setNewPath({ ...newPath, distanceMeters: e.target.value })}
+                    />
+                    <button type="submit" className="pm-btn-primary">Add Walkway Edge</button>
+                  </form>
+
+                  <div className="pm-table-list">
+                    {pathways.map((pw) => (
+                      <div key={pw.edgeId} className="pm-list-row">
+                        <div>
+                          <strong>{pw.edgeId}</strong> ({pw.distanceMeters} m)
+                          <div className="pm-sub-meta">{pw.fromNode} ↔ {pw.toNode}</div>
+                        </div>
+                        {user.role === 'admin' && (
+                          <div className="pm-inline-row">
+                            <select
+                              value={pw.status}
+                              onChange={(e) => handlePathwayUpdate(pw.edgeId, { status: e.target.value })}
+                            >
+                              <option value="Open">Open</option>
+                              <option value="Closed">Closed</option>
+                              <option value="Under Maintenance">Under Maintenance</option>
+                              <option value="Restricted">Restricted</option>
+                              <option value="Temporarily Blocked">Temporarily Blocked</option>
+                            </select>
+                            <select
+                              value={pw.congestion}
+                              onChange={(e) => handlePathwayUpdate(pw.edgeId, { congestion: e.target.value })}
+                            >
+                              <option value="Low">Low Congestion</option>
+                              <option value="Moderate">Moderate</option>
+                              <option value="High">High</option>
+                            </select>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 4: MODERATION */}
+              {tab === 'moderation' && (
+                <div className="pm-admin-panel">
+                  <div className="pm-card-section">
+                    <h4>Pathway & Location Issue Reports</h4>
+                    {reports.length === 0 ? <small>No reports submitted.</small> : reports.map((r) => (
+                      <div key={r.reportId} className="pm-list-row">
+                        <div>
+                          <strong>{r.reportType}</strong> ({r.status}) — {r.description}
+                          <div className="pm-sub-meta">
+                            By {r.reporterName} • Pathway: {r.targetPathwayId || 'N/A'} • Location: {r.targetLocationId || 'N/A'}
+                          </div>
+                        </div>
+                        {user.role === 'admin' && r.status === 'Pending' && (
+                          <div className="pm-inline-row">
+                            <button type="button" className="pm-btn-sm-primary" onClick={() => handleReviewReport(r.reportId, 'Approved')}>Approve</button>
+                            <button type="button" className="pm-btn-sm" onClick={() => handleReviewReport(r.reportId, 'Rejected')}>Reject</button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {user.role === 'admin' && (
+                    <div className="pm-card-section">
+                      <h4>Photo Submissions Queue</h4>
+                      {photoQueue.map((p) => (
+                        <div key={p._id} className="pm-list-row">
+                          <div className="pm-inline-row">
+                            <img src={resolveAssetUrl(p.imageUrl)} alt={p.caption} className="pm-thumb" />
+                            <div>
+                              <strong>{p.caption}</strong> ({p.verificationStatus})
+                              <div className="pm-sub-meta">Location: {p.locationId} • Source: {p.uploaderOrSource}</div>
+                            </div>
+                          </div>
+                          {p.verificationStatus === 'Pending' && (
+                            <div className="pm-inline-row">
+                              <button type="button" className="pm-btn-sm-primary" onClick={() => handleModeratePhoto(p._id, 'Approved')}>Approve</button>
+                              <button type="button" className="pm-btn-sm" onClick={() => handleModeratePhoto(p._id, 'Rejected')}>Reject</button>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* TAB 5: CAMPUS SURVEY MODE & OSM SYNC */}
+              {tab === 'survey' && (
+                <div className="pm-admin-panel">
+                  <div className="pm-two-col">
+                    <form onSubmit={handleSubmitLocationSurvey} className="pm-card-section pm-form-stack">
+                      <h4>1. On-Site Building Entrance GPS Capture</h4>
+                      <select
+                        value={surveyTargetId}
+                        onChange={(e) => {
+                          setSurveyTargetId(e.target.value);
+                          const found = locations.find((l) => l.locationId === e.target.value);
+                          if (found) setSurveyName(found.officialName);
+                        }}
+                        required
+                      >
+                        <option value="">Select building / pending facility...</option>
+                        {locations.map((l) => (
+                          <option key={l.locationId} value={l.locationId}>
+                            {l.officialName} ({l.provenance?.verificationStatus})
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="text"
+                        placeholder="Survey Notes (e.g. Ramp width, entrance wing)"
+                        value={surveyNotes}
+                        onChange={(e) => setSurveyNotes(e.target.value)}
+                      />
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={(e) => setSurveyPhoto(e.target.files?.[0] || null)}
+                      />
+                      <div className="pm-sub-meta">
+                        {userPosition
+                          ? `Live GPS: ${userPosition.latitude.toFixed(6)}, ${userPosition.longitude.toFixed(6)} (±${userPosition.accuracy}m)`
+                          : 'Enable GPS tracking on map to capture live coordinates.'}
+                      </div>
+                      <button type="submit" className="pm-btn-primary" disabled={!userPosition}>
+                        Capture Entrance GPS & Save Survey
+                      </button>
+                    </form>
+
+                    <div className="pm-card-section pm-form-stack">
+                      <h4>2. Walked Pathway Track & Data Exports</h4>
+                      <p className="pm-sub-meta">
+                        Walk along a connecting walkway with GPS active to record real geometry and measured length.
+                      </p>
+                      <div className="pm-inline-row">
+                        <button
+                          type="button"
+                          className={isRecordingWalk ? 'pm-btn-danger-sm' : 'pm-btn-primary'}
+                          onClick={() => setIsRecordingWalk((r) => !r)}
+                          disabled={!userPosition}
+                        >
+                          {isRecordingWalk ? `Stop Recording (${walkTrack.length} pts)` : 'Start Pathway Walk'}
+                        </button>
+                        {walkTrack.length >= 2 && (
+                          <button type="button" className="pm-btn-sm-primary" onClick={handleSubmitWalkedPathway}>
+                            Save Walked Path
+                          </button>
+                        )}
+                      </div>
+
+                      <hr />
+                      <h4>3. Export & Controlled OSM Sync</h4>
+                      <div className="pm-inline-row">
+                        <a className="pm-btn-outline" href={api.exportCampusUrl('geojson')} target="_blank" rel="noreferrer">
+                          <Download size={14} /> Export GeoJSON
+                        </a>
+                        <a className="pm-btn-outline" href={api.exportCampusUrl('csv')} target="_blank" rel="noreferrer">
+                          <Download size={14} /> Export CSV
+                        </a>
+                        {user.role === 'admin' && (
+                          <button type="button" className="pm-btn-outline" onClick={handleOsmSync}>
+                            <RefreshCw size={14} /> Sync OSM Snapshot
+                          </button>
+                        )}
+                      </div>
+                      {osmSyncResult && (
+                        <div className="pm-inline-notice">
+                          Source: {osmSyncResult.source}<br />
+                          Verified Protected: {osmSyncResult.protectedVerifiedCount} • New Staged POIs: {osmSyncResult.stagedSuggestions.length}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="pm-card-section">
+                    <h4>Submitted Field Survey Records</h4>
+                    {surveyRecords.map((sr) => (
+                      <div key={sr.surveyId} className="pm-list-row">
+                        <div>
+                          <strong>{sr.name}</strong> ({sr.recordType} • {sr.status})
+                          <div className="pm-sub-meta">
+                            By {sr.surveyorName} • Accuracy: ±{sr.gpsAccuracyMeters ?? '?'}m • Method: {sr.measurementMethod}
+                          </div>
+                        </div>
+                        {user.role === 'admin' && sr.status === 'Submitted' && (
+                          <button type="button" className="pm-btn-sm-primary" onClick={() => handleApproveSurvey(sr.surveyId)}>
+                            Approve & Publish
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 5: FACULTY CABIN ASSIGNMENT & VERIFICATION */}
+              {tab === 'faculty' && (
+                <div className="pm-admin-panel">
+                  <div className="pm-two-col">
+                    <div className="pm-card-section">
+                      <h4>1. Search & Filter Faculty ({facultyList.length} shown)</h4>
+                      <div className="pm-inline-row" style={{ marginBottom: 8 }}>
+                        <input
+                          type="text"
+                          placeholder="Name, cabin ID, or school..."
+                          value={facultyQuery}
+                          onChange={(e) => setFacultyQuery(e.target.value)}
+                        />
+                        <button
+                          type="button"
+                          className="pm-btn-sm-primary"
+                          onClick={() => loadFacultyList(facultyQuery, facultyFilters)}
+                        >
+                          Search
+                        </button>
+                      </div>
+
+                      <div className="pm-faculty-controls-grid" style={{ marginBottom: 10 }}>
+                        <select
+                          value={facultyFilters.school}
+                          onChange={(e) => {
+                            const next = { ...facultyFilters, school: e.target.value, department: 'All' };
+                            setFacultyFilters(next);
+                            loadFacultyList(facultyQuery, next);
+                          }}
+                        >
+                          <option value="All">All Schools</option>
+                          {facultyMeta.schools.map((s) => (
+                            <option key={s} value={s}>{s}</option>
+                          ))}
+                        </select>
+
+                        <select
+                          value={facultyFilters.department}
+                          onChange={(e) => {
+                            const next = { ...facultyFilters, department: e.target.value };
+                            setFacultyFilters(next);
+                            loadFacultyList(facultyQuery, next);
+                          }}
+                        >
+                          <option value="All">All Departments</option>
+                          {facultyMeta.departments.map((d) => (
+                            <option key={d} value={d}>{d}</option>
+                          ))}
+                        </select>
+
+                        <select
+                          value={facultyFilters.buildingId}
+                          onChange={(e) => {
+                            const next = { ...facultyFilters, buildingId: e.target.value, floorId: 'All' };
+                            setFacultyFilters(next);
+                            loadFacultyList(facultyQuery, next);
+                          }}
+                        >
+                          <option value="All">All Buildings</option>
+                          {buildingsList.map((b) => (
+                            <option key={b.buildingId} value={b.buildingId}>{b.officialName}</option>
+                          ))}
+                        </select>
+
+                        <select
+                          value={facultyFilters.floorId}
+                          onChange={(e) => {
+                            const next = { ...facultyFilters, floorId: e.target.value };
+                            setFacultyFilters(next);
+                            loadFacultyList(facultyQuery, next);
+                          }}
+                        >
+                          <option value="All">All Floors</option>
+                          {facultyMeta.floors.map((fl) => (
+                            <option key={fl.floorId} value={fl.floorId}>
+                              {fl.floorName} ({fl.buildingId})
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          value={facultyFilters.status}
+                          onChange={(e) => {
+                            const next = { ...facultyFilters, status: e.target.value };
+                            setFacultyFilters(next);
+                            loadFacultyList(facultyQuery, next);
+                          }}
+                        >
+                          <option value="All">All Statuses</option>
+                          <option value="Verified">Verified</option>
+                          <option value="Provisional">Provisional</option>
+                          <option value="Pending verification">Pending Survey</option>
+                        </select>
+                      </div>
+
+                      <div className="pm-list-scroll" style={{ maxHeight: 300, overflowY: 'auto' }}>
+                        {facultyList.map((f) => (
+                          <button
+                            key={f.facultyId}
+                            type="button"
+                            className={`pm-list-row ${cabinForm.facultyId === f.facultyId ? 'active' : ''}`}
+                            style={{ width: '100%', textAlign: 'left', cursor: 'pointer', border: 'none', background: cabinForm.facultyId === f.facultyId ? '#e8f0fe' : 'transparent' }}
+                            onClick={() =>
+                              setCabinForm((prev) => ({
+                                ...prev,
+                                facultyId: f.facultyId,
+                                facultyName: f.name,
+                                buildingId: f.buildingId || prev.buildingId,
+                                floorId: f.floorId || prev.floorId,
+                                cabinNumber: f.cabinNumber || '',
+                                department: f.department || f.school,
+                                verificationStatus: f.verificationStatus === 'Verified' ? 'Verified' : 'Provisional'
+                              }))
+                            }
+                          >
+                            <div>
+                              <strong>{f.name}</strong>
+                              <div className="pm-sub-meta">
+                                {f.school} •{' '}
+                                {f.verificationStatus === 'Verified'
+                                  ? `Verified: ${f.cabinNumber}`
+                                  : f.verificationStatus === 'Provisional'
+                                    ? `PROVISIONAL: ${f.cabinNumber}`
+                                    : 'Cabin unverified'}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <form className="pm-card-section pm-form-stack" onSubmit={handleVerifyFacultyCabin}>
+                      <h4>2. Edit, Reassign, or Verify Cabin</h4>
+                      <div className="pm-sub-meta">
+                        Selected Faculty: <strong>{cabinForm.facultyName || 'None selected'}</strong>
+                      </div>
+                      <label className="pm-sub-meta">Building</label>
+                      <select
+                        value={cabinForm.buildingId}
+                        onChange={(e) => {
+                          const bId = e.target.value;
+                          const bld = buildingsList.find((b) => b.buildingId === bId);
+                          setCabinForm((prev) => ({
+                            ...prev,
+                            buildingId: bId,
+                            floorId: bld?.floors?.[0]?.floorId || ''
+                          }));
+                        }}
+                      >
+                        {buildingsList.map((b) => (
+                          <option key={b.buildingId} value={b.buildingId}>
+                            {b.officialName}
+                          </option>
+                        ))}
+                      </select>
+
+                      <label className="pm-sub-meta">Floor</label>
+                      <select
+                        value={cabinForm.floorId}
+                        onChange={(e) => setCabinForm({ ...cabinForm, floorId: e.target.value })}
+                      >
+                        {(buildingsList.find((b) => b.buildingId === cabinForm.buildingId)?.floors || []).map((fl) => (
+                          <option key={fl.floorId} value={fl.floorId}>
+                            {fl.floorName}
+                          </option>
+                        ))}
+                      </select>
+
+                      <label className="pm-sub-meta">Unique Cabin ID</label>
+                      <input
+                        type="text"
+                        placeholder="Unique Cabin ID (e.g. SOM-104 or DEMO-SOM-F1-01)"
+                        value={cabinForm.cabinNumber}
+                        onChange={(e) => setCabinForm({ ...cabinForm, cabinNumber: e.target.value })}
+                        required
+                      />
+                      <label className="pm-sub-meta">Department</label>
+                      <input
+                        type="text"
+                        placeholder="Department"
+                        value={cabinForm.department}
+                        onChange={(e) => setCabinForm({ ...cabinForm, department: e.target.value })}
+                      />
+                      <label className="pm-sub-meta">Verification Status</label>
+                      <select
+                        value={cabinForm.verificationStatus}
+                        onChange={(e) => setCabinForm({ ...cabinForm, verificationStatus: e.target.value })}
+                      >
+                        <option value="Verified">Verified (Official / Confirmed)</option>
+                        <option value="Provisional">PROVISIONAL — NOT VERIFIED (Demo)</option>
+                      </select>
+                      <button type="submit" className="pm-btn-primary" disabled={!cabinForm.facultyId}>
+                        Save & Link Cabin to Indoor Graph
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

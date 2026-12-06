@@ -1,0 +1,1600 @@
+[
+  {
+    "floorId": "som_gf",
+    "buildingId": "school_of_management",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "som_gf_corr_main",
+        "label": "Central Ground Corridor",
+        "points": [
+          [
+            120,
+            240
+          ],
+          [
+            680,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "som_gf_corr_vert",
+        "label": "Lobby Spine",
+        "points": [
+          [
+            400,
+            90
+          ],
+          [
+            400,
+            390
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Official Website (Library in Management Block) + Project Confirmation (MCA -> SOM)",
+      "verificationStatus": "Estimated",
+      "notes": "Survey-ready Ground Floor layout. Use Campus Survey Floor Editor to refine exact room numbers."
+    }
+  },
+  {
+    "floorId": "som_f1",
+    "buildingId": "school_of_management",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "som_f1_corr_main",
+        "label": "First Floor Corridor",
+        "points": [
+          [
+            140,
+            240
+          ],
+          [
+            660,
+            240
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Multi-Floor Model",
+      "verificationStatus": "Pending verification",
+      "notes": "First Floor structure ready for classroom & faculty cabin survey mapping."
+    }
+  },
+  {
+    "floorId": "f_block_gf",
+    "buildingId": "f_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "f_gf_corr",
+        "label": "F Block Ground Corridor",
+        "points": [
+          [
+            130,
+            230
+          ],
+          [
+            670,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Official 2026 PDF (Pages 3-5)",
+      "verificationStatus": "Verified",
+      "notes": "Seminar Hall 1 & 2 confirmed in F Block."
+    }
+  },
+  {
+    "floorId": "e_block_gf",
+    "buildingId": "e_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "e_gf_corr",
+        "label": "E Block Ground Corridor",
+        "points": [
+          [
+            140,
+            230
+          ],
+          [
+            660,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Official 2026 PDF (Pages 3-4)",
+      "verificationStatus": "Verified",
+      "notes": "Seminar Hall 4 confirmed in E Block."
+    }
+  },
+  {
+    "floorId": "l_block_gf",
+    "buildingId": "l_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "l_gf_corr",
+        "label": "L Block Ground Corridor",
+        "points": [
+          [
+            160,
+            240
+          ],
+          [
+            640,
+            240
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "OSM way:1303226374 & 2026 PDF",
+      "verificationStatus": "Estimated",
+      "notes": "Ground entrance connecting stairs & elevator to 5th Floor."
+    }
+  },
+  {
+    "floorId": "l_block_f5",
+    "buildingId": "l_block",
+    "floorNumber": 5,
+    "floorName": "5th Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "l_f5_corr",
+        "label": "L Block 5th Floor Corridor",
+        "points": [
+          [
+            160,
+            240
+          ],
+          [
+            640,
+            240
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Official 2026 PDF (Page 4)",
+      "verificationStatus": "Verified",
+      "notes": "Indoor Games & Gym confirmed on L Block 5th Floor."
+    }
+  },
+  {
+    "floorId": "d_block_gf",
+    "buildingId": "d_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "d_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "h_block_gf",
+    "buildingId": "h_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "h_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "j_block_gf",
+    "buildingId": "j_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "j_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "k_block_gf",
+    "buildingId": "k_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "k_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "n_block_gf",
+    "buildingId": "n_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "n_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "p_block_gf",
+    "buildingId": "p_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "p_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "q_block_gf",
+    "buildingId": "q_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "q_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "r_block_gf",
+    "buildingId": "r_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "r_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "s_block_gf",
+    "buildingId": "s_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "s_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "u_block_gf",
+    "buildingId": "u_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "u_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "admission_block_gf",
+    "buildingId": "admission_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "admission_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "hr_block_gf",
+    "buildingId": "hr_block",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "hr_block_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "coe_office_gf",
+    "buildingId": "coe_office",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "coe_office_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "dsa_office_gf",
+    "buildingId": "dsa_office",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "dsa_office_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "auditorium_gf",
+    "buildingId": "auditorium",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "auditorium_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "canteen_gf",
+    "buildingId": "canteen",
+    "floorNumber": 0,
+    "floorName": "Ground Floor",
+    "svgWidth": 800,
+    "svgHeight": 460,
+    "corridors": [
+      {
+        "id": "canteen_gf_corr",
+        "label": "Survey-Ready Ground Corridor",
+        "points": [
+          [
+            180,
+            230
+          ],
+          [
+            620,
+            230
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Survey-Ready Floor Template",
+      "verificationStatus": "Pending verification",
+      "notes": "Interior rooms require on-site survey mapping."
+    }
+  },
+  {
+    "floorId": "som_f2",
+    "buildingId": "school_of_management",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "som_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "som_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo SOM Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "d_block_f1",
+    "buildingId": "d_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "d_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "d_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Info Science Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "d_block_f2",
+    "buildingId": "d_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "d_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "d_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Info Science Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "e_block_f1",
+    "buildingId": "e_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "e_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "e_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo CSE Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "e_block_f2",
+    "buildingId": "e_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "e_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "e_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo CSE Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "e_block_f3",
+    "buildingId": "e_block",
+    "floorNumber": 3,
+    "floorName": "Third Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "e_block_f3_corr_main",
+        "label": "Third Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "e_block_f3_corr_spine",
+        "label": "Third Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo CSE Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "h_block_f1",
+    "buildingId": "h_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "h_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "h_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Engineering Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "h_block_f2",
+    "buildingId": "h_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "h_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "h_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Engineering Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "h_block_f3",
+    "buildingId": "h_block",
+    "floorNumber": 3,
+    "floorName": "Third Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "h_block_f3_corr_main",
+        "label": "Third Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "h_block_f3_corr_spine",
+        "label": "Third Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Engineering Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "j_block_f1",
+    "buildingId": "j_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "j_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "j_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Engineering Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "j_block_f2",
+    "buildingId": "j_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "j_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "j_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Engineering Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "j_block_f3",
+    "buildingId": "j_block",
+    "floorNumber": 3,
+    "floorName": "Third Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "j_block_f3_corr_main",
+        "label": "Third Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "j_block_f3_corr_spine",
+        "label": "Third Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Engineering Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "f_block_f1",
+    "buildingId": "f_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "f_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "f_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Liberal Arts Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "f_block_f2",
+    "buildingId": "f_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "f_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "f_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Liberal Arts Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "k_block_f1",
+    "buildingId": "k_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "k_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "k_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Commerce Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "k_block_f2",
+    "buildingId": "k_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "k_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "k_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Commerce Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "n_block_f1",
+    "buildingId": "n_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "n_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "n_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Law Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "n_block_f2",
+    "buildingId": "n_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "n_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "n_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Law Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "p_block_f1",
+    "buildingId": "p_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "p_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "p_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Design Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "p_block_f2",
+    "buildingId": "p_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "p_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "p_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Design Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "q_block_f1",
+    "buildingId": "q_block",
+    "floorNumber": 1,
+    "floorName": "First Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "q_block_f1_corr_main",
+        "label": "First Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "q_block_f1_corr_spine",
+        "label": "First Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Media Studies Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  },
+  {
+    "floorId": "q_block_f2",
+    "buildingId": "q_block",
+    "floorNumber": 2,
+    "floorName": "Second Floor",
+    "svgWidth": 800,
+    "svgHeight": 480,
+    "corridors": [
+      {
+        "id": "q_block_f2_corr_main",
+        "label": "Second Floor Central Corridor",
+        "points": [
+          [
+            110,
+            240
+          ],
+          [
+            690,
+            240
+          ]
+        ]
+      },
+      {
+        "id": "q_block_f2_corr_spine",
+        "label": "Second Floor Faculty Wing Spine",
+        "points": [
+          [
+            400,
+            120
+          ],
+          [
+            400,
+            360
+          ]
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Provisional Demo Faculty-Room Zone Layout",
+      "verificationStatus": "Provisional",
+      "notes": "PROVISIONAL — NOT VERIFIED: Demo Faculty-Room Zone floor (Demo Media Studies Faculty Zone) configured for project demonstration until confirmed by campus survey."
+    }
+  }
+]

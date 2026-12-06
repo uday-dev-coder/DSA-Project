@@ -1,0 +1,1281 @@
+[
+  {
+    "buildingId": "school_of_management",
+    "locationId": "school_of_management",
+    "officialName": "School of Management (MBA / SOM Block)",
+    "alternativeNames": [
+      "MBA/SOM Block",
+      "SOM",
+      "MCA Department",
+      "Management Block"
+    ],
+    "category": "Academic",
+    "latitude": 13.168254,
+    "longitude": 77.535442,
+    "mainEntranceCoordinates": {
+      "latitude": 13.168305,
+      "longitude": 77.53566,
+      "graphNodeId": "node_som_entrance"
+    },
+    "polygon": [
+      [
+        13.168425,
+        77.535185
+      ],
+      [
+        13.168242,
+        77.535605
+      ],
+      [
+        13.1682,
+        77.535586
+      ],
+      [
+        13.16814,
+        77.535725
+      ],
+      [
+        13.168051,
+        77.535684
+      ],
+      [
+        13.168294,
+        77.535125
+      ],
+      [
+        13.168425,
+        77.535185
+      ]
+    ],
+    "numberOfFloors": 3,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "/uploads/campus/main-gate-day.png",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Cross-Checked OSM & 2026 PDF"
+    }
+  },
+  {
+    "buildingId": "d_block",
+    "locationId": "d_block",
+    "officialName": "D Block",
+    "alternativeNames": [
+      "Block D"
+    ],
+    "category": "Academic",
+    "latitude": 13.169337,
+    "longitude": 77.533478,
+    "mainEntranceCoordinates": {
+      "latitude": 13.169598,
+      "longitude": 77.533266,
+      "graphNodeId": "node_d_block_walk"
+    },
+    "polygon": [
+      [
+        13.169165,
+        77.533591
+      ],
+      [
+        13.169322,
+        77.533195
+      ],
+      [
+        13.169595,
+        77.533308
+      ],
+      [
+        13.169439,
+        77.533705
+      ],
+      [
+        13.169165,
+        77.533591
+      ]
+    ],
+    "numberOfFloors": 3,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Cross-Checked OSM & 2026 PDF"
+    }
+  },
+  {
+    "buildingId": "e_block",
+    "locationId": "e_block",
+    "officialName": "E Block",
+    "alternativeNames": [
+      "Block E",
+      "Seminar Hall 4"
+    ],
+    "category": "Academic",
+    "latitude": 13.16908,
+    "longitude": 77.533271,
+    "mainEntranceCoordinates": {
+      "latitude": 13.169025,
+      "longitude": 77.533107,
+      "graphNodeId": "node_e_block_walk"
+    },
+    "polygon": [
+      [
+        13.169251,
+        77.533167
+      ],
+      [
+        13.169096,
+        77.533585
+      ],
+      [
+        13.168812,
+        77.533474
+      ],
+      [
+        13.168929,
+        77.53316
+      ],
+      [
+        13.169092,
+        77.533224
+      ],
+      [
+        13.16913,
+        77.53312
+      ],
+      [
+        13.169251,
+        77.533167
+      ]
+    ],
+    "numberOfFloors": 4,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor",
+      "Third Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Cross-Checked OSM & 2026 PDF"
+    }
+  },
+  {
+    "buildingId": "f_block",
+    "locationId": "f_block",
+    "officialName": "F Block (Seminar Hall 1 & 2)",
+    "alternativeNames": [
+      "Block F",
+      "Seminar Hall 1",
+      "Seminar Hall 2"
+    ],
+    "category": "Academic",
+    "latitude": 13.168657,
+    "longitude": 77.533328,
+    "mainEntranceCoordinates": {
+      "latitude": 13.168749,
+      "longitude": 77.533027,
+      "graphNodeId": "node_f_block_walk"
+    },
+    "polygon": [
+      [
+        13.168707,
+        77.53348
+      ],
+      [
+        13.16885,
+        77.533133
+      ],
+      [
+        13.168627,
+        77.533036
+      ],
+      [
+        13.168501,
+        77.533344
+      ],
+      [
+        13.168612,
+        77.533393
+      ],
+      [
+        13.168596,
+        77.533431
+      ],
+      [
+        13.168707,
+        77.53348
+      ]
+    ],
+    "numberOfFloors": 3,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Cross-Checked OSM & 2026 PDF"
+    }
+  },
+  {
+    "buildingId": "l_block",
+    "locationId": "l_block",
+    "officialName": "L Block",
+    "alternativeNames": [
+      "Block L",
+      "Indoor Games & Gym"
+    ],
+    "category": "Academic",
+    "latitude": 13.168367,
+    "longitude": 77.533049,
+    "mainEntranceCoordinates": {
+      "latitude": 13.168279,
+      "longitude": 77.53275,
+      "graphNodeId": "node_l_block_walk"
+    },
+    "polygon": [
+      [
+        13.168542,
+        77.532926
+      ],
+      [
+        13.168375,
+        77.533347
+      ],
+      [
+        13.168104,
+        77.533234
+      ],
+      [
+        13.168271,
+        77.532813
+      ],
+      [
+        13.168542,
+        77.532926
+      ]
+    ],
+    "numberOfFloors": 2,
+    "floorNames": [
+      "Ground Floor",
+      "5th Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Cross-Checked OSM & 2026 PDF"
+    }
+  },
+  {
+    "buildingId": "h_block",
+    "locationId": "h_block",
+    "officialName": "H Block",
+    "alternativeNames": [
+      "Block H"
+    ],
+    "category": "Academic",
+    "latitude": 13.168671,
+    "longitude": 77.533954,
+    "mainEntranceCoordinates": {
+      "latitude": 13.168264,
+      "longitude": 77.534157,
+      "graphNodeId": "node_h_block_walk"
+    },
+    "polygon": [
+      [
+        13.169015,
+        77.533698
+      ],
+      [
+        13.168971,
+        77.533816
+      ],
+      [
+        13.168891,
+        77.533785
+      ],
+      [
+        13.168849,
+        77.533901
+      ],
+      [
+        13.168776,
+        77.533873
+      ],
+      [
+        13.168805,
+        77.533794
+      ],
+      [
+        13.168696,
+        77.533752
+      ],
+      [
+        13.168685,
+        77.533783
+      ],
+      [
+        13.168759,
+        77.533812
+      ],
+      [
+        13.168697,
+        77.533981
+      ],
+      [
+        13.168748,
+        77.534001
+      ],
+      [
+        13.168768,
+        77.533945
+      ],
+      [
+        13.168825,
+        77.533967
+      ],
+      [
+        13.168804,
+        77.534025
+      ],
+      [
+        13.16888,
+        77.534053
+      ],
+      [
+        13.168779,
+        77.534324
+      ],
+      [
+        13.168694,
+        77.534291
+      ],
+      [
+        13.168724,
+        77.534209
+      ],
+      [
+        13.168694,
+        77.534197
+      ],
+      [
+        13.168676,
+        77.534245
+      ],
+      [
+        13.16859,
+        77.534212
+      ],
+      [
+        13.168663,
+        77.534014
+      ],
+      [
+        13.168576,
+        77.53398
+      ],
+      [
+        13.168503,
+        77.534181
+      ],
+      [
+        13.168409,
+        77.534145
+      ],
+      [
+        13.168437,
+        77.53407
+      ],
+      [
+        13.168413,
+        77.534061
+      ],
+      [
+        13.168385,
+        77.534139
+      ],
+      [
+        13.168299,
+        77.534105
+      ],
+      [
+        13.168374,
+        77.533901
+      ],
+      [
+        13.168436,
+        77.533924
+      ],
+      [
+        13.168455,
+        77.533871
+      ],
+      [
+        13.168501,
+        77.533888
+      ],
+      [
+        13.168553,
+        77.533744
+      ],
+      [
+        13.168633,
+        77.533775
+      ],
+      [
+        13.168663,
+        77.533694
+      ],
+      [
+        13.168744,
+        77.533725
+      ],
+      [
+        13.168786,
+        77.53361
+      ],
+      [
+        13.169015,
+        77.533698
+      ]
+    ],
+    "numberOfFloors": 4,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor",
+      "Third Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "j_block",
+    "locationId": "j_block",
+    "officialName": "J Block",
+    "alternativeNames": [
+      "Block J"
+    ],
+    "category": "Academic",
+    "latitude": 13.168489,
+    "longitude": 77.533596,
+    "mainEntranceCoordinates": {
+      "latitude": 13.16838,
+      "longitude": 77.53352,
+      "graphNodeId": "node_j_block_walk"
+    },
+    "polygon": [
+      [
+        13.168387,
+        77.533613
+      ],
+      [
+        13.168434,
+        77.533489
+      ],
+      [
+        13.168641,
+        77.533571
+      ],
+      [
+        13.168594,
+        77.533695
+      ],
+      [
+        13.168387,
+        77.533613
+      ]
+    ],
+    "numberOfFloors": 4,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor",
+      "Third Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "k_block",
+    "locationId": "k_block",
+    "officialName": "K Block",
+    "alternativeNames": [
+      "Block K"
+    ],
+    "category": "Academic",
+    "latitude": 13.16838,
+    "longitude": 77.53392,
+    "mainEntranceCoordinates": {
+      "latitude": 13.168265,
+      "longitude": 77.53388,
+      "graphNodeId": "node_k_block_walk"
+    },
+    "polygon": [],
+    "numberOfFloors": 3,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "n_block",
+    "locationId": "n_block",
+    "officialName": "N Block",
+    "alternativeNames": [
+      "Block N"
+    ],
+    "category": "Academic",
+    "latitude": 13.16808,
+    "longitude": 77.5336,
+    "mainEntranceCoordinates": {
+      "latitude": 13.168044,
+      "longitude": 77.534062,
+      "graphNodeId": "node_n_block_walk"
+    },
+    "polygon": [
+      [
+        13.168416,
+        77.533429
+      ],
+      [
+        13.168153,
+        77.534091
+      ],
+      [
+        13.167071,
+        77.533638
+      ],
+      [
+        13.167333,
+        77.532976
+      ],
+      [
+        13.168416,
+        77.533429
+      ]
+    ],
+    "numberOfFloors": 3,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "p_block",
+    "locationId": "p_block",
+    "officialName": "P Block",
+    "alternativeNames": [
+      "Block P"
+    ],
+    "category": "Academic",
+    "latitude": 13.167878,
+    "longitude": 77.533513,
+    "mainEntranceCoordinates": {
+      "latitude": 13.167823,
+      "longitude": 77.533967,
+      "graphNodeId": "node_p_block_walk"
+    },
+    "polygon": [],
+    "numberOfFloors": 3,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "q_block",
+    "locationId": "q_block",
+    "officialName": "Q Block",
+    "alternativeNames": [
+      "Block Q"
+    ],
+    "category": "Academic",
+    "latitude": 13.16765,
+    "longitude": 77.53345,
+    "mainEntranceCoordinates": {
+      "latitude": 13.16759,
+      "longitude": 77.533867,
+      "graphNodeId": "node_q_block_walk"
+    },
+    "polygon": [],
+    "numberOfFloors": 3,
+    "floorNames": [
+      "Ground Floor",
+      "First Floor",
+      "Second Floor"
+    ],
+    "floorPlanRef": "Includes Provisional Demo Faculty-Room Zones (Pending official campus survey)",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "r_block",
+    "locationId": "r_block",
+    "officialName": "R Block",
+    "alternativeNames": [
+      "Block R"
+    ],
+    "category": "Academic",
+    "latitude": 13.16742,
+    "longitude": 77.53338,
+    "mainEntranceCoordinates": {
+      "latitude": 13.167038,
+      "longitude": 77.533629,
+      "graphNodeId": "node_r_block_walk"
+    },
+    "polygon": [],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "s_block",
+    "locationId": "s_block",
+    "officialName": "S Block",
+    "alternativeNames": [
+      "Block S"
+    ],
+    "category": "Academic",
+    "latitude": 13.16696,
+    "longitude": 77.53312,
+    "mainEntranceCoordinates": {
+      "latitude": 13.167171,
+      "longitude": 77.533008,
+      "graphNodeId": "node_s_block_walk"
+    },
+    "polygon": [
+      [
+        13.167069,
+        77.533025
+      ],
+      [
+        13.166877,
+        77.533509
+      ],
+      [
+        13.166638,
+        77.533409
+      ],
+      [
+        13.16683,
+        77.532925
+      ],
+      [
+        13.167069,
+        77.533025
+      ]
+    ],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "u_block",
+    "locationId": "u_block",
+    "officialName": "U Block",
+    "alternativeNames": [
+      "Block U"
+    ],
+    "category": "Academic",
+    "latitude": 13.16682,
+    "longitude": 77.53322,
+    "mainEntranceCoordinates": {
+      "latitude": 13.167009,
+      "longitude": 77.533481,
+      "graphNodeId": "node_u_block_walk"
+    },
+    "polygon": [],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "admission_block",
+    "locationId": "admission_block",
+    "officialName": "Admission Office & Block",
+    "alternativeNames": [
+      "Admission Block",
+      "Registrar Office"
+    ],
+    "category": "Administrative",
+    "latitude": 13.169155,
+    "longitude": 77.534019,
+    "mainEntranceCoordinates": {
+      "latitude": 13.169113,
+      "longitude": 77.534254,
+      "graphNodeId": "node_admission_approach"
+    },
+    "polygon": [
+      [
+        13.169263,
+        77.533982
+      ],
+      [
+        13.169208,
+        77.53416
+      ],
+      [
+        13.168985,
+        77.534071
+      ],
+      [
+        13.169056,
+        77.5339
+      ],
+      [
+        13.169263,
+        77.533982
+      ]
+    ],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Cross-Checked OSM & 2026 PDF"
+    }
+  },
+  {
+    "buildingId": "hr_block",
+    "locationId": "hr_block",
+    "officialName": "HR Block",
+    "alternativeNames": [
+      "HR"
+    ],
+    "category": "Administrative",
+    "latitude": 13.168653,
+    "longitude": 77.534943,
+    "mainEntranceCoordinates": {
+      "latitude": 13.16874,
+      "longitude": 77.534405,
+      "graphNodeId": "node_hr_entrance"
+    },
+    "polygon": [
+      [
+        13.168739,
+        77.534564
+      ],
+      [
+        13.169065,
+        77.534651
+      ],
+      [
+        13.168953,
+        77.535013
+      ],
+      [
+        13.168874,
+        77.534988
+      ],
+      [
+        13.168775,
+        77.535293
+      ],
+      [
+        13.168732,
+        77.535279
+      ],
+      [
+        13.168727,
+        77.535294
+      ],
+      [
+        13.168695,
+        77.535395
+      ],
+      [
+        13.16871,
+        77.5354
+      ],
+      [
+        13.16865,
+        77.535583
+      ],
+      [
+        13.168549,
+        77.535548
+      ],
+      [
+        13.168601,
+        77.535387
+      ],
+      [
+        13.168533,
+        77.535363
+      ],
+      [
+        13.16852,
+        77.535402
+      ],
+      [
+        13.168413,
+        77.535382
+      ],
+      [
+        13.168449,
+        77.535097
+      ],
+      [
+        13.168576,
+        77.535108
+      ],
+      [
+        13.168572,
+        77.535243
+      ],
+      [
+        13.168591,
+        77.535249
+      ],
+      [
+        13.16866,
+        77.535039
+      ],
+      [
+        13.168494,
+        77.534987
+      ],
+      [
+        13.168514,
+        77.534924
+      ],
+      [
+        13.168477,
+        77.534907
+      ],
+      [
+        13.168391,
+        77.535118
+      ],
+      [
+        13.168323,
+        77.535087
+      ],
+      [
+        13.16848,
+        77.534742
+      ],
+      [
+        13.168558,
+        77.534779
+      ],
+      [
+        13.168758,
+        77.534844
+      ],
+      [
+        13.168802,
+        77.5347
+      ],
+      [
+        13.16863,
+        77.534644
+      ],
+      [
+        13.168645,
+        77.534608
+      ],
+      [
+        13.168597,
+        77.5346
+      ],
+      [
+        13.168617,
+        77.534511
+      ],
+      [
+        13.168537,
+        77.534486
+      ],
+      [
+        13.168575,
+        77.534381
+      ],
+      [
+        13.168748,
+        77.534421
+      ],
+      [
+        13.168743,
+        77.534447
+      ],
+      [
+        13.169023,
+        77.534529
+      ],
+      [
+        13.169002,
+        77.5346
+      ],
+      [
+        13.168746,
+        77.534521
+      ],
+      [
+        13.168739,
+        77.534564
+      ]
+    ],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "coe_office",
+    "locationId": "coe_office",
+    "officialName": "Controller of Examination (COE)",
+    "alternativeNames": [
+      "COE"
+    ],
+    "category": "Administrative",
+    "latitude": 13.1685,
+    "longitude": 77.53505,
+    "mainEntranceCoordinates": {
+      "latitude": 13.16846,
+      "longitude": 77.53506,
+      "graphNodeId": "node_coe_entrance"
+    },
+    "polygon": [],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "dsa_office",
+    "locationId": "dsa_office",
+    "officialName": "DSA Office (Student Affairs)",
+    "alternativeNames": [
+      "DSA"
+    ],
+    "category": "Administrative",
+    "latitude": 13.16842,
+    "longitude": 77.53525,
+    "mainEntranceCoordinates": {
+      "latitude": 13.16843,
+      "longitude": 77.53535,
+      "graphNodeId": "node_dsa_entrance"
+    },
+    "polygon": [],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "auditorium",
+    "locationId": "auditorium",
+    "officialName": "University Auditorium",
+    "alternativeNames": [
+      "Auditorium"
+    ],
+    "category": "Facility",
+    "latitude": 13.168114,
+    "longitude": 77.536561,
+    "mainEntranceCoordinates": {
+      "latitude": 13.16818,
+      "longitude": 77.53647,
+      "graphNodeId": "node_auditorium_entrance"
+    },
+    "polygon": [
+      [
+        13.16815,
+        77.536634
+      ],
+      [
+        13.16819,
+        77.536489
+      ],
+      [
+        13.168061,
+        77.536452
+      ],
+      [
+        13.168021,
+        77.536597
+      ],
+      [
+        13.16815,
+        77.536634
+      ]
+    ],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "/uploads/campus/auditorium-interior.jpg",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "canteen",
+    "locationId": "canteen",
+    "officialName": "Main Canteen & Cafeteria",
+    "alternativeNames": [
+      "Canteen",
+      "Cafeteria"
+    ],
+    "category": "Dining",
+    "latitude": 13.168393,
+    "longitude": 77.536134,
+    "mainEntranceCoordinates": {
+      "latitude": 13.168558,
+      "longitude": 77.536114,
+      "graphNodeId": "node_canteen_west"
+    },
+    "polygon": [
+      [
+        13.168511,
+        77.535951
+      ],
+      [
+        13.168444,
+        77.536275
+      ],
+      [
+        13.168421,
+        77.536388
+      ],
+      [
+        13.168188,
+        77.536337
+      ],
+      [
+        13.168279,
+        77.5359
+      ],
+      [
+        13.168511,
+        77.535951
+      ]
+    ],
+    "numberOfFloors": 1,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "/uploads/campus/cafeteria-seating.jpg",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Verified",
+      "verificationMethod": "Cross-Checked OSM & 2026 PDF"
+    }
+  },
+  {
+    "buildingId": "central_library",
+    "locationId": "central_library",
+    "officialName": "Central Library (Knowledge Resource Center)",
+    "alternativeNames": [
+      "Library",
+      "KRC"
+    ],
+    "category": "Facility",
+    "latitude": 13.168084,
+    "longitude": 77.535966,
+    "mainEntranceCoordinates": {
+      "latitude": 13.168185,
+      "longitude": 77.53612,
+      "graphNodeId": "node_library_entrance"
+    },
+    "polygon": [
+      [
+        13.168049,
+        77.535944
+      ],
+      [
+        13.168204,
+        77.535603
+      ],
+      [
+        13.168288,
+        77.535644
+      ],
+      [
+        13.16828,
+        77.535663
+      ],
+      [
+        13.168325,
+        77.535685
+      ],
+      [
+        13.16812,
+        77.536138
+      ],
+      [
+        13.168089,
+        77.536208
+      ],
+      [
+        13.167996,
+        77.536164
+      ],
+      [
+        13.1679,
+        77.536383
+      ],
+      [
+        13.167762,
+        77.536319
+      ],
+      [
+        13.167947,
+        77.535897
+      ],
+      [
+        13.168049,
+        77.535944
+      ]
+    ],
+    "numberOfFloors": null,
+    "floorNames": [
+      "Ground Floor"
+    ],
+    "floorPlanRef": "Official 2026 PDF & Survey Model",
+    "photoUrl": "/uploads/campus/library-reading-room.jpg",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Estimated",
+      "verificationMethod": "OSM Estimate"
+    }
+  },
+  {
+    "buildingId": "oat",
+    "locationId": "oat",
+    "officialName": "O.A.T. (Open Air Theatre)",
+    "alternativeNames": [
+      "OAT",
+      "Amphitheatre"
+    ],
+    "category": "Landmark",
+    "latitude": null,
+    "longitude": null,
+    "mainEntranceCoordinates": {
+      "latitude": null,
+      "longitude": null,
+      "graphNodeId": null
+    },
+    "polygon": [],
+    "numberOfFloors": null,
+    "floorNames": [],
+    "floorPlanRef": "Pending official floor plan",
+    "photoUrl": "",
+    "provenance": {
+      "source": "OpenStreetMap & Official 2026 University References",
+      "verificationStatus": "Pending verification",
+      "verificationMethod": "Pending Survey"
+    }
+  }
+]
