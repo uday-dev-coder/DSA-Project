@@ -26,7 +26,7 @@ export function signAuthToken(user) {
   );
 }
 
-export function extractToken(req) {
+export function extractToken(req, cookieName = 'pm_token') {
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith('Bearer ')) {
     return authHeader.slice(7).trim();
@@ -35,12 +35,24 @@ export function extractToken(req) {
   if (cookieHeader) {
     for (const part of cookieHeader.split(';')) {
       const [k, ...rest] = part.trim().split('=');
-      if (k === 'pm_token') {
+      if (k === cookieName) {
         return decodeURIComponent(rest.join('='));
       }
     }
   }
   return null;
+}
+
+export function extractPortalUser(req) {
+  const token = extractToken(req, 'pm_user_token');
+  if (!token) return null;
+  try {
+    const payload = jwt.verify(token, getJwtSecret());
+    if (!['student', 'faculty'].includes(payload.role)) return null;
+    return payload;
+  } catch {
+    return null;
+  }
 }
 
 export function optionalAuth(req, _res, next) {

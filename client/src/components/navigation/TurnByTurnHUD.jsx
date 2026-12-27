@@ -1,8 +1,10 @@
 import {
   ArrowUp,
+  CheckCircle2,
   CornerUpLeft,
   CornerUpRight,
   Flag,
+  Footprints,
   Layers,
   Pause,
   Play,
@@ -33,6 +35,7 @@ export default function TurnByTurnHUD({
   onPrevStep,
   onTogglePause,
   onOpenIndoorRoute,
+  onLogRouteWalk,
   onEndNavigation
 }) {
   if (!activeRoute) return null;
@@ -41,6 +44,11 @@ export default function TurnByTurnHUD({
   const remainingSteps = instructions.slice(currentStepIdx);
   const remainingDist = remainingSteps.reduce((acc, s) => acc + (s.distanceMeters || 0), 0);
   const remainingMins = Math.max(1, Math.ceil(remainingDist / 80));
+  const walkStepsRemaining = Math.max(1, Math.round(remainingDist / 0.75));
+  const progressPct = instructions.length > 1
+    ? Math.round((currentStepIdx / (instructions.length - 1)) * 100)
+    : 100;
+  const isAtFinalStep = currentStepIdx >= instructions.length - 1;
 
   return (
     <div className="pm-nav-hud">
@@ -79,11 +87,36 @@ export default function TurnByTurnHUD({
         </div>
       )}
 
+      {isAtFinalStep && (
+        <div className="pm-hud-arrival-bar">
+          <span>
+            <CheckCircle2 size={15} /> Approaching / Arrived at <strong>{destinationName}</strong>
+          </span>
+          <div className="pm-inline-row">
+            {onLogRouteWalk && (
+              <button type="button" className="pm-btn-sm-primary" onClick={() => onLogRouteWalk(activeRoute)}>
+                <Footprints size={13} /> Log {Math.round((activeRoute.totalDistanceMeters || 0) / 0.75)} Steps
+              </button>
+            )}
+            {(activeRoute.isMultiLevel || activeRoute.targetBuildingId) && (
+              <button type="button" className="pm-btn-sm" onClick={() => onOpenIndoorRoute?.(activeRoute)}>
+                <Layers size={13} /> Open Floor Plan
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Progress Track */}
+      <div className="pm-hud-progress-track" aria-hidden="true">
+        <div className="pm-hud-progress-fill" style={{ width: `${progressPct}%` }} />
+      </div>
+
       {/* Bottom Live Progress Bar */}
       <div className="pm-hud-footer">
         <div className="pm-hud-eta">
           <strong>{remainingMins} min</strong>
-          <span>{formatDistance(remainingDist)} remaining</span>
+          <span>{formatDistance(remainingDist)} • ~{walkStepsRemaining} steps left</span>
         </div>
 
         <div className="pm-hud-controls">

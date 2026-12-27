@@ -15,6 +15,11 @@ import adminRouter from './routes/admin.js';
 import sharingRouter from './routes/sharing.js';
 import buildingsRouter from './routes/buildings.js';
 import facultyRouter from './routes/faculty.js';
+import chatRouter from './routes/chat.js';
+import authRouter from './routes/auth.js';
+import stepsRouter from './routes/steps.js';
+import reviewsRouter from './routes/reviews.js';
+import pulseRouter from './routes/pulse.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -27,11 +32,15 @@ export function createApp() {
     .map((o) => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
+  const isProd = process.env.NODE_ENV === 'production';
   const allowVercelPreviews = process.env.ALLOW_VERCEL_PREVIEWS === 'true';
   const corsOriginChecker = (origin, callback) => {
     if (!origin) return callback(null, true);
     const normalized = origin.replace(/\/+$/, '');
     if (allowedOrigins.includes(normalized)) return callback(null, true);
+    if (!isProd && /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(normalized)) {
+      return callback(null, true);
+    }
     if (allowVercelPreviews && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)) {
       return callback(null, true);
     }
@@ -99,6 +108,11 @@ export function createApp() {
   app.use('/api/sharing', sharingRouter);
   app.use('/api/buildings', buildingsRouter);
   app.use('/api/faculty', facultyRouter);
+  app.use('/api/chat', chatRouter);
+  app.use('/api/auth', authRouter);
+  app.use('/api/steps', stepsRouter);
+  app.use('/api/reviews', reviewsRouter);
+  app.use('/api/campus/pulse', pulseRouter);
 
   const clientDist = path.resolve(__dirname, '..', '..', 'client', 'dist');
   if (fs.existsSync(clientDist)) {

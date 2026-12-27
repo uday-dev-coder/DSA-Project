@@ -12,3 +12,5 @@ export { PathwayReport } from './PathwayReport.js';
 export { NavigationSession } from './NavigationSession.js';
 export { LocationSharingSession } from './LocationSharingSession.js';
 export { CampusSurveyRecord } from './CampusSurveyRecord.js';
+export { DailyStepLog } from './DailyStepLog.js';
+export { Review } from './Review.js';

@@ -5,15 +5,18 @@ import {
   Camera,
   CheckCircle2,
   Clock,
+  Copy,
   Heart,
   Layers,
   MapPin,
   Navigation,
+  QrCode,
   ShieldAlert,
   Upload
 } from 'lucide-react';
 import { api, resolveAssetUrl } from '../../services/api.js';
 import { CATEGORY_STYLE, VERIFICATION_BADGE, formatDistance } from '../../utils/mapConfig.js';
+import { buildCampusShareUrl, buildQrSvgDataUri } from '../../utils/qrSvg.js';
 
 export default function DestinationCard({
   location,
@@ -34,12 +37,16 @@ export default function DestinationCard({
   const [photoFile, setPhotoFile] = useState(null);
   const [uploadMsg, setUploadMsg] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [showQrCard, setShowQrCard] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
     if (!location?.locationId) return;
     let active = true;
     setLoading(true);
     setBuildingInfo(null);
+    setShowQrCard(false);
+    setCopiedLink(false);
     api
       .getLocationDetails(location.locationId)
       .then((data) => {
@@ -192,7 +199,42 @@ export default function DestinationCard({
           >
             <AlertTriangle size={15} /> Report
           </button>
+          <button
+            type="button"
+            className={`pm-btn-outline ${showQrCard ? 'saved' : ''}`}
+            onClick={() => setShowQrCard((s) => !s)}
+            title="Share deep-link & QR code"
+          >
+            <QrCode size={15} /> Share / QR
+          </button>
         </div>
+
+        {showQrCard && (
+          <div className="pm-qr-share-card">
+            <img
+              src={buildQrSvgDataUri(buildCampusShareUrl({ locationId: loc.locationId }))}
+              alt={`QR Code for ${loc.officialName}`}
+              className="pm-qr-img"
+            />
+            <div className="pm-qr-info">
+              <strong>Campus Deep-Link QR</strong>
+              <small>Scan or share to jump straight to {loc.officialName}.</small>
+              <button
+                type="button"
+                className="pm-btn-sm-primary"
+                onClick={() => {
+                  const url = buildCampusShareUrl({ locationId: loc.locationId });
+                  navigator.clipboard?.writeText(url).then(() => {
+                    setCopiedLink(true);
+                    setTimeout(() => setCopiedLink(false), 2200);
+                  }).catch(() => {});
+                }}
+              >
+                <Copy size={13} /> {copiedLink ? 'Link Copied!' : 'Copy Share URL'}
+              </button>
+            </div>
+          </div>
+        )}
 
         {uploadMsg && <div className="pm-inline-notice">{uploadMsg}</div>}
 

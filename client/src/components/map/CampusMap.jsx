@@ -71,8 +71,27 @@ function createSharedUserPin() {
   });
 }
 
+function createPreviewWalkerIcon() {
+  return L.divIcon({
+    className: 'pm-preview-walker-wrap',
+    html: `<div class="pm-preview-walker-pin"><span></span></div>`,
+    iconSize: [26, 26],
+    iconAnchor: [13, 13]
+  });
+}
+
+function createGraphNodeIcon(isFromSelected) {
+  return L.divIcon({
+    className: 'pm-gnode-wrap',
+    html: `<div class="pm-gnode-dot ${isFromSelected ? 'selected' : ''}"></div>`,
+    iconSize: [16, 16],
+    iconAnchor: [8, 8]
+  });
+}
+
 function MapController({ focusTarget, routeCoords, mapInstanceRef }) {
   const map = useMap();
+  const lastFitSigRef = useRef('');
 
   useEffect(() => {
     mapInstanceRef.current = map;
@@ -86,7 +105,15 @@ function MapController({ focusTarget, routeCoords, mapInstanceRef }) {
 
   useEffect(() => {
     if (routeCoords && routeCoords.length >= 2) {
-      map.fitBounds(routeCoords, { padding: [70, 70], maxZoom: 19 });
+      const first = routeCoords[0];
+      const last = routeCoords[routeCoords.length - 1];
+      const sig = `${routeCoords.length}:${first?.[0]},${first?.[1]}->${last?.[0]},${last?.[1]}`;
+      if (sig !== lastFitSigRef.current) {
+        lastFitSigRef.current = sig;
+        map.fitBounds(routeCoords, { padding: [70, 70], maxZoom: 19 });
+      }
+    } else {
+      lastFitSigRef.current = '';
     }
   }, [routeCoords, map]);
 
@@ -134,7 +161,14 @@ export default function CampusMap({
   focusTarget,
   sharedPeerLocation,
   placementMode,
-  onPlacementClick
+  onPlacementClick,
+  graphNodes = [],
+  nodePickMode = null,
+  previewCoord = null,
+  crowdAdvisory = null,
+  showCrowdOverlay = true,
+  onToggleCrowdOverlay,
+  onSelectRouteOption
 }) {
   const mapRef = useRef(null);
   const [baseLayer, setBaseLayer] = useState('osm'); // 'osm' | 'satellite'
@@ -146,6 +180,11 @@ export default function CampusMap({
   const mappedLocations = useMemo(
     () => locations.filter((l) => l.latitude != null && l.longitude != null),
     [locations]
+  );
+
+  const outdoorPickNodes = useMemo(
+    () => (nodePickMode ? graphNodes.filter((n) => !n.floorId && n.latitude != null && n.longitude != null) : []),
+    [graphNodes, nodePickMode]
   );
 
   const outdoorPathways = useMemo(
@@ -162,6 +201,14 @@ export default function CampusMap({
     activeRoute?.outdoorCoordinates?.length >= 2
       ? activeRoute.outdoorCoordinates
       : activeRoute?.coordinates || null;
+
+  const crowdedEdgeLookup = useMemo(() => {
+    const map = new Map();
+    for (const ce of crowdAdvisory?.crowdedEdges || []) {
+      map.set(ce.edgeId, ce);
+    }
+    return map;
+  }, [crowdAdvisory]);
 
   const userIcon = useMemo(
     () => createUserLocationIcon(userPosition?.heading ?? null),
@@ -218,11 +265,12 @@ export default function CampusMap({
     if (pw.status === 'Restricted') {
       return { color: '#d97706', weight: 3.5, dashArray: '4 5', opacity: 0.85 };
     }
-    if (pw.congestion === 'High') {
-      return { color: '#ea580c', weight: 3.5, opacity: 0.85 };
+    const crowdInfo = showCrowdOverlay ? crowdedEdgeLookup.get(pw.edgeId) : null;
+    if (pw.congestion === 'High' || crowdInfo?.level === 'High') {
+      return { color: '#ea580c', weight: 4, dashArray: '5 4', opacity: 0.9 };
     }
-    if (pw.congestion === 'Moderate') {
-      return { color: '#eab308', weight: 3, opacity: 0.8 };
+    if (pw.congestion === 'Moderate' || crowdInfo?.level === 'Moderate') {
+      return { color: '#eab308', weight: 3.5, dashArray: '4 4', opacity: 0.85 };
     }
     return { color: '#10b981', weight: 2.5, opacity: 0.65 };
   };
@@ -294,6 +342,69 @@ export default function CampusMap({
             </Polyline>
           ))}
 
+        {/* Time-Based & Event Crowd Hotspots Overlay */}
+        {showCrowdOverlay &&
+          crowdAdvisory?.crowdedAreas?.map((spot) => {
+            if (spot.latitude == null || spot.longitude == null) return null;
+            const isHigh = spot.level === 'High';
+            return (
+              <Circle
+                key={`crowd-${crowdAdvisory.timeSlot}-${spot.locationId}`}
+                center={[spot.latitude, spot.longitude]}
+                radius={spot.radiusMeters || 36}
+                pathOptions={{
+                  color: isHigh ? '#dc2626' : '#d97706',
+                  weight: 2,
+                  dashArray: '4 4',
+                  fillColor: isHigh ? '#ef4444' : '#f59e0b',
+                  fillOpacity: isHigh ? 0.22 : 0.16
+                }}
+              >
+                <Tooltip direction="top">
+                  <div style={{ fontSize: '12px' }}>
+                    <strong>{spot.officialName}</strong> ({spot.level} Crowd • {crowdAdvisory.label})<br />
+                    {spot.reason}<br />
+                    <em>Relocate: {spot.relocationTip}</em>
+                  </div>
+                </Tooltip>
+              </Circle>
+            );
+          })}
+
+        {/* Alternate Suggested Paths (Clickable Gray Polylines under Primary Route) */}
+        {(activeRoute?.alternativeRoutes || []).map((opt) => {
+          const isSelected = (activeRoute?.routeIndex ?? 0) === opt.routeIndex;
+          const optCoords = opt.outdoorCoordinates?.length >= 2 ? opt.outdoorCoordinates : opt.coordinates;
+          if (isSelected || !optCoords || optCoords.length < 2) return null;
+          return (
+            <Polyline
+              key={`alt-route-${opt.routeIndex}`}
+              positions={optCoords}
+              pathOptions={{
+                color: '#64748b',
+                weight: 5.5,
+                opacity: 0.78,
+                dashArray: '8 6',
+                lineCap: 'round',
+                lineJoin: 'round'
+              }}
+              eventHandlers={{
+                click: () => onSelectRouteOption?.(opt)
+              }}
+            >
+              <Tooltip sticky>
+                <div style={{ fontSize: '12px' }}>
+                  <strong>{opt.title}</strong> ({opt.badge})<br />
+                  {opt.totalDistanceMeters} m • ~{opt.estimatedMinutes} min walk
+                  {opt.deltaMeters > 0 ? ` (+${opt.deltaMeters} m)` : ''}
+                  <br />
+                  <em>Click line to switch route</em>
+                </div>
+              </Tooltip>
+            </Polyline>
+          );
+        })}
+
         {/* Active Dijkstra Route Polyline */}
         {routeCoords && routeCoords.length >= 2 && (
           <>
@@ -308,6 +419,36 @@ export default function CampusMap({
             <Marker position={routeCoords[routeCoords.length - 1]} icon={createDestPin()} zIndexOffset={900} />
           </>
         )}
+
+        {/* Route Preview Walk Simulation Marker (Separate from Real GPS) */}
+        {previewCoord && (
+          <Marker position={previewCoord} icon={createPreviewWalkerIcon()} zIndexOffset={980}>
+            <Tooltip permanent direction="top" offset={[0, -14]}>
+              Route Preview Simulation
+            </Tooltip>
+          </Marker>
+        )}
+
+        {/* Admin Visual Graph Node Pickers for Connecting Pathways */}
+        {nodePickMode &&
+          outdoorPickNodes.map((gn) => {
+            const isFrom = nodePickMode.fromNode?.nodeId === gn.nodeId;
+            return (
+              <Marker
+                key={`pick-${gn.nodeId}`}
+                position={[gn.latitude, gn.longitude]}
+                icon={createGraphNodeIcon(isFrom)}
+                zIndexOffset={960}
+                eventHandlers={{
+                  click: () => nodePickMode.onPickNode?.(gn)
+                }}
+              >
+                <Tooltip direction="top" offset={[0, -8]}>
+                  <strong>{gn.name}</strong> ({gn.nodeId})
+                </Tooltip>
+              </Marker>
+            );
+          })}
 
         {/* Campus Building & Facility Markers */}
         {mappedLocations.map((loc) => {
@@ -389,6 +530,24 @@ export default function CampusMap({
         </div>
       )}
 
+      {/* Visual Node Pick Mode Banner */}
+      {nodePickMode && (
+        <div className="pm-placement-banner">
+          <span>
+            {nodePickMode.fromNode ? (
+              <>
+                Start Node: <strong>{nodePickMode.fromNode.name}</strong> — Now click an End Graph Node on the map
+              </>
+            ) : (
+              <>Click the <strong>Start Graph Node</strong> (purple/blue dots) on the campus map</>
+            )}
+          </span>
+          <button type="button" className="pm-btn-sm" onClick={nodePickMode.onCancel}>
+            Cancel
+          </button>
+        </div>
+      )}
+
       {/* Floating Google Maps-Style Controls (Right Bottom) */}
       <div className="pm-map-controls">
         {showLayerMenu && (
@@ -425,6 +584,14 @@ export default function CampusMap({
                 onChange={(e) => setShowWalkwayNetwork(e.target.checked)}
               />
               <span>Walkway Graph & Status</span>
+            </label>
+            <label className="pm-layer-check">
+              <input
+                type="checkbox"
+                checked={showCrowdOverlay}
+                onChange={(e) => onToggleCrowdOverlay?.(e.target.checked)}
+              />
+              <span>Crowd Radar (Time & Event)</span>
             </label>
           </div>
         )}

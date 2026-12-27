@@ -43,17 +43,79 @@ test('Frontend components contain 3-state mobile sheet, bottom nav, GPS watchPos
   const facSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'faculty', 'FacultyDirectory.jsx'), 'utf-8');
   const geoSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'hooks', 'useGeolocation.js'), 'utf-8');
   const cssSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'main.css'), 'utf-8');
+  const chatSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'chat', 'CampusChatbot.jsx'), 'utf-8');
+  const loginSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'auth', 'LoginPage.jsx'), 'utf-8');
+  const stepSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'steps', 'DailyStepTracker.jsx'), 'utf-8');
+  const reviewSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'modals', 'ReviewModal.jsx'), 'utf-8');
+  const avatarSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'avatar', 'WalkingAvatar.jsx'), 'utf-8');
 
   assert.ok(geoSrc.includes('navigator.geolocation.watchPosition'));
   assert.ok(appSrc.includes('Presidency Maps'));
+  assert.ok(appSrc.includes('CampusChatbot'));
+  assert.ok(appSrc.includes('LoginPage'));
+  assert.ok(appSrc.includes('DailyStepTracker'));
+  assert.ok(appSrc.includes('ReviewModal'));
+  assert.ok(appSrc.includes('WalkingAvatar'));
+  assert.ok(avatarSrc.includes('pm-bitmoji-svg'));
+  assert.ok(reviewSrc.includes('How Was Your Experience?'));
+  assert.ok(stepSrc.includes('Daily Walking Steps'));
+  assert.ok(stepSrc.includes('10000'));
+  assert.ok(loginSrc.includes('Student Login'));
+  assert.ok(loginSrc.includes('Faculty Login'));
+  assert.ok(loginSrc.includes('Continue Directly as Visitor'));
   assert.ok(appSrc.includes('Start Navigation'));
   assert.ok(appSrc.includes('pm-mobile-bottom-nav'));
   assert.ok(appSrc.includes('pm-desktop-collapse-tab'));
   assert.ok(appSrc.includes('PROVISIONAL — NOT VERIFIED'));
   assert.ok(facSrc.includes('View on Map'));
+  assert.ok(chatSrc.includes('Presidency Maps Assistant'));
+  assert.ok(chatSrc.includes('sendChatMessage'));
+  assert.ok(cssSrc.includes('.pm-chatbot-drawer'));
+  assert.ok(cssSrc.includes('.pm-crowd-slot-box'));
+  assert.ok(cssSrc.includes('.pm-alt-route-card'));
+  assert.ok(appSrc.includes('getCrowdStatus'));
+  assert.ok(appSrc.includes('handleSelectRouteOption'));
   assert.ok(cssSrc.includes('@media (max-width: 900px)'));
   assert.ok(cssSrc.includes('@media (max-width: 1024px)'));
   assert.ok(cssSrc.includes('.pm-sidebar.sheet-half'));
   assert.ok(cssSrc.includes('.pm-sidebar.sheet-full'));
   assert.ok(cssSrc.includes('.pm-sheet-grabber'));
+});
+
+
+test('Upgraded client has code-split lazy modals, PWA manifest/SW, QR deep-link generator, voice search, and multi-stop directions', async () => {
+  const { buildQrSvgDataUri } = await import('../src/utils/qrSvg.js');
+  const qrDataUri = buildQrSvgDataUri('https://presidencymaps.edu/?loc=school_of_management');
+  assert.ok(qrDataUri.startsWith('data:image/svg+xml;utf8,'));
+  assert.ok(decodeURIComponent(qrDataUri).includes('<svg'));
+
+  const appSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'App.jsx'), 'utf-8');
+  const dirSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'sidebar', 'DirectionsPanel.jsx'), 'utf-8');
+  const destSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'sidebar', 'DestinationCard.jsx'), 'utf-8');
+  const manifestExists = fs.existsSync(path.join(__dirname, '..', 'public', 'manifest.webmanifest'));
+  const swExists = fs.existsSync(path.join(__dirname, '..', 'public', 'sw.js'));
+
+  assert.ok(manifestExists);
+  assert.ok(swExists);
+  assert.ok(appSrc.includes('lazy(() => import('));
+  assert.ok(appSrc.includes('useVoiceInput'));
+  assert.ok(appSrc.includes('calculateMultiRoute'));
+  assert.ok(dirSrc.includes('Add Stop'));
+  assert.ok(dirSrc.includes('Preview Walk'));
+  assert.ok(destSrc.includes('buildQrSvgDataUri'));
+});
+
+test('Real-world campus operations: Campus Pulse modal, Nearest Essential Dijkstra finder, HUD arrival & off-campus geofence exist', () => {
+  const appSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'App.jsx'), 'utf-8');
+  const hudSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'navigation', 'TurnByTurnHUD.jsx'), 'utf-8');
+  const pulseSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'pulse', 'CampusPulseModal.jsx'), 'utf-8');
+
+  assert.ok(appSrc.includes('CampusPulseModal'));
+  assert.ok(appSrc.includes('handleFindNearestEssential'));
+  assert.ok(appSrc.includes('offCampusInfo'));
+  assert.ok(appSrc.includes('pm_cached_route'));
+  assert.ok(hudSrc.includes('pm-hud-arrival-bar'));
+  assert.ok(hudSrc.includes('pm-hud-progress-track'));
+  assert.ok(pulseSrc.includes('Live Campus Pulse & Operations Board'));
+  assert.ok(pulseSrc.includes('Looks Crowded Here'));
 });

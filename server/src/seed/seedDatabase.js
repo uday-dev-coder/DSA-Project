@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs';
 import { connectDB } from '../config/db.js';
 import {
   Building,
+  DailyStepLog,
   Department,
   Faculty,
   Floor,
@@ -24,11 +25,154 @@ function readJson(filename) {
   return JSON.parse(fs.readFileSync(path.join(dataDir, filename), 'utf-8'));
 }
 
+export async function ensureDemoUsers() {
+  const demo = readJson('demoUsers.json');
+  const defaultStudentPass = process.env.DEMO_STUDENT_PASSWORD || 'student123';
+  const defaultFacultyPass = process.env.DEMO_FACULTY_PASSWORD || 'faculty123';
+
+  const existingUsers = await User.find({
+    role: { $in: ['student', 'faculty'] }
+  })
+    .select('username')
+    .lean();
+  const existingSet = new Set(existingUsers.map((u) => u.username));
+
+  const missingStudents = (demo.students || []).filter((s) => !existingSet.has(s.username));
+  const missingFaculty = (demo.faculty || []).filter((f) => !existingSet.has(f.username));
+
+  if (missingStudents.length > 0) {
+    const studentHash = await bcrypt.hash(defaultStudentPass, 10);
+    await User.insertMany(
+      missingStudents.map((s) => ({
+        username: s.username,
+        email: s.email,
+        passwordHash: studentHash,
+        role: 'student',
+        displayName: s.displayName,
+        idNumber: s.idNumber,
+        department: s.department,
+        buildingId: s.buildingId || null,
+        dailyStepGoal: s.dailyStepGoal || 10000
+      })),
+      { ordered: false }
+    ).catch(() => {});
+  }
+
+  if (missingFaculty.length > 0) {
+    const facultyHash = await bcrypt.hash(defaultFacultyPass, 10);
+    await User.insertMany(
+      missingFaculty.map((f) => ({
+        username: f.username,
+        email: f.email,
+        passwordHash: facultyHash,
+        role: 'faculty',
+        displayName: f.displayName,
+        idNumber: f.idNumber,
+        department: f.department,
+        buildingId: f.buildingId || null,
+        dailyStepGoal: f.dailyStepGoal || 10000
+      })),
+      { ordered: false }
+    ).catch(() => {});
+  }
+
+  // Ensure dummy daily walking steps & 3-day history exist for all 10 students & 10 faculty
+  const now = new Date();
+  const istMs = now.getTime() + 330 * 60 * 1000;
+  const dateKeyToday = new Date(istMs).toISOString().slice(0, 10);
+  const dateKeyYest = new Date(istMs - 86400000).toISOString().slice(0, 10);
+  const dateKey2Days = new Date(istMs - 2 * 86400000).toISOString().slice(0, 10);
+
+  const allDummy = [...(demo.students || []), ...(demo.faculty || [])];
+  // Clear empty 0-step auto-created placeholders before seeding dummy steps (preserves any logged steps)
+  await DailyStepLog.deleteMany({
+    username: { $in: allDummy.map((u) => u.username) },
+    dateKey: dateKeyToday,
+    steps: 0,
+    'walks.0': { $exists: false }
+  });
+
+  const stepOps = [];
+  for (let i = 0; i < allDummy.length; i++) {
+    const u = allDummy[i];
+    const goal = u.dailyStepGoal || 10000;
+    const todaySteps = u.dummySteps || 7000;
+    const todayDist = u.dummyDistanceMeters || Math.round(todaySteps * 0.75);
+    const walks = (u.dummyWalks || []).map((w, idx) => ({
+      ...w,
+      loggedAt: new Date(now.getTime() - (u.dummyWalks.length - idx) * 45 * 60 * 1000)
+    }));
+
+    stepOps.push({
+      updateOne: {
+        filter: { username: u.username, dateKey: dateKeyToday },
+        update: {
+          $setOnInsert: {
+            username: u.username,
+            dateKey: dateKeyToday,
+            steps: todaySteps,
+            distanceMeters: todayDist,
+            targetSteps: goal,
+            walks
+          }
+        },
+        upsert: true
+      }
+    });
+
+    const yestSteps = Math.max(3200, Math.round(todaySteps * (0.86 + (i % 3) * 0.11)));
+    stepOps.push({
+      updateOne: {
+        filter: { username: u.username, dateKey: dateKeyYest },
+        update: {
+          $setOnInsert: {
+            username: u.username,
+            dateKey: dateKeyYest,
+            steps: yestSteps,
+            distanceMeters: Math.round(yestSteps * 0.75),
+            targetSteps: goal,
+            walks: [{ label: 'Previous Day Campus Walks', distanceMeters: Math.round(yestSteps * 0.75), steps: yestSteps, source: 'gps' }]
+          }
+        },
+        upsert: true
+      }
+    });
+
+    const twoDaySteps = Math.max(2900, Math.round(todaySteps * (0.78 + ((i + 1) % 3) * 0.12)));
+    stepOps.push({
+      updateOne: {
+        filter: { username: u.username, dateKey: dateKey2Days },
+        update: {
+          $setOnInsert: {
+            username: u.username,
+            dateKey: dateKey2Days,
+            steps: twoDaySteps,
+            distanceMeters: Math.round(twoDaySteps * 0.75),
+            targetSteps: goal,
+            walks: [{ label: 'Campus Walks (2 Days Ago)', distanceMeters: Math.round(twoDaySteps * 0.75), steps: twoDaySteps, source: 'gps' }]
+          }
+        },
+        upsert: true
+      }
+    });
+  }
+
+  if (stepOps.length > 0) {
+    await DailyStepLog.bulkWrite(stepOps, { ordered: false }).catch(() => {});
+  }
+
+  return {
+    addedStudents: missingStudents.length,
+    addedFaculty: missingFaculty.length
+  };
+}
+
 export async function seedIfEmpty({ force = false } = {}) {
   const existingLocations = await Location.countDocuments();
   const existingBuildings = await Building.countDocuments();
   const existingFaculty = await Faculty.countDocuments();
   if (existingLocations > 0 && existingBuildings > 0 && existingFaculty > 0 && !force) {
+    await ensureDemoUsers();
     return { seeded: false, reason: 'Database already populated' };
   }
 
@@ -106,6 +250,8 @@ export async function seedIfEmpty({ force = false } = {}) {
       });
     }
   }
+
+  await ensureDemoUsers();
 
   return {
     seeded: true,

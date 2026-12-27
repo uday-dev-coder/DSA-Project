@@ -1,0 +1,326 @@
+{
+  "students": [
+    {
+      "username": "student1",
+      "email": "student1@presidencyuniversity.in",
+      "displayName": "Aarav Sharma",
+      "idNumber": "20241MCA001",
+      "department": "MCA - School of Management",
+      "buildingId": "school_of_management",
+      "dailyStepGoal": 10000,
+      "dummySteps": 7420,
+      "dummyDistanceMeters": 5565,
+      "dummyWalks": [
+        { "label": "University Main Entrance → School of Management", "distanceMeters": 460, "steps": 613, "source": "route" },
+        { "label": "School of Management → Main Canteen & Cafeteria", "distanceMeters": 225, "steps": 300, "source": "route" },
+        { "label": "Campus Morning Walk (Main Lawn Loop)", "distanceMeters": 4880, "steps": 6507, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student2",
+      "email": "student2@presidencyuniversity.in",
+      "displayName": "Diya Nair",
+      "idNumber": "20241MCA002",
+      "department": "MCA - School of Management",
+      "buildingId": "school_of_management",
+      "dailyStepGoal": 10000,
+      "dummySteps": 10480,
+      "dummyDistanceMeters": 7860,
+      "dummyWalks": [
+        { "label": "Bus Point 2 → School of Management", "distanceMeters": 520, "steps": 693, "source": "route" },
+        { "label": "SOM Block → Central Library", "distanceMeters": 140, "steps": 187, "source": "route" },
+        { "label": "Full Campus Evening Walk", "distanceMeters": 7200, "steps": 9600, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student3",
+      "email": "student3@presidencyuniversity.in",
+      "displayName": "Rohan Kulkarni",
+      "idNumber": "20241CSE003",
+      "department": "B.Tech Computer Science & Engineering",
+      "buildingId": "k_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 6150,
+      "dummyDistanceMeters": 4613,
+      "dummyWalks": [
+        { "label": "Student 2W Parking → K Block", "distanceMeters": 540, "steps": 720, "source": "route" },
+        { "label": "K Block → Cafe Coffee Day & Back", "distanceMeters": 420, "steps": 560, "source": "route" },
+        { "label": "Afternoon Campus Steps", "distanceMeters": 3653, "steps": 4870, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student4",
+      "email": "student4@presidencyuniversity.in",
+      "displayName": "Ananya Reddy",
+      "idNumber": "20241CSE004",
+      "department": "B.Tech CSE (AI & ML)",
+      "buildingId": "h_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 8910,
+      "dummyDistanceMeters": 6683,
+      "dummyWalks": [
+        { "label": "Main Gate → H Block", "distanceMeters": 495, "steps": 660, "source": "route" },
+        { "label": "H Block → Central Library", "distanceMeters": 330, "steps": 440, "source": "route" },
+        { "label": "Sports Field & Lawn Loop", "distanceMeters": 5858, "steps": 7810, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student5",
+      "email": "student5@presidencyuniversity.in",
+      "displayName": "Vikramaditya Rao",
+      "idNumber": "20241ECE005",
+      "department": "B.Tech Electronics & Communication",
+      "buildingId": "e_block",
+      "dailyStepGoal": 12000,
+      "dummySteps": 9340,
+      "dummyDistanceMeters": 7005,
+      "dummyWalks": [
+        { "label": "Entry / Exit West Gate → E Block", "distanceMeters": 480, "steps": 640, "source": "route" },
+        { "label": "E Block → University Auditorium", "distanceMeters": 510, "steps": 680, "source": "route" },
+        { "label": "Football Court Track Walk", "distanceMeters": 6015, "steps": 8020, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student6",
+      "email": "student6@presidencyuniversity.in",
+      "displayName": "Sneha Patel",
+      "idNumber": "20241MBA006",
+      "department": "MBA - School of Management",
+      "buildingId": "school_of_management",
+      "dailyStepGoal": 8000,
+      "dummySteps": 8240,
+      "dummyDistanceMeters": 6180,
+      "dummyWalks": [
+        { "label": "Gate 2 → School of Management", "distanceMeters": 470, "steps": 627, "source": "route" },
+        { "label": "SOM Plaza → Fee Counter & ATM", "distanceMeters": 195, "steps": 260, "source": "route" },
+        { "label": "Campus Break & Lunch Walk", "distanceMeters": 5515, "steps": 7353, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student7",
+      "email": "student7@presidencyuniversity.in",
+      "displayName": "Karthik Gowda",
+      "idNumber": "20241LAW007",
+      "department": "BBA LL.B (Hons.) - School of Law",
+      "buildingId": "d_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 4820,
+      "dummyDistanceMeters": 3615,
+      "dummyWalks": [
+        { "label": "University Main Entrance → D Block", "distanceMeters": 465, "steps": 620, "source": "route" },
+        { "label": "D Block → Main Canteen", "distanceMeters": 405, "steps": 540, "source": "route" },
+        { "label": "Morning Academic Courtyard Walk", "distanceMeters": 2745, "steps": 3660, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student8",
+      "email": "student8@presidencyuniversity.in",
+      "displayName": "Meghana Iyer",
+      "idNumber": "20241DES008",
+      "department": "B.Des - School of Design",
+      "buildingId": "l_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 11260,
+      "dummyDistanceMeters": 8445,
+      "dummyWalks": [
+        { "label": "Main Gate → L Block 5F Studio", "distanceMeters": 615, "steps": 820, "source": "route" },
+        { "label": "L Block → Central Plaza", "distanceMeters": 360, "steps": 480, "source": "route" },
+        { "label": "Evening Campus Fitness Walk", "distanceMeters": 7470, "steps": 9960, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student9",
+      "email": "student9@presidencyuniversity.in",
+      "displayName": "Siddharth Verma",
+      "idNumber": "20241COM009",
+      "department": "B.Com - School of Commerce",
+      "buildingId": "j_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 5390,
+      "dummyDistanceMeters": 4043,
+      "dummyWalks": [
+        { "label": "Main Gate → J Block", "distanceMeters": 510, "steps": 680, "source": "route" },
+        { "label": "J Block → Library & Back", "distanceMeters": 570, "steps": 760, "source": "route" },
+        { "label": "Midday Walk Across Plaza", "distanceMeters": 2963, "steps": 3950, "source": "gps" }
+      ]
+    },
+    {
+      "username": "student10",
+      "email": "student10@presidencyuniversity.in",
+      "displayName": "Priya Deshmukh",
+      "idNumber": "20241PSY010",
+      "department": "B.Sc Psychology - PSoLAS",
+      "buildingId": "f_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 6890,
+      "dummyDistanceMeters": 5168,
+      "dummyWalks": [
+        { "label": "Main Gate → F Block (Seminar Hall 1 & 2)", "distanceMeters": 525, "steps": 700, "source": "route" },
+        { "label": "F Block → Central Fountain", "distanceMeters": 240, "steps": 320, "source": "route" },
+        { "label": "Afternoon Campus Perimeter Walk", "distanceMeters": 4403, "steps": 5870, "source": "gps" }
+      ]
+    }
+  ],
+  "faculty": [
+    {
+      "username": "faculty1",
+      "email": "faculty1@presidencyuniversity.in",
+      "displayName": "Dr. Rajeshwari Menon",
+      "idNumber": "PUFAC001",
+      "department": "Presidency School of Management (MCA / MBA)",
+      "buildingId": "school_of_management",
+      "dailyStepGoal": 10000,
+      "dummySteps": 8640,
+      "dummyDistanceMeters": 6480,
+      "dummyWalks": [
+        { "label": "Faculty 4W Parking → School of Management", "distanceMeters": 255, "steps": 340, "source": "route" },
+        { "label": "SOM Block → Admission Block Meeting", "distanceMeters": 315, "steps": 420, "source": "route" },
+        { "label": "Morning & Evening Lawn Walk", "distanceMeters": 5910, "steps": 7880, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty2",
+      "email": "faculty2@presidencyuniversity.in",
+      "displayName": "Prof. Arvind Krishnan",
+      "idNumber": "PUFAC002",
+      "department": "Presidency School of Information Science",
+      "buildingId": "school_of_management",
+      "dailyStepGoal": 10000,
+      "dummySteps": 10190,
+      "dummyDistanceMeters": 7643,
+      "dummyWalks": [
+        { "label": "Faculty 4W Parking → SOM Wing", "distanceMeters": 270, "steps": 360, "source": "route" },
+        { "label": "SOM → COE & HR Block", "distanceMeters": 210, "steps": 280, "source": "route" },
+        { "label": "Campus Round & Evening Steps", "distanceMeters": 7163, "steps": 9550, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty3",
+      "email": "faculty3@presidencyuniversity.in",
+      "displayName": "Dr. Nandini Bhat",
+      "idNumber": "PUFAC003",
+      "department": "Presidency School of Computer Science & Engineering",
+      "buildingId": "k_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 6720,
+      "dummyDistanceMeters": 5040,
+      "dummyWalks": [
+        { "label": "Faculty Parking → K Block", "distanceMeters": 363, "steps": 484, "source": "route" },
+        { "label": "K Block → F Block Lab Supervision", "distanceMeters": 192, "steps": 256, "source": "route" },
+        { "label": "Campus Walk Segments", "distanceMeters": 4485, "steps": 5980, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty4",
+      "email": "faculty4@presidencyuniversity.in",
+      "displayName": "Prof. Suresh Babu",
+      "idNumber": "PUFAC004",
+      "department": "Presidency School of Computer Science & Engineering",
+      "buildingId": "h_block",
+      "dailyStepGoal": 8000,
+      "dummySteps": 8350,
+      "dummyDistanceMeters": 6263,
+      "dummyWalks": [
+        { "label": "Main Gate → H Block", "distanceMeters": 495, "steps": 660, "source": "route" },
+        { "label": "H Block → Central Library", "distanceMeters": 330, "steps": 440, "source": "route" },
+        { "label": "Campus Fitness Rounds", "distanceMeters": 5438, "steps": 7250, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty5",
+      "email": "faculty5@presidencyuniversity.in",
+      "displayName": "Dr. Kavitha Hegde",
+      "idNumber": "PUFAC005",
+      "department": "Presidency School of Engineering",
+      "buildingId": "e_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 5940,
+      "dummyDistanceMeters": 4455,
+      "dummyWalks": [
+        { "label": "Faculty Parking → E Block", "distanceMeters": 420, "steps": 560, "source": "route" },
+        { "label": "E Block → University Auditorium", "distanceMeters": 510, "steps": 680, "source": "route" },
+        { "label": "Academic Corridor Walk", "distanceMeters": 3525, "steps": 4700, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty6",
+      "email": "faculty6@presidencyuniversity.in",
+      "displayName": "Prof. Harishankar Joshi",
+      "idNumber": "PUFAC006",
+      "department": "Presidency School of Law",
+      "buildingId": "d_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 7180,
+      "dummyDistanceMeters": 5385,
+      "dummyWalks": [
+        { "label": "Faculty Parking → D Block", "distanceMeters": 390, "steps": 520, "source": "route" },
+        { "label": "D Block → Moot Court / Central Plaza", "distanceMeters": 330, "steps": 440, "source": "route" },
+        { "label": "Main Lawn Evening Walk", "distanceMeters": 4665, "steps": 6220, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty7",
+      "email": "faculty7@presidencyuniversity.in",
+      "displayName": "Dr. Deepika Shetty",
+      "idNumber": "PUFAC007",
+      "department": "Presidency School of Commerce",
+      "buildingId": "j_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 9410,
+      "dummyDistanceMeters": 7058,
+      "dummyWalks": [
+        { "label": "Gate 2 → J Block", "distanceMeters": 510, "steps": 680, "source": "route" },
+        { "label": "J Block → Cafe Coffee Day", "distanceMeters": 270, "steps": 360, "source": "route" },
+        { "label": "Evening Lawn Perimeter", "distanceMeters": 6278, "steps": 8370, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty8",
+      "email": "faculty8@presidencyuniversity.in",
+      "displayName": "Prof. Vikramjeet Sen",
+      "idNumber": "PUFAC008",
+      "department": "Presidency School of Design",
+      "buildingId": "l_block",
+      "dailyStepGoal": 12000,
+      "dummySteps": 10850,
+      "dummyDistanceMeters": 8138,
+      "dummyWalks": [
+        { "label": "Faculty Parking → L Block", "distanceMeters": 480, "steps": 640, "source": "route" },
+        { "label": "L Block → School of Management", "distanceMeters": 390, "steps": 520, "source": "route" },
+        { "label": "Campus Cross-Block Walk", "distanceMeters": 7268, "steps": 9690, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty9",
+      "email": "faculty9@presidencyuniversity.in",
+      "displayName": "Dr. Sunita Chatterjee",
+      "idNumber": "PUFAC009",
+      "department": "Presidency School of Media Studies",
+      "buildingId": "n_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 4650,
+      "dummyDistanceMeters": 3488,
+      "dummyWalks": [
+        { "label": "Main Gate → N Block", "distanceMeters": 585, "steps": 780, "source": "route" },
+        { "label": "N Block → Auditorium", "distanceMeters": 420, "steps": 560, "source": "route" },
+        { "label": "Campus Walk Segments", "distanceMeters": 2483, "steps": 3310, "source": "gps" }
+      ]
+    },
+    {
+      "username": "faculty10",
+      "email": "faculty10@presidencyuniversity.in",
+      "displayName": "Prof. Manjunath Hegde",
+      "idNumber": "PUFAC010",
+      "department": "Presidency School of Liberal Arts & Sciences",
+      "buildingId": "f_block",
+      "dailyStepGoal": 10000,
+      "dummySteps": 7890,
+      "dummyDistanceMeters": 5918,
+      "dummyWalks": [
+        { "label": "Faculty Parking → F Block", "distanceMeters": 405, "steps": 540, "source": "route" },
+        { "label": "F Block → Central Library", "distanceMeters": 390, "steps": 520, "source": "route" },
+        { "label": "Big Lawn Walk", "distanceMeters": 5123, "steps": 6830, "source": "gps" }
+      ]
+    }
+  ]
+}

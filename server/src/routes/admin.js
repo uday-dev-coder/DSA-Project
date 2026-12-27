@@ -10,6 +10,7 @@ import {
   Pathway,
   PathwayReport,
   Photo,
+  Review,
   User
 } from '../models/index.js';
 import { requireRole, signAuthToken } from '../middleware/auth.js';
@@ -99,7 +100,9 @@ router.get('/dashboard', requireRole('admin', 'surveyor'), async (_req, res) => 
       totalSessions,
       totalReports,
       pendingReports,
-      dataQuality
+      dataQuality,
+      allReviews,
+      rerouteAgg
     ] = await Promise.all([
       Location.find({ popularityCount: { $gt: 0 } })
         .sort({ popularityCount: -1 })
@@ -115,18 +118,39 @@ router.get('/dashboard', requireRole('admin', 'surveyor'), async (_req, res) => 
       NavigationSession.countDocuments(),
       PathwayReport.countDocuments(),
       PathwayReport.countDocuments({ status: 'Pending' }),
-      generateDataQualityReport()
+      generateDataQualityReport(),
+      Review.find({}).sort({ createdAt: -1 }).limit(25).lean(),
+      NavigationSession.aggregate([
+        {
+          $group: {
+            _id: null,
+            totalReroutes: { $sum: { $ifNull: ['$rerouteCount', 0] } },
+            avgDistanceMeters: { $avg: '$distanceMeters' }
+          }
+        }
+      ])
     ]);
+
+    const revTotal = allReviews.length;
+    const revSum = allReviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+    const reviewSummary = {
+      recentCount: revTotal,
+      averageRating: revTotal > 0 ? Math.round((revSum / revTotal) * 10) / 10 : 0,
+      recentReviews: allReviews
+    };
 
     res.json({
       analytics: {
         totalNavigationSessions: totalSessions,
+        totalReroutes: rerouteAgg[0]?.totalReroutes || 0,
+        avgRouteDistanceMeters: rerouteAgg[0]?.avgDistanceMeters ? Math.round(rerouteAgg[0].avgDistanceMeters) : 0,
         totalReports,
         pendingReports,
         popularDestinations,
         topSearched,
         recentSessions
       },
+      reviewSummary,
       dataQuality
     });
   } catch (err) {

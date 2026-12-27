@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlertTriangle, X } from 'lucide-react';
 import { api } from '../../services/api.js';
 
@@ -18,6 +18,15 @@ export default function ReportIssueModal({
   const [submitting, setSubmitting] = useState(false);
   const [resultMsg, setResultMsg] = useState('');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (isOpen) {
+      setResultMsg('');
+      setError('');
+      setDescription('');
+      setPhoto(null);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

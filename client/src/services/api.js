@@ -17,6 +17,13 @@ function buildHeaders(extra = {}, includeAuth = false) {
   return headers;
 }
 
+function buildUserHeaders(extra = {}) {
+  const headers = { ...extra };
+  const token = sessionStorage.getItem('pm_user_token');
+  if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
+}
+
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
     credentials: 'include',
@@ -43,6 +50,26 @@ export const api = {
   getPathways: () => request('/api/pathways'),
   calculateRoute: (payload) =>
     request('/api/navigation/route', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }),
+  calculateMultiRoute: (payload) =>
+    request('/api/navigation/multi-route', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }),
+  findNearestEssential: (payload) =>
+    request('/api/navigation/nearest-essential', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }),
+  getCampusPulse: (timeSlot = 'auto') =>
+    request(`/api/campus/pulse?timeSlot=${encodeURIComponent(timeSlot)}`),
+  submitPulseCheckin: (payload) =>
+    request('/api/campus/pulse/checkin', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -204,5 +231,55 @@ export const api = {
       method: 'PUT',
       headers: buildHeaders({ 'Content-Type': 'application/json' }, true),
       body: JSON.stringify(payload)
+    }),
+
+  // Campus Chatbot Assistant & Crowd Advisory
+  sendChatMessage: (payload) =>
+    request('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }),
+  getCrowdStatus: (timeSlot = 'auto') =>
+    request(`/api/navigation/crowd-status?timeSlot=${encodeURIComponent(timeSlot)}`),
+
+  // 3-User Portal Auth (Visitor = guest/no auth, Student & Faculty = JWT login)
+  getDemoAccounts: () => request('/api/auth/demo-accounts'),
+  userMe: () => request('/api/auth/me', { headers: buildUserHeaders() }),
+  userLogin: (payload) =>
+    request('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }),
+  userLogout: () => request('/api/auth/logout', { method: 'POST' }),
+
+  // Daily Walking Step Tracker & Goal
+  getTodaySteps: () => request('/api/steps/today', { headers: buildUserHeaders() }),
+  updateStepTarget: (targetSteps) =>
+    request('/api/steps/target', {
+      method: 'PUT',
+      headers: buildUserHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ targetSteps })
+    }),
+  logWalkSteps: (payload) =>
+    request('/api/steps/log', {
+      method: 'POST',
+      headers: buildUserHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(payload)
+    }),
+
+  // Experience Review & Star Ratings
+  getReviews: (limit = 20) => request(`/api/reviews?limit=${limit}`),
+  submitReview: (payload) =>
+    request('/api/reviews', {
+      method: 'POST',
+      headers: buildUserHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(payload)
+    }),
+  adminDeleteReview: (reviewId) =>
+    request(`/api/reviews/admin/${encodeURIComponent(reviewId)}`, {
+      method: 'DELETE',
+      headers: buildHeaders({}, true)
     })
 };

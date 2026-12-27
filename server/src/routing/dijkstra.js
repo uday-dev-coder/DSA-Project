@@ -475,7 +475,8 @@ export function computeDijkstraRoute({
   source,
   destination,
   preferences = {},
-  maxAccessMeters = DEFAULT_MAX_GPS_ACCESS_METERS
+  maxAccessMeters = DEFAULT_MAX_GPS_ACCESS_METERS,
+  crowdPenalties = null
 }) {
   const nodesMap = new Map();
   for (const n of nodesList) {
@@ -729,10 +730,16 @@ export function computeDijkstraRoute({
     const neighbors = adjacency.get(current) || [];
     for (const edge of neighbors) {
       if (visited.has(edge.to)) continue;
-      const effectiveWeight =
+      let effectiveWeight =
         preferences.preferRamps && (edge.hasRamp || edge.edgeType === 'elevator')
           ? edge.weight * 0.9
           : edge.weight;
+      if (preferences.avoidCrowds && crowdPenalties) {
+        const penalty = crowdPenalties.get(edge.edgeId);
+        if (penalty?.factor > 1) {
+          effectiveWeight *= penalty.factor;
+        }
+      }
       const candidateDist = currentDist + effectiveWeight;
       if (candidateDist < distances.get(edge.to)) {
         distances.set(edge.to, candidateDist);
@@ -788,8 +795,14 @@ export function computeDijkstraRoute({
     const toN = orderedNodes[i + 1];
     totalDistanceMeters += leg.weight;
 
-    if (leg.congestion === 'High' || leg.congestion === 'Moderate') {
-      congestionWarnings.push({ edgeId: leg.edgeId, congestion: leg.congestion });
+    const penalty = crowdPenalties?.get(leg.edgeId);
+    if (leg.congestion === 'High' || leg.congestion === 'Moderate' || penalty) {
+      congestionWarnings.push({
+        edgeId: leg.edgeId,
+        congestion: penalty?.level || leg.congestion,
+        reason: penalty?.reason || `Live ${leg.congestion} congestion`,
+        source: penalty?.source || 'Live DB'
+      });
     }
 
     if (!leg.floorId && (!leg.edgeType || leg.edgeType === 'outdoor_path' || leg.edgeType === 'accessible_ramp')) {
@@ -896,8 +909,218 @@ export function computeDijkstraRoute({
     estimatedMinutes,
     startSnapDistanceMeters,
     congestionWarnings,
+    usedEdgeIds: edgeLegs.map((l) => l.edgeId),
     instructions
   };
+}
+
+/**
+ * Compute up to `maxAlternatives` distinct pedestrian routes (Option 1 + up to 2 alternates)
+ * using progressive edge-penalization and Yen-style single-edge detour runs over Dijkstra.
+ */
+export function computeAlternativeRoutes({
+  nodesList,
+  pathways,
+  source,
+  destination,
+  preferences = {},
+  maxAccessMeters = DEFAULT_MAX_GPS_ACCESS_METERS,
+  crowdPenalties = null,
+  maxAlternatives = 3
+}) {
+  const primary = computeDijkstraRoute({
+    nodesList,
+    pathways,
+    source,
+    destination,
+    preferences,
+    maxAccessMeters,
+    crowdPenalties
+  });
+
+  if (!primary.ok || primary.totalDistanceMeters === 0) {
+    return { primary, routes: primary.ok ? [primary] : [] };
+  }
+
+  const outdoorEdgeIdSet = new Set(
+    pathways
+      .filter(
+        (pw) =>
+          !pw.floorId &&
+          (!pw.edgeType || pw.edgeType === 'outdoor_path' || pw.edgeType === 'accessible_ramp')
+      )
+      .map((pw) => pw.edgeId)
+  );
+
+  const getOutdoorEdges = (route) =>
+    (route.usedEdgeIds || []).filter((id) => outdoorEdgeIdSet.has(id));
+
+  const kept = [primary];
+  const primaryEdges = getOutdoorEdges(primary);
+
+  const isDistinctAndReasonable = (cand) => {
+    if (!cand?.ok || cand.totalDistanceMeters <= 0) return false;
+    const maxAllowed = Math.max(primary.totalDistanceMeters * 2.15, primary.totalDistanceMeters + 250);
+    if (cand.totalDistanceMeters > maxAllowed) return false;
+
+    const candEdges = new Set(getOutdoorEdges(cand));
+    if (candEdges.size === 0) return false;
+
+    for (const prev of kept) {
+      const prevEdges = new Set(getOutdoorEdges(prev));
+      let intersection = 0;
+      for (const e of candEdges) {
+        if (prevEdges.has(e)) intersection += 1;
+      }
+      const unionSize = new Set([...candEdges, ...prevEdges]).size || 1;
+      if (intersection / unionSize >= 0.85) return false;
+    }
+    return true;
+  };
+
+  const candidatesPool = [];
+
+  // Candidate Strategy 1: Crowd-avoiding variant if baseline didn't enable it
+  if (!preferences.avoidCrowds && crowdPenalties?.size > 0) {
+    candidatesPool.push(
+      computeDijkstraRoute({
+        nodesList,
+        pathways,
+        source,
+        destination,
+        preferences: { ...preferences, avoidCrowds: true },
+        maxAccessMeters,
+        crowdPenalties
+      })
+    );
+  }
+
+  // Candidate Strategy 2: Progressive outdoor-edge penalties
+  for (const mult of [2.6, 5.5]) {
+    const penalizedMap = new Map(crowdPenalties || []);
+    for (const edgeId of primaryEdges) {
+      const existing = penalizedMap.get(edgeId);
+      penalizedMap.set(edgeId, {
+        edgeId,
+        factor: Math.max(existing?.factor || 1, mult),
+        level: existing?.level || 'Low',
+        reason: existing?.reason || 'Alternative path exploration',
+        source: existing?.source || 'Route Explorer'
+      });
+    }
+    candidatesPool.push(
+      computeDijkstraRoute({
+        nodesList,
+        pathways,
+        source,
+        destination,
+        preferences: { ...preferences, avoidCrowds: true },
+        maxAccessMeters,
+        crowdPenalties: penalizedMap
+      })
+    );
+  }
+
+  // Candidate Strategy 3: Exclude evenly sampled outdoor edges on primary (Yen-style spur search)
+  if (primaryEdges.length >= 2) {
+    const step = Math.max(1, Math.floor(primaryEdges.length / 5));
+    for (let i = 0; i < primaryEdges.length; i += step) {
+      const blockedId = primaryEdges[i];
+      const filteredPathways = pathways.filter((pw) => pw.edgeId !== blockedId);
+      candidatesPool.push(
+        computeDijkstraRoute({
+          nodesList,
+          pathways: filteredPathways,
+          source,
+          destination,
+          preferences,
+          maxAccessMeters,
+          crowdPenalties
+        })
+      );
+    }
+  }
+
+  // Also run a secondary exclusion pass on the first alternate edge set if we still want a 3rd route
+  candidatesPool.sort((a, b) => (a.totalDistanceMeters || Infinity) - (b.totalDistanceMeters || Infinity));
+  for (const cand of candidatesPool) {
+    if (kept.length >= maxAlternatives) break;
+    if (isDistinctAndReasonable(cand)) {
+      kept.push(cand);
+    }
+  }
+
+  // If still fewer than maxAlternatives and we have 2 routes, exclude a middle edge of route 2
+  if (kept.length === 2 && maxAlternatives >= 3) {
+    const secondEdges = getOutdoorEdges(kept[1]);
+    if (secondEdges.length >= 2) {
+      const midEdge = secondEdges[Math.floor(secondEdges.length / 2)];
+      const comboPenalties = new Map(crowdPenalties || []);
+      for (const eId of [...primaryEdges, midEdge]) {
+        comboPenalties.set(eId, { edgeId: eId, factor: 4.5, level: 'Low', reason: 'Alternative path exploration' });
+      }
+      const third = computeDijkstraRoute({
+        nodesList,
+        pathways,
+        source,
+        destination,
+        preferences: { ...preferences, avoidCrowds: true },
+        maxAccessMeters,
+        crowdPenalties: comboPenalties
+      });
+      if (isDistinctAndReasonable(third)) {
+        kept.push(third);
+      }
+    }
+  }
+
+  // Build readable route option labels
+  const primaryNodeSet = new Set((primary.orderedNodes || []).map((n) => n.name));
+  const labeledRoutes = kept.map((route, idx) => {
+    const deltaMeters = Math.max(0, route.totalDistanceMeters - primary.totalDistanceMeters);
+    const deltaMinutes = Math.max(0, route.estimatedMinutes - primary.estimatedMinutes);
+
+    let badge = idx === 0 ? (preferences.avoidCrowds ? 'Crowd-Relocated' : 'Fastest') : `Route ${idx + 1}`;
+    let title =
+      idx === 0
+        ? preferences.avoidCrowds
+          ? 'Optimal Crowd-Relocated Path'
+          : 'Shortest Walking Route'
+        : `Alternate Route ${idx + 1}`;
+
+    if (idx > 0) {
+      const fewerCrowds =
+        (route.congestionWarnings?.length || 0) < (primary.congestionWarnings?.length || 0);
+      const distinctLandmark = (route.orderedNodes || []).find(
+        (n) =>
+          n.levelType === 'outdoor' &&
+          !primaryNodeSet.has(n.name) &&
+          n.name &&
+          !/^(Junction|Path|OSM)/i.test(n.name)
+      );
+      if (fewerCrowds) {
+        badge = 'Less Crowded';
+      } else {
+        badge = 'Alternate';
+      }
+      if (distinctLandmark) {
+        title = `Via ${distinctLandmark.name}`;
+      } else if (fewerCrowds) {
+        title = 'Quieter Alternate Path';
+      }
+    }
+
+    return {
+      ...route,
+      routeIndex: idx,
+      badge,
+      title,
+      deltaMeters,
+      deltaMinutes
+    };
+  });
+
+  return { primary: labeledRoutes[0], routes: labeledRoutes };
 }
 
 /**

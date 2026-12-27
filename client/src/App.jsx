@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   AlertTriangle,
   Bookmark,
   ChevronDown,
@@ -12,10 +13,13 @@ import {
   Layers,
   MapPin,
   Menu,
+  Mic,
+  MicOff,
   Navigation,
   Search,
   Share2,
   Shield,
+  Star,
   StopCircle,
   Users,
   X
@@ -24,19 +28,60 @@ import { api } from './services/api.js';
 import { useGeolocation } from './hooks/useGeolocation.js';
 import { useSocket } from './hooks/useSocket.js';
 import { useSpeechGuidance } from './hooks/useSpeechGuidance.js';
+import { useVoiceInput } from './hooks/useVoiceInput.js';
 import CampusMap from './components/map/CampusMap.jsx';
 import DestinationCard from './components/sidebar/DestinationCard.jsx';
 import DirectionsPanel from './components/sidebar/DirectionsPanel.jsx';
 import TurnByTurnHUD from './components/navigation/TurnByTurnHUD.jsx';
-import LiveSharingModal from './components/modals/LiveSharingModal.jsx';
-import ReportIssueModal from './components/modals/ReportIssueModal.jsx';
-import AdminDashboard from './components/admin/AdminDashboard.jsx';
-import IndoorFloorViewer from './components/indoor/IndoorFloorViewer.jsx';
-import FacultyDirectory from './components/faculty/FacultyDirectory.jsx';
+import CampusChatbot from './components/chat/CampusChatbot.jsx';
+import DailyStepTracker from './components/steps/DailyStepTracker.jsx';
+import WalkingAvatar from './components/avatar/WalkingAvatar.jsx';
 import { CAMPUS_CENTER, formatDistance, formatTimeAgo } from './utils/mapConfig.js';
 import { io as ioClient } from 'socket.io-client';
 
+const LiveSharingModal = lazy(() => import('./components/modals/LiveSharingModal.jsx'));
+const ReportIssueModal = lazy(() => import('./components/modals/ReportIssueModal.jsx'));
+const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard.jsx'));
+const IndoorFloorViewer = lazy(() => import('./components/indoor/IndoorFloorViewer.jsx'));
+const FacultyDirectory = lazy(() => import('./components/faculty/FacultyDirectory.jsx'));
+const LoginPage = lazy(() => import('./components/auth/LoginPage.jsx'));
+const ReviewModal = lazy(() => import('./components/modals/ReviewModal.jsx'));
+const CampusPulseModal = lazy(() => import('./components/pulse/CampusPulseModal.jsx'));
+
 const QUICK_CATEGORIES = ['All', 'Academic', 'Administrative', 'Dining', 'Facility', 'Sports', 'Parking', 'Health'];
+
+function getIstTodayKey() {
+  return new Date(Date.now() + 330 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function clientHaversineMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dp = toRad(lat2 - lat1);
+  const dl = toRad(lon2 - lon1);
+  const a = Math.sin(dp / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dl / 2) ** 2;
+  return R * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, a))));
+}
+
+function loadVisitorStepSummary() {
+  const dateKey = getIstTodayKey();
+  const savedGoal = Number(localStorage.getItem('pm_visitor_step_goal')) || 10000;
+  try {
+    const raw = JSON.parse(localStorage.getItem(`pm_visitor_steps_${dateKey}`) || 'null');
+    if (raw) {
+      return {
+        dateKey,
+        steps: raw.steps || 0,
+        distanceMeters: raw.distanceMeters || 0,
+        targetSteps: savedGoal,
+        walks: raw.walks || []
+      };
+    }
+  } catch {
+    // Ignore corrupt local visitor step storage
+  }
+  return { dateKey, steps: 0, distanceMeters: 0, targetSteps: savedGoal, walks: [] };
+}
 
 export default function App() {
   const [locations, setLocations] = useState([]);
@@ -44,6 +89,13 @@ export default function App() {
   const [pathways, setPathways] = useState([]);
   const [graphNodes, setGraphNodes] = useState([]);
   const [adminSession, setAdminSession] = useState(null);
+  const [campusUser, setCampusUser] = useState(null); // null => Visitor (no auth required); object => Student/Faculty
+  const [currentPage, setCurrentPage] = useState(() =>
+    window.location.pathname === '/login' ? 'login' : 'map'
+  );
+  const [stepSummary, setStepSummary] = useState(() => loadVisitorStepSummary());
+  const prevGpsCoordRef = useRef(null);
+  const gpsAccumDistRef = useRef(0);
 
   // Sidebar & 3-state mobile bottom sheet ('collapsed' | 'half' | 'full')
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -72,14 +124,19 @@ export default function App() {
   const [startMode, setStartMode] = useState('manual'); // 'gps' | 'manual'
   const [manualStartId, setManualStartId] = useState('university_entrance');
   const [destinationId, setDestinationId] = useState('');
+  const [waypoints, setWaypoints] = useState([]);
   const [destinationRoom, setDestinationRoom] = useState(null);
   const [destinationFaculty, setDestinationFaculty] = useState(null);
   const [preferences, setPreferences] = useState({
     avoidStairs: false,
     preferRamps: false,
     wheelchairOnly: false,
-    avoidRestricted: true
+    avoidRestricted: true,
+    avoidCrowds: false
   });
+  const [crowdTimeSlot, setCrowdTimeSlot] = useState('auto');
+  const [crowdAdvisory, setCrowdAdvisory] = useState(null);
+  const [showCrowdOverlay, setShowCrowdOverlay] = useState(true);
   const [activeRoute, setActiveRoute] = useState(null);
   const [routeError, setRouteError] = useState('');
   const [calculatingRoute, setCalculatingRoute] = useState(false);
@@ -106,9 +163,19 @@ export default function App() {
   // Modals & Admin
   const [showSharingModal, setShowSharingModal] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
+  const [showReviewModal, setShowReviewModal] = useState(false);
+  const [showPulseModal, setShowPulseModal] = useState(false);
+  const [findingEssential, setFindingEssential] = useState('');
+  const [reviewStats, setReviewStats] = useState({ totalReviews: 0, averageRating: 0 });
+  const searchInputRef = useRef(null);
   const [showAdminModal, setShowAdminModal] = useState(false);
   const [adminFacultyAssignTarget, setAdminFacultyAssignTarget] = useState(null);
+  const [showGpsDetails, setShowGpsDetails] = useState(false);
   const [placementMode, setPlacementMode] = useState(null);
+  const [nodePickMode, setNodePickMode] = useState(null);
+  const [adminPathNodes, setAdminPathNodes] = useState(null);
+  const [isPreviewing, setIsPreviewing] = useState(false);
+  const [previewCoord, setPreviewCoord] = useState(null);
   const [photoRefreshTick, setPhotoRefreshTick] = useState(0);
 
   // Opt-in Live Location Sharing state
@@ -122,9 +189,16 @@ export default function App() {
 
   // Toast
   const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
   const showToast = useCallback((text, tone = 'info') => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
     setToast({ text, tone });
-    setTimeout(() => setToast(null), 4500);
+    toastTimerRef.current = setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 4500);
   }, []);
 
   // Hooks: Real GPS & Voice
@@ -135,10 +209,60 @@ export default function App() {
     poorAccuracy,
     isTracking: isTrackingGps,
     startTracking,
-    stopTracking
+    stopTracking,
+    clearError: clearGpsError
   } = useGeolocation();
 
   const { voiceEnabled, setVoiceEnabled, speak, stopSpeaking } = useSpeechGuidance();
+
+  const {
+    supported: voiceSearchSupported,
+    listening: voiceSearchListening,
+    toggleListening: toggleVoiceSearch
+  } = useVoiceInput({
+    onTranscript: (spoken) => {
+      setSearchQuery(spoken);
+      setShowDropdown(true);
+      showToast(`Heard: "${spoken}"`, 'info');
+    }
+  });
+
+  // Load last cached route when device comes up offline indoors
+  useEffect(() => {
+    if (!navigator.onLine && !activeRoute) {
+      try {
+        const cached = JSON.parse(localStorage.getItem('pm_cached_route') || 'null');
+        if (cached?.coordinates?.length) {
+          setActiveRoute(cached);
+          showToast('Offline mode: restored last calculated campus route.', 'info');
+        }
+      } catch {
+        // Ignore corrupt offline cache
+      }
+    }
+  }, [activeRoute, showToast]);
+
+  // Global keyboard productivity shortcuts: '/' or Ctrl+K focuses search, Escape closes dropdowns
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA' &&
+        document.activeElement?.tagName !== 'SELECT'
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (e.key === 'Escape') {
+        setShowDropdown(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Load initial campus dataset
   const loadCampusData = useCallback(async () => {
@@ -160,7 +284,203 @@ export default function App() {
   useEffect(() => {
     loadCampusData();
     api.adminMe().then((res) => setAdminSession(res.user)).catch(() => setAdminSession(null));
+    api.userMe().then((res) => setCampusUser(res.user || null)).catch(() => setCampusUser(null));
+    api
+      .getReviews(1)
+      .then((res) => setReviewStats({ totalReviews: res.totalReviews || 0, averageRating: res.averageRating || 0 }))
+      .catch(() => {});
   }, [loadCampusData]);
+
+  // Deep-link URL restoration (?loc=... or ?building=...&floor=...&room=...)
+  const deepLinkAppliedRef = useRef(false);
+  useEffect(() => {
+    if (deepLinkAppliedRef.current || locations.length === 0) return;
+    deepLinkAppliedRef.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const locId = params.get('loc');
+    const bId = params.get('building');
+    const fId = params.get('floor');
+    const rId = params.get('room');
+    if (bId) {
+      const matchedLoc = locations.find((l) => l.locationId === bId);
+      if (matchedLoc) {
+        setSelectedLocation(matchedLoc);
+        if (matchedLoc.latitude != null && matchedLoc.longitude != null) {
+          setFocusTarget({ lat: matchedLoc.latitude, lon: matchedLoc.longitude, zoom: 18, ts: Date.now() });
+        }
+      }
+      setIndoorViewer({ isOpen: true, buildingId: bId, floorId: fId || null, roomId: rId || null });
+    } else if (locId) {
+      const matchedLoc = locations.find((l) => l.locationId === locId);
+      if (matchedLoc) {
+        setSelectedLocation(matchedLoc);
+        setActiveView('explore');
+        setSidebarOpen(true);
+        setSheetState('half');
+        if (matchedLoc.latitude != null && matchedLoc.longitude != null) {
+          setFocusTarget({ lat: matchedLoc.latitude, lon: matchedLoc.longitude, zoom: 18, ts: Date.now() });
+        }
+      }
+    }
+  }, [locations]);
+
+  // Animated Route Preview Simulation along activeRoute polyline (clearly separate from live GPS)
+  useEffect(() => {
+    const coords = activeRoute?.outdoorCoordinates?.length >= 2 ? activeRoute.outdoorCoordinates : activeRoute?.coordinates;
+    if (!isPreviewing || !coords || coords.length < 2) {
+      setPreviewCoord(null);
+      return;
+    }
+    let idx = 0;
+    setPreviewCoord(coords[0]);
+    const timer = setInterval(() => {
+      idx += 1;
+      if (idx >= coords.length) {
+        clearInterval(timer);
+        setIsPreviewing(false);
+        setPreviewCoord(null);
+        showToast('Route preview walk simulation completed.', 'info');
+        return;
+      }
+      setPreviewCoord(coords[idx]);
+    }, 280);
+    return () => clearInterval(timer);
+  }, [isPreviewing, activeRoute, showToast]);
+
+  // Keep browser Back/Forward synced between '/' (Map) and '/login' (Login Interface)
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPage(window.location.pathname === '/login' ? 'login' : 'map');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateToPage = useCallback((page) => {
+    const targetPath = page === 'login' ? '/login' : '/';
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    setCurrentPage(page);
+  }, []);
+
+  const handleLogoutToVisitor = useCallback(async () => {
+    try {
+      await api.userLogout();
+    } catch {
+      // Ignore offline logout error
+    }
+    sessionStorage.removeItem('pm_user_token');
+    setCampusUser(null);
+    showToast('Switched to Visitor mode (guest access).', 'info');
+  }, [showToast]);
+
+  // Sync per-user daily walking step count & goal whenever role changes (Visitor localStorage vs MongoDB for Student/Faculty)
+  useEffect(() => {
+    if (campusUser) {
+      api
+        .getTodaySteps()
+        .then((res) => setStepSummary(res))
+        .catch(() => {});
+    } else {
+      setStepSummary(loadVisitorStepSummary());
+    }
+  }, [campusUser]);
+
+  const handleSaveStepTarget = useCallback(
+    async (newTarget) => {
+      if (campusUser) {
+        const res = await api.updateStepTarget(newTarget);
+        setStepSummary(res);
+      } else {
+        localStorage.setItem('pm_visitor_step_goal', String(newTarget));
+        setStepSummary((prev) => ({ ...prev, targetSteps: newTarget }));
+      }
+      showToast(`Daily walking goal fixed to ${newTarget.toLocaleString()} steps!`, 'success');
+    },
+    [campusUser, showToast]
+  );
+
+  const handleLogWalk = useCallback(
+    async ({ distanceMeters, label = 'Campus Walk', source = 'route', silent = false }) => {
+      const meters = Math.max(0, Math.round(Number(distanceMeters) || 0));
+      const addedSteps = Math.max(1, Math.round(meters / 0.75));
+      if (campusUser) {
+        try {
+          const res = await api.logWalkSteps({ distanceMeters: meters, steps: addedSteps, label, source });
+          setStepSummary(res);
+          if (!silent) {
+            showToast(
+              `+${addedSteps.toLocaleString()} steps logged (${res.steps.toLocaleString()} / ${res.targetSteps.toLocaleString()})`,
+              res.goalReached ? 'success' : 'info'
+            );
+          }
+        } catch (err) {
+          if (!silent) showToast(`Could not log steps: ${err.message}`, 'error');
+        }
+      } else {
+        const dateKey = getIstTodayKey();
+        setStepSummary((prev) => {
+          const entry = {
+            label,
+            distanceMeters: meters,
+            steps: addedSteps,
+            source,
+            loggedAt: new Date().toISOString()
+          };
+          const next = {
+            ...prev,
+            dateKey,
+            steps: (prev.steps || 0) + addedSteps,
+            distanceMeters: (prev.distanceMeters || 0) + meters,
+            walks: [entry, ...(prev.walks || [])].slice(0, 20)
+          };
+          localStorage.setItem(`pm_visitor_steps_${dateKey}`, JSON.stringify(next));
+          if (!silent) {
+            showToast(
+              `+${addedSteps.toLocaleString()} steps logged (${next.steps.toLocaleString()} / ${next.targetSteps.toLocaleString()})`,
+              next.steps >= next.targetSteps ? 'success' : 'info'
+            );
+          }
+          return next;
+        });
+      }
+    },
+    [campusUser, showToast]
+  );
+
+  // Accumulate real live GPS movement distance into today's walking steps (ignores jitter & poor accuracy)
+  useEffect(() => {
+    if (!userPosition || userPosition.accuracy > 35) {
+      return;
+    }
+    const prev = prevGpsCoordRef.current;
+    prevGpsCoordRef.current = { lat: userPosition.latitude, lon: userPosition.longitude };
+    if (!prev) return;
+
+    const delta = clientHaversineMeters(prev.lat, prev.lon, userPosition.latitude, userPosition.longitude);
+    if (delta >= 2 && delta <= 60) {
+      gpsAccumDistRef.current += delta;
+      if (gpsAccumDistRef.current >= 15) {
+        const walkedMeters = Math.round(gpsAccumDistRef.current);
+        gpsAccumDistRef.current = 0;
+        handleLogWalk({
+          distanceMeters: walkedMeters,
+          label: 'Live GPS Campus Walk',
+          source: 'gps',
+          silent: true
+        });
+      }
+    }
+  }, [handleLogWalk, userPosition]);
+
+  // Load Time-Window & Event Crowd Advisory whenever selected slot changes
+  useEffect(() => {
+    api
+      .getCrowdStatus(crowdTimeSlot)
+      .then((res) => setCrowdAdvisory(res))
+      .catch(() => {});
+  }, [crowdTimeSlot, pathways.length]);
 
   // Ask for GPS permission on load (non-blocking; falls back cleanly to University Main Entrance if denied)
   useEffect(() => {
@@ -185,6 +505,22 @@ export default function App() {
     }
   }, [userPosition]);
 
+  // Automatically fall back from GPS mode to manual University Main Entrance if browser blocks GPS
+  useEffect(() => {
+    if (
+      startMode === 'gps' &&
+      !userPosition &&
+      (gpsStatus === 'denied' || gpsStatus === 'unavailable' || gpsStatus === 'timeout')
+    ) {
+      setStartMode('manual');
+      setRouteError((prev) => (prev.includes('Live GPS') ? '' : prev));
+      showToast(
+        'Browser blocked or lacked GPS access — switched Starting Point to manual entrance.',
+        'warning'
+      );
+    }
+  }, [gpsStatus, showToast, startMode, userPosition]);
+
   // Recalculate active route automatically when an admin closes/updates a pathway via Socket.IO
   const handlePathwaySocketUpdate = useCallback(
     async (payload) => {
@@ -205,7 +541,8 @@ export default function App() {
             destinationRoomId: destinationRoom?.roomId || undefined,
             destinationFacultyId: destinationFaculty?.facultyId || undefined,
             allowProvisionalDemo: Boolean(destinationFaculty?.isProvisional),
-            preferences
+            preferences,
+            timeSlot: crowdTimeSlot
           };
           if (startMode === 'gps' && userPosition) {
             routePayload.startCoordinates = {
@@ -232,7 +569,10 @@ export default function App() {
     },
     [
       activeRoute,
+      crowdTimeSlot,
+      destinationFaculty,
       destinationId,
+      destinationRoom,
       isNavigating,
       loadCampusData,
       manualStartId,
@@ -244,7 +584,7 @@ export default function App() {
     ]
   );
 
-  useSocket({
+  const { connected: socketConnected } = useSocket({
     onPathwayUpdated: handlePathwaySocketUpdate,
     onLocationUpdated: () => loadCampusData(),
     onPhotoApproved: ({ locationId }) => {
@@ -321,11 +661,12 @@ export default function App() {
         destinationRoomId: destinationRoom?.roomId || undefined,
         destinationFacultyId: destinationFaculty?.facultyId || undefined,
         allowProvisionalDemo: Boolean(destinationFaculty?.isProvisional),
-        preferences
+        preferences,
+        timeSlot: crowdTimeSlot
       })
       .then((res) => {
         if (res.recalculated && res.route) {
-          setActiveRoute(res.route);
+          setActiveRoute((prev) => ({ ...prev, ...res.route }));
           setCurrentStepIdx(0);
           setRerouteNotice(
             `Off route (${res.deviation.distanceFromRouteMeters}m) — recalculated via Dijkstra.`
@@ -336,7 +677,7 @@ export default function App() {
         }
       })
       .catch(() => {});
-  }, [activeRoute, destinationFaculty, destinationId, destinationRoom, isNavigating, isPaused, preferences, speak, userPosition]);
+  }, [activeRoute, crowdTimeSlot, destinationFaculty, destinationId, destinationRoom, isNavigating, isPaused, preferences, speak, userPosition]);
 
   // Debounced live search autocomplete
   useEffect(() => {
@@ -409,21 +750,36 @@ export default function App() {
       locId = destinationId,
       roomObj = destinationRoom,
       facultyObj = destinationFaculty,
-      allowProvisionalDemo = Boolean(destinationFaculty?.isProvisional)
+      allowProvisionalDemo = Boolean(destinationFaculty?.isProvisional),
+      startModeOverride = null,
+      preferencesOverride = null,
+      timeSlotOverride = null
     } = {}) => {
       if (!locId && !roomObj && !facultyObj) return;
       setCalculatingRoute(true);
       setRouteError('');
       setRerouteNotice('');
       try {
+        const effPrefs = preferencesOverride || preferences;
         const payload = {
           destinationLocationId: locId || undefined,
           destinationRoomId: roomObj?.roomId || undefined,
           destinationFacultyId: facultyObj?.facultyId || undefined,
           allowProvisionalDemo,
-          preferences
+          preferences: effPrefs,
+          timeSlot: timeSlotOverride || crowdTimeSlot
         };
-        if (startMode === 'gps') {
+        let effectiveStartMode = startModeOverride || startMode;
+        if (
+          effectiveStartMode === 'gps' &&
+          !userPosition &&
+          (gpsStatus === 'denied' || gpsStatus === 'unavailable' || gpsStatus === 'timeout')
+        ) {
+          effectiveStartMode = 'manual';
+          setStartMode('manual');
+          showToast('GPS blocked in current browser — routing from manual starting point.', 'info');
+        }
+        if (effectiveStartMode === 'gps') {
           if (!userPosition) {
             throw new Error(
               'Live GPS position not yet available. Enable GPS or choose University Main Entrance as your starting point.'
@@ -435,16 +791,39 @@ export default function App() {
           };
           payload.startLabel = 'Your GPS Position';
         } else {
-          payload.startLocationId = manualStartId;
+          payload.startLocationId = manualStartId || 'university_entrance';
         }
 
-        const result = await api.calculateRoute(payload);
+        const validWaypoints = waypoints.filter(Boolean);
+        let result;
+        if (validWaypoints.length > 0 && !roomObj && !facultyObj) {
+          const stops = [...validWaypoints, locId].filter(Boolean).map((id) => ({ destinationLocationId: id }));
+          const multiPayload = {
+            stops,
+            preferences: effPrefs,
+            timeSlot: payload.timeSlot,
+            ...(payload.startCoordinates
+              ? { startCoordinates: payload.startCoordinates, startLabel: payload.startLabel }
+              : { startLocationId: payload.startLocationId })
+          };
+          result = await api.calculateMultiRoute(multiPayload);
+        } else {
+          result = await api.calculateRoute(payload);
+        }
         setActiveRoute(result);
+        try {
+          localStorage.setItem('pm_cached_route', JSON.stringify(result));
+        } catch {
+          // Ignore storage quota errors
+        }
+        setIsPreviewing(false);
         setCurrentStepIdx(0);
         showToast(
           result.isProvisionalRoute
             ? `Provisional Demo Route: ${formatDistance(result.totalDistanceMeters)} (~${result.estimatedMinutes} min)`
-            : `Dijkstra route ready: ${formatDistance(result.totalDistanceMeters)} (~${result.estimatedMinutes} min)`,
+            : result.isMultiStop
+              ? `Multi-stop route (${result.stopCount} stops): ${formatDistance(result.totalDistanceMeters)} (~${result.estimatedMinutes} min)`
+              : `Dijkstra route ready: ${formatDistance(result.totalDistanceMeters)} (~${result.estimatedMinutes} min)`,
           result.isProvisionalRoute ? 'warning' : 'success'
         );
       } catch (err) {
@@ -454,10 +833,17 @@ export default function App() {
         setCalculatingRoute(false);
       }
     },
-    [destinationFaculty, destinationId, destinationRoom, manualStartId, preferences, showToast, startMode, userPosition]
+    [crowdTimeSlot, destinationFaculty, destinationId, destinationRoom, gpsStatus, manualStartId, preferences, showToast, startMode, userPosition, waypoints]
   );
 
   const handleOpenDirectionsTo = (loc) => {
+    if (destinationId !== loc.locationId || destinationRoom || destinationFaculty) {
+      setActiveRoute(null);
+      setIsNavigating(false);
+      setIsPaused(false);
+      setCurrentStepIdx(0);
+      setRerouteNotice('');
+    }
     setDestinationId(loc.locationId);
     setDestinationRoom(null);
     setDestinationFaculty(null);
@@ -598,7 +984,117 @@ export default function App() {
     handleSelectLocation(item.location, item.title);
   };
 
+  // Auto-advance turn-by-turn steps cleanly as real live GPS crosses each step waypoint
+  useEffect(() => {
+    if (
+      !isNavigating ||
+      isPaused ||
+      !userPosition ||
+      userPosition.accuracy > 35 ||
+      !activeRoute?.instructions?.length
+    ) {
+      return;
+    }
+    const steps = activeRoute.instructions;
+    if (currentStepIdx >= steps.length - 1) return;
+    const currentStep = steps[currentStepIdx];
+    const targetCoord = currentStep?.coordinate;
+    if (!targetCoord || targetCoord.length < 2) return;
+
+    const distToWaypoint = clientHaversineMeters(
+      userPosition.latitude,
+      userPosition.longitude,
+      targetCoord[0],
+      targetCoord[1]
+    );
+
+    if (distToWaypoint <= 14) {
+      const nextIdx = currentStepIdx + 1;
+      setCurrentStepIdx(nextIdx);
+      const nextText = steps[nextIdx]?.instruction;
+      if (nextText) speak(nextText);
+    }
+  }, [activeRoute, currentStepIdx, isNavigating, isPaused, speak, userPosition]);
+
+  const offCampusInfo = useMemo(() => {
+    if (!userPosition) return null;
+    const dist = clientHaversineMeters(
+      userPosition.latitude,
+      userPosition.longitude,
+      CAMPUS_CENTER[0],
+      CAMPUS_CENTER[1]
+    );
+    if (dist <= 500) return null;
+    return {
+      distanceMeters: Math.round(dist),
+      distanceKm: (dist / 1000).toFixed(1),
+      externalOsmUrl: `https://www.openstreetmap.org/directions?from=${userPosition.latitude},${userPosition.longitude}&to=13.171714,77.536045#map=13/13.1717/77.5360`
+    };
+  }, [userPosition]);
+
+  const handleFindNearestEssential = useCallback(
+    async (essentialType, label) => {
+      setFindingEssential(essentialType);
+      setRouteError('');
+      try {
+        const useGpsStart = startMode === 'gps' && userPosition && !offCampusInfo;
+        const res = await api.findNearestEssential({
+          essentialType,
+          startLocationId: useGpsStart ? undefined : manualStartId || 'university_entrance',
+          startCoordinates: useGpsStart
+            ? { latitude: userPosition.latitude, longitude: userPosition.longitude }
+            : undefined,
+          preferences,
+          timeSlot: crowdTimeSlot
+        });
+        setWaypoints([]);
+        setDestinationRoom(null);
+        setDestinationFaculty(null);
+        setSelectedLocation(res.winnerLocation);
+        setDestinationId(res.winnerLocation.locationId);
+        setActiveRoute(res.route);
+        setCurrentStepIdx(0);
+        setActiveView('directions');
+        setSidebarOpen(true);
+        setSheetState('half');
+        const pendingNote = res.pendingNotes?.length
+          ? ` (Note: ${res.pendingNotes[0]})`
+          : '';
+        showToast(
+          `Nearest ${label}: ${res.winnerLocation.officialName} — ${formatDistance(res.route.totalDistanceMeters)}${pendingNote}`,
+          res.pendingNotes?.length ? 'warning' : 'success'
+        );
+      } catch (err) {
+        showToast(err.message, 'warning');
+      } finally {
+        setFindingEssential('');
+      }
+    },
+    [crowdTimeSlot, manualStartId, offCampusInfo, preferences, showToast, startMode, userPosition]
+  );
+
   const handleCalculateRoute = () => computeAndSetRoute();
+
+  const handleSelectRouteOption = useCallback(
+    (option) => {
+      if (!option || !activeRoute) return;
+      setActiveRoute((prev) =>
+        prev
+          ? {
+              ...prev,
+              ...option,
+              alternativeRoutes: prev.alternativeRoutes
+            }
+          : prev
+      );
+      setCurrentStepIdx(0);
+      showToast(
+        `Switched to ${option.title} (${formatDistance(option.totalDistanceMeters)}, ~${option.estimatedMinutes} min)`,
+        'info'
+      );
+    },
+    [activeRoute, showToast]
+  );
 
   const handleStartNavigation = () => {
     if (!activeRoute) return;
@@ -660,6 +1156,70 @@ export default function App() {
 
   const destinationLocation = locations.find((l) => l.locationId === destinationId) || selectedLocation;
 
+  if (currentPage === 'login') {
+    return (
+      <Suspense fallback={null}>
+        <LoginPage
+          campusUser={campusUser}
+          onLoginSuccess={(user) => {
+            setCampusUser(user);
+            navigateToPage('map');
+            showToast(`Welcome, ${user.displayName} (${user.role})`, 'success');
+            if (user.buildingId) {
+              const deptLoc = locations.find((l) => l.locationId === user.buildingId);
+              if (deptLoc) {
+                setSelectedLocation(deptLoc);
+                setDestinationId(deptLoc.locationId);
+              }
+            }
+          }}
+          onContinueAsVisitor={(resetToVisitor = true) => {
+            if (resetToVisitor && campusUser) {
+              handleLogoutToVisitor();
+            }
+            navigateToPage('map');
+          }}
+          onOpenAdminLogin={() => {
+            navigateToPage('map');
+            setShowAdminModal(true);
+          }}
+          onOpenReviews={() => setShowReviewModal(true)}
+          reviewStats={reviewStats}
+        />
+        <ReviewModal
+          isOpen={showReviewModal}
+          onClose={() => setShowReviewModal(false)}
+          campusUser={campusUser}
+          onStatsUpdated={setReviewStats}
+        />
+
+        <CampusPulseModal
+          isOpen={showPulseModal}
+          onClose={() => setShowPulseModal(false)}
+          crowdTimeSlot={crowdTimeSlot}
+          userPosition={userPosition}
+          selectedLocation={selectedLocation}
+          socketConnected={socketConnected}
+          onStartFromGate={(gateId) => {
+            setStartMode('manual');
+            setManualStartId(gateId);
+            setActiveView('directions');
+            setSidebarOpen(true);
+            setSheetState('half');
+            showToast('Starting point updated to selected campus gate.', 'info');
+          }}
+          onRouteToLocation={(loc) => handleOpenDirectionsTo(loc)}
+        />
+        <WalkingAvatar
+          campusUser={campusUser}
+          stepSummary={stepSummary}
+          activeRoute={activeRoute}
+          isLoginPage={true}
+        />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="pm-shell">
       {/* FULL-SCREEN INTERACTIVE CAMPUS MAP */}
@@ -677,6 +1237,13 @@ export default function App() {
         sharedPeerLocation={sharedPeerLocation}
         placementMode={placementMode}
         onPlacementClick={handleAdminPlacement}
+        graphNodes={graphNodes}
+        nodePickMode={nodePickMode}
+        previewCoord={previewCoord}
+        crowdAdvisory={crowdAdvisory}
+        showCrowdOverlay={showCrowdOverlay}
+        onToggleCrowdOverlay={setShowCrowdOverlay}
+        onSelectRouteOption={handleSelectRouteOption}
       />
 
       {/* ACTIVE TURN-BY-TURN HUD */}
@@ -706,6 +1273,13 @@ export default function App() {
               roomId: route.targetRoom?.roomId || null
             })
           }
+          onLogRouteWalk={(route) =>
+            handleLogWalk({
+              distanceMeters: route.totalDistanceMeters,
+              label: `${route.title || 'Campus Route'} → ${route.destination?.officialName || destinationLocation?.officialName || 'Destination'}`,
+              source: 'route'
+            })
+          }
           onEndNavigation={handleEndNavigation}
         />
       )}
@@ -727,8 +1301,9 @@ export default function App() {
             </button>
             <Search size={18} className="pm-search-ico" />
             <input
+              ref={searchInputRef}
               type="text"
-              placeholder="Search buildings, classrooms, labs, MCA, or faculty names..."
+              placeholder="Search buildings, classrooms, labs, MCA, or faculty names... (/)"
               value={searchQuery}
               onFocus={() => setShowDropdown(true)}
               onChange={(e) => {
@@ -746,6 +1321,17 @@ export default function App() {
                 }}
               >
                 <X size={17} />
+              </button>
+            )}
+            {voiceSearchSupported && (
+              <button
+                type="button"
+                className={`pm-icon-ghost pm-mic-btn ${voiceSearchListening ? 'listening' : ''}`}
+                title={voiceSearchListening ? 'Stop listening' : 'Voice search campus'}
+                aria-label="Voice search"
+                onClick={toggleVoiceSearch}
+              >
+                {voiceSearchListening ? <MicOff size={17} /> : <Mic size={17} />}
               </button>
             )}
             <button
@@ -846,13 +1432,54 @@ export default function App() {
             )}
           </div>
 
-          {/* Branding Header */}
+          {/* Branding Header + 3-Role Switcher (Visitor / Faculty / Student) */}
           <div className="pm-brand-bar">
             <div className="pm-brand-logo">
               <Compass size={22} />
               <div>
                 <div className="pm-brand-name">Presidency Maps</div>
                 <div className="pm-brand-tag">Explore Campus. Find Your Way. Navigate Smarter.</div>
+              </div>
+            </div>
+            <div className="pm-role-bar">
+              <div className="pm-role-status">
+                <span className={`pm-role-dot ${campusUser?.role || 'visitor'}`} />
+                {campusUser ? (
+                  <span>
+                    <strong>{campusUser.displayName}</strong> ({campusUser.role === 'faculty' ? 'Faculty' : 'Student'} • {campusUser.idNumber})
+                  </span>
+                ) : (
+                  <span>
+                    <strong>Visitor Mode</strong> (No login required)
+                  </span>
+                )}
+              </div>
+              <div style={{ display: 'flex', gap: 4, flexShrink: 0, alignItems: 'center' }}>
+                <button
+                  type="button"
+                  className={`pm-live-pill ${socketConnected ? 'online' : 'offline'}`}
+                  onClick={() => setShowPulseModal(true)}
+                  title="Open Live Campus Pulse, Gates & Step Leaderboard"
+                >
+                  <span className="pm-live-dot" />
+                  Pulse
+                </button>
+                <button
+                  type="button"
+                  className="pm-role-switch-btn"
+                  onClick={() => navigateToPage('login')}
+                >
+                  {campusUser ? 'Switch' : 'Login'}
+                </button>
+                {campusUser && (
+                  <button
+                    type="button"
+                    className="pm-role-switch-btn muted"
+                    onClick={handleLogoutToVisitor}
+                  >
+                    Logout
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -898,15 +1525,27 @@ export default function App() {
 
           {/* Sidebar Body */}
           <div className="pm-sidebar-content">
-            {/* Live GPS Coordinates & Accuracy Panel */}
-            <div className="pm-gps-card">
+            {/* Compact Real-Time GPS Status Bar (expands details on click or alert) */}
+            <div className="pm-gps-card compact">
               <div className="pm-gps-top">
-                <span className="pm-gps-title">
-                  <Crosshair size={15} /> Real-Time GPS Status
-                </span>
+                <button
+                  type="button"
+                  className="pm-gps-title-btn"
+                  onClick={() => setShowGpsDetails((v) => !v)}
+                  title="Toggle GPS coordinate details"
+                >
+                  <Crosshair size={14} />
+                  <span>
+                    {userPosition
+                      ? `GPS Live (±${userPosition.accuracy}m)`
+                      : gpsError
+                        ? 'GPS Blocked (Manual Start Active)'
+                        : 'GPS Off • Default: Main Entrance'}
+                  </span>
+                </button>
                 {isTrackingGps ? (
                   <button type="button" className="pm-btn-danger-xs" onClick={stopTracking}>
-                    <StopCircle size={13} /> Stop Tracking
+                    <StopCircle size={13} /> Stop
                   </button>
                 ) : (
                   <button type="button" className="pm-btn-primary-xs" onClick={startTracking}>
@@ -915,8 +1554,17 @@ export default function App() {
                 )}
               </div>
 
-              {positionBlock(userPosition, gpsStatus, gpsError, poorAccuracy)}
+              {(showGpsDetails || Boolean(gpsError) || (userPosition && showGpsDetails)) &&
+                positionBlock(userPosition, gpsStatus, gpsError, poorAccuracy, clearGpsError)}
             </div>
+
+            {/* Daily Walking Steps & Customizable Goal Card (Default: 10,000 steps) */}
+            <DailyStepTracker
+              stepSummary={stepSummary}
+              campusUser={campusUser}
+              isTrackingGps={isTrackingGps}
+              onSaveTarget={handleSaveStepTarget}
+            />
 
             {activeView === 'explore' && selectedLocation && (
               <DestinationCard
@@ -939,6 +1587,51 @@ export default function App() {
 
             {activeView === 'explore' && !selectedLocation && (
               <div className="pm-directory-list">
+                <div className="pm-quick-jumps">
+                  {[
+                    { id: 'school_of_management', label: 'SOM / MCA' },
+                    { id: 'central_library', label: 'Library' },
+                    { id: 'canteen', label: 'Canteen' },
+                    { id: 'l_block', label: 'L Block' },
+                    { id: 'auditorium', label: 'Auditorium' }
+                  ].map((q) => {
+                    const target = locations.find((l) => l.locationId === q.id);
+                    if (!target) return null;
+                    return (
+                      <button
+                        key={`qj-${q.id}`}
+                        type="button"
+                        className="pm-quick-jump-chip"
+                        onClick={() => handleSelectLocation(target)}
+                      >
+                        {q.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="pm-essential-bar">
+                  <div className="pm-essential-title">Quick Find Nearest (Dijkstra Walk):</div>
+                  <div className="pm-essential-chips">
+                    {[
+                      { type: 'restroom', label: 'Restroom' },
+                      { type: 'dining', label: 'Food / Café' },
+                      { type: 'atm_fees', label: 'ATM / Fees' },
+                      { type: 'gate', label: 'Exit Gate' },
+                      { type: 'parking', label: 'Parking' },
+                      { type: 'health', label: 'Health / Help' }
+                    ].map((ess) => (
+                      <button
+                        key={ess.type}
+                        type="button"
+                        className="pm-essential-chip"
+                        disabled={findingEssential === ess.type}
+                        onClick={() => handleFindNearestEssential(ess.type, ess.label)}
+                      >
+                        {findingEssential === ess.type ? 'Finding...' : ess.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <div className="pm-section-head">
                   <span>Campus Directory ({filteredDirectory.length})</span>
                   <button
@@ -984,6 +1677,14 @@ export default function App() {
                 setManualStartId={setManualStartId}
                 destinationId={destinationId}
                 setDestinationId={setDestinationId}
+                waypoints={waypoints}
+                onAddWaypoint={() => setWaypoints((prev) => (prev.length < 3 ? [...prev, ''] : prev))}
+                onUpdateWaypoint={(idx, val) =>
+                  setWaypoints((prev) => prev.map((item, i) => (i === idx ? val : item)))
+                }
+                onRemoveWaypoint={(idx) =>
+                  setWaypoints((prev) => prev.filter((_, i) => i !== idx))
+                }
                 indoorTargetLabel={destinationFaculty?.label || destinationRoom?.label || null}
                 onClearIndoorTarget={() => {
                   setDestinationRoom(null);
@@ -999,13 +1700,49 @@ export default function App() {
                 }
                 preferences={preferences}
                 setPreferences={setPreferences}
+                crowdTimeSlot={crowdTimeSlot}
+                onChangeCrowdTimeSlot={(slot) => {
+                  setCrowdTimeSlot(slot);
+                  if (activeRoute) {
+                    computeAndSetRoute({ timeSlotOverride: slot });
+                  }
+                }}
+                crowdAdvisory={crowdAdvisory}
+                showCrowdOverlay={showCrowdOverlay}
+                onToggleCrowdOverlay={setShowCrowdOverlay}
+                onRelocateAvoidCrowds={() => {
+                  const nextPrefs = { ...preferences, avoidCrowds: true };
+                  setPreferences(nextPrefs);
+                  setShowCrowdOverlay(true);
+                  computeAndSetRoute({ preferencesOverride: nextPrefs });
+                }}
+                onSelectRouteOption={handleSelectRouteOption}
+                onLogRouteWalk={(route) =>
+                  handleLogWalk({
+                    distanceMeters: route.totalDistanceMeters,
+                    label: `${route.title || 'Campus Route'} → ${route.destination?.officialName || destinationLocation?.officialName || 'Destination'}`,
+                    source: 'route'
+                  })
+                }
                 userPosition={userPosition}
+                gpsStatus={gpsStatus}
                 poorAccuracy={poorAccuracy}
+                offCampusInfo={offCampusInfo}
                 activeRoute={activeRoute}
                 routeError={routeError}
                 calculating={calculatingRoute}
                 onCalculateRoute={handleCalculateRoute}
                 onStartNavigation={handleStartNavigation}
+                isPreviewing={isPreviewing}
+                onTogglePreview={() => setIsPreviewing((p) => !p)}
+                onRequestGps={startTracking}
+                onFallbackToManualStart={() => {
+                  clearGpsError();
+                  setStartMode('manual');
+                  setManualStartId('university_entrance');
+                  setRouteError('');
+                  computeAndSetRoute({ startModeOverride: 'manual' });
+                }}
                 onClearRoute={() => {
                   setActiveRoute(null);
                   setDestinationRoom(null);
@@ -1016,24 +1753,49 @@ export default function App() {
             )}
 
             {activeView === 'faculty' && (
-              <FacultyDirectory
-                adminSession={adminSession}
-                focusedFaculty={focusedFaculty}
-                onClearFocusedFaculty={() => setFocusedFaculty(null)}
-                onViewOnMap={handleViewFacultyOnMap}
-                onNavigateToFaculty={handleNavigateToFaculty}
-                onInspectFloor={(bId, fId, rId) =>
-                  setIndoorViewer({ isOpen: true, buildingId: bId, floorId: fId, roomId: rId })
-                }
-                onOpenAdminCabinAssign={(member) => {
-                  setAdminFacultyAssignTarget(member);
-                  setShowAdminModal(true);
-                }}
-              />
+              <Suspense fallback={<div className="pm-inline-notice">Loading faculty directory...</div>}>
+                <FacultyDirectory
+                  adminSession={adminSession}
+                  focusedFaculty={focusedFaculty}
+                  onClearFocusedFaculty={() => setFocusedFaculty(null)}
+                  onViewOnMap={handleViewFacultyOnMap}
+                  onNavigateToFaculty={handleNavigateToFaculty}
+                  onInspectFloor={(bId, fId, rId) =>
+                    setIndoorViewer({ isOpen: true, buildingId: bId, floorId: fId, roomId: rId })
+                  }
+                  onOpenAdminCabinAssign={(member) => {
+                    setAdminFacultyAssignTarget(member);
+                    setShowAdminModal(true);
+                  }}
+                />
+              </Suspense>
             )}
 
             {activeView === 'saved' && (
               <div className="pm-directory-list">
+                <div className="pm-essential-bar">
+                  <div className="pm-essential-title">Quick Find Nearest (Dijkstra Walk):</div>
+                  <div className="pm-essential-chips">
+                    {[
+                      { type: 'restroom', label: 'Restroom' },
+                      { type: 'dining', label: 'Food / Café' },
+                      { type: 'atm_fees', label: 'ATM / Fees' },
+                      { type: 'gate', label: 'Exit Gate' },
+                      { type: 'parking', label: 'Parking' },
+                      { type: 'health', label: 'Health / Help' }
+                    ].map((ess) => (
+                      <button
+                        key={ess.type}
+                        type="button"
+                        className="pm-essential-chip"
+                        disabled={findingEssential === ess.type}
+                        onClick={() => handleFindNearestEssential(ess.type, ess.label)}
+                      >
+                        {findingEssential === ess.type ? 'Finding...' : ess.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <div className="pm-section-head"><span>Saved Places</span></div>
                 {favorites.length === 0 ? (
                   <p className="pm-empty-text">Save buildings from their detail card for quick navigation.</p>
@@ -1086,6 +1848,29 @@ export default function App() {
 
             {activeView === 'nearby' && (
               <div className="pm-directory-list">
+                <div className="pm-essential-bar">
+                  <div className="pm-essential-title">Quick Find Nearest (Dijkstra Walk):</div>
+                  <div className="pm-essential-chips">
+                    {[
+                      { type: 'restroom', label: 'Restroom' },
+                      { type: 'dining', label: 'Food / Café' },
+                      { type: 'atm_fees', label: 'ATM / Fees' },
+                      { type: 'gate', label: 'Exit Gate' },
+                      { type: 'parking', label: 'Parking' },
+                      { type: 'health', label: 'Health / Help' }
+                    ].map((ess) => (
+                      <button
+                        key={ess.type}
+                        type="button"
+                        className="pm-essential-chip"
+                        disabled={findingEssential === ess.type}
+                        onClick={() => handleFindNearestEssential(ess.type, ess.label)}
+                      >
+                        {findingEssential === ess.type ? 'Finding...' : ess.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <div className="pm-section-head">
                   <span>Nearby Facilities</span>
                   <small>{userPosition ? 'From Live GPS' : 'From Campus Center'}</small>
@@ -1110,11 +1895,23 @@ export default function App() {
 
           {/* Sidebar Footer Quick Actions */}
           <div className="pm-sidebar-footer">
+            <button type="button" className="pm-footer-btn" onClick={() => setShowPulseModal(true)}>
+              <Activity size={15} color={socketConnected ? '#16a34a' : '#d97706'} /> Pulse
+            </button>
             <button type="button" className="pm-footer-btn" onClick={() => setShowSharingModal(true)}>
               <Share2 size={15} /> {activeShare ? 'Sharing Live' : 'Share'}
             </button>
             <button type="button" className="pm-footer-btn" onClick={() => setShowReportModal(true)}>
               <AlertTriangle size={15} /> Report
+            </button>
+            <button
+              type="button"
+              className="pm-footer-btn"
+              onClick={() => setShowReviewModal(true)}
+              title="Rate your experience"
+            >
+              <Star size={15} fill={reviewStats.averageRating > 0 ? '#f59e0b' : 'none'} color="#f59e0b" />
+              {reviewStats.averageRating > 0 ? ` ${reviewStats.averageRating.toFixed(1)}` : ' Rate'}
             </button>
             <button
               type="button"
@@ -1254,81 +2051,220 @@ export default function App() {
         </div>
       )}
 
-      {/* MODALS */}
-      {indoorViewer.isOpen && (
-        <IndoorFloorViewer
-          buildingId={indoorViewer.buildingId}
-          initialFloorId={indoorViewer.floorId}
-          highlightRoomId={indoorViewer.roomId}
-          activeRoute={activeRoute}
-          adminSession={adminSession}
-          onClose={() => setIndoorViewer((v) => ({ ...v, isOpen: false }))}
+      {/* CAMPUS CHATBOT ASSISTANT */}
+      {!isNavigating && (
+        <CampusChatbot
+          userPosition={userPosition}
+          manualStartId={manualStartId}
+          onApplyRouteAction={(action) => {
+            if (action.startLocationId) {
+              setStartMode('manual');
+              setManualStartId(action.startLocationId);
+            }
+            if (action.destinationLocationId) setDestinationId(action.destinationLocationId);
+            setDestinationRoom(action.destinationRoom || null);
+            setDestinationFaculty(null);
+            if (action.preferences) setPreferences((prev) => ({ ...prev, ...action.preferences }));
+            if (action.route) {
+              setActiveRoute(action.route);
+              setCurrentStepIdx(0);
+              setRouteError('');
+              if (action.route.destination) setSelectedLocation(action.route.destination);
+            }
+            setActiveView('directions');
+            setSidebarOpen(true);
+            setSheetState('half');
+          }}
+          onSelectLocation={(loc, openDirections = false) => {
+            if (openDirections) {
+              handleOpenDirectionsTo(loc);
+            } else {
+              handleSelectLocation(loc);
+            }
+          }}
+          onOpenFloorPlan={(buildingId, floorId, roomId) =>
+            setIndoorViewer({ isOpen: true, buildingId, floorId, roomId: roomId || null })
+          }
           onNavigateToRoom={handleNavigateToRoom}
-          onSurveyUpdated={loadCampusData}
+          onViewFacultyOnMap={handleViewFacultyOnMap}
+          onNavigateToFaculty={(member) => handleNavigateToFaculty(member, false)}
+          onOpenTab={(tabName) => {
+            setActiveView(tabName);
+            setSidebarOpen(true);
+            setSheetState('half');
+          }}
+          onShowCrowdOverlay={(slot) => {
+            setCrowdTimeSlot(slot || 'auto');
+            setShowCrowdOverlay(true);
+            setActiveView('directions');
+            setSidebarOpen(true);
+            setSheetState('half');
+          }}
         />
       )}
 
-      <LiveSharingModal
-        isOpen={showSharingModal}
-        onClose={() => setShowSharingModal(false)}
-        activeShare={activeShare}
-        onStartShare={(session) => {
-          setActiveShare(session);
-          if (!isTrackingGps) startTracking();
-        }}
-        onStopShare={async () => {
-          if (activeShare) {
-            await api.stopSharingSession(activeShare.shareId);
-            shareSocketRef.current?.emit('sharing:stop', { shareId: activeShare.shareId });
-            setActiveShare(null);
+      {/* MODALS */}
+      <Suspense fallback={null}>
+        {indoorViewer.isOpen && (
+          <IndoorFloorViewer
+            buildingId={indoorViewer.buildingId}
+            initialFloorId={indoorViewer.floorId}
+            highlightRoomId={indoorViewer.roomId}
+            activeRoute={activeRoute}
+            adminSession={adminSession}
+            onClose={() => setIndoorViewer((v) => ({ ...v, isOpen: false }))}
+            onNavigateToRoom={handleNavigateToRoom}
+            onSurveyUpdated={loadCampusData}
+          />
+        )}
+
+        <LiveSharingModal
+          isOpen={showSharingModal}
+          onClose={() => setShowSharingModal(false)}
+          activeShare={activeShare}
+          onStartShare={(session) => {
+            setActiveShare(session);
+            if (!isTrackingGps) startTracking();
+          }}
+          onStopShare={async () => {
+            if (activeShare) {
+              await api.stopSharingSession(activeShare.shareId);
+              shareSocketRef.current?.emit('sharing:stop', { shareId: activeShare.shareId });
+              setActiveShare(null);
+            }
+          }}
+          watchingShareId={watchingShareId}
+          sharedPeerLocation={sharedPeerLocation}
+          onWatchShare={(id) => setWatchingShareId(id)}
+          onStopWatching={() => {
+            setWatchingShareId('');
+            setSharedPeerLocation(null);
+          }}
+          userPosition={userPosition}
+        />
+
+        <ReportIssueModal
+          isOpen={showReportModal}
+          onClose={() => setShowReportModal(false)}
+          targetLocation={selectedLocation}
+          pathways={pathways}
+          userPosition={userPosition}
+        />
+
+        <ReviewModal
+          isOpen={showReviewModal}
+          onClose={() => setShowReviewModal(false)}
+          campusUser={campusUser}
+          onStatsUpdated={setReviewStats}
+        />
+
+        <CampusPulseModal
+          isOpen={showPulseModal}
+          onClose={() => setShowPulseModal(false)}
+          crowdTimeSlot={crowdTimeSlot}
+          userPosition={userPosition}
+          selectedLocation={selectedLocation}
+          socketConnected={socketConnected}
+          onStartFromGate={(gateId) => {
+            setStartMode('manual');
+            setManualStartId(gateId);
+            setActiveView('directions');
+            setSidebarOpen(true);
+            setSheetState('half');
+            showToast('Starting point updated to selected campus gate.', 'info');
+          }}
+          onRouteToLocation={(loc) => handleOpenDirectionsTo(loc)}
+        />
+
+        <AdminDashboard
+          isOpen={showAdminModal}
+          onClose={() => {
+            setShowAdminModal(false);
+            setAdminFacultyAssignTarget(null);
+            api.adminMe().then((res) => setAdminSession(res.user)).catch(() => setAdminSession(null));
+          }}
+          locations={locations}
+          pathways={pathways}
+          graphNodes={graphNodes}
+          userPosition={userPosition}
+          onDataChanged={loadCampusData}
+          initialFacultyForCabin={adminFacultyAssignTarget}
+          initialPathNodes={adminPathNodes}
+          onStartPlacementMode={(locationId, label) =>
+            setPlacementMode({
+              locationId,
+              label,
+              onCancel: () => setPlacementMode(null)
+            })
           }
-        }}
-        watchingShareId={watchingShareId}
-        sharedPeerLocation={sharedPeerLocation}
-        onWatchShare={(id) => setWatchingShareId(id)}
-        onStopWatching={() => {
-          setWatchingShareId('');
-          setSharedPeerLocation(null);
-        }}
-        userPosition={userPosition}
-      />
+          onStartNodePickMode={() => {
+            let pickedFrom = null;
+            setNodePickMode({
+              fromNode: null,
+              onCancel: () => {
+                setNodePickMode(null);
+                setShowAdminModal(true);
+              },
+              onPickNode: (node) => {
+                if (!pickedFrom) {
+                  pickedFrom = node;
+                  setNodePickMode((prev) => (prev ? { ...prev, fromNode: node } : null));
+                  showToast(`Start node selected: ${node.name}. Click second node on map.`, 'info');
+                } else if (pickedFrom.nodeId === node.nodeId) {
+                  showToast('Choose a different end node from the start node.', 'warning');
+                } else {
+                  const dist = Math.round(
+                    clientHaversineMeters(pickedFrom.latitude, pickedFrom.longitude, node.latitude, node.longitude) * 10
+                  ) / 10;
+                  setAdminPathNodes({
+                    fromNode: pickedFrom.nodeId,
+                    toNode: node.nodeId,
+                    distanceMeters: dist,
+                    ts: Date.now()
+                  });
+                  setNodePickMode(null);
+                  setShowAdminModal(true);
+                }
+              }
+            });
+          }}
+        />
+      </Suspense>
 
-      <ReportIssueModal
-        isOpen={showReportModal}
-        onClose={() => setShowReportModal(false)}
-        targetLocation={selectedLocation}
-        pathways={pathways}
-        userPosition={userPosition}
-      />
-
-      <AdminDashboard
-        isOpen={showAdminModal}
-        onClose={() => {
-          setShowAdminModal(false);
-          setAdminFacultyAssignTarget(null);
-          api.adminMe().then((res) => setAdminSession(res.user)).catch(() => setAdminSession(null));
-        }}
-        locations={locations}
-        pathways={pathways}
-        graphNodes={graphNodes}
-        userPosition={userPosition}
-        onDataChanged={loadCampusData}
-        initialFacultyForCabin={adminFacultyAssignTarget}
-        onStartPlacementMode={(locationId, label) =>
-          setPlacementMode({
-            locationId,
-            label,
-            onCancel: () => setPlacementMode(null)
-          })
-        }
-      />
+      {!isNavigating && (
+        <WalkingAvatar
+          campusUser={campusUser}
+          stepSummary={stepSummary}
+          activeRoute={activeRoute}
+          isLoginPage={false}
+        />
+      )}
     </div>
   );
 }
 
-function positionBlock(userPosition, gpsStatus, gpsError, poorAccuracy) {
+function positionBlock(userPosition, gpsStatus, gpsError, poorAccuracy, onDismissError) {
   if (gpsError) {
-    return <div className="pm-gps-err">{gpsError}</div>;
+    return (
+      <div className="pm-gps-err">
+        <div>
+          {gpsError}{' '}
+          <small style={{ display: 'block', marginTop: 4, color: '#5f6368' }}>
+            Tip: Embedded IDE preview tabs block browser GPS; open in Chrome/Edge and allow Location, or use any manual building/gate start.
+          </small>
+        </div>
+        {onDismissError && (
+          <button
+            type="button"
+            className="pm-btn-secondary pm-btn-sm"
+            style={{ marginTop: 6 }}
+            onClick={onDismissError}
+          >
+            Dismiss & Use Manual Start
+          </button>
+        )}
+      </div>
+    );
   }
   if (gpsStatus === 'requesting' && !userPosition) {
     return <div className="pm-gps-msg">Waiting for live device GPS coordinates...</div>;

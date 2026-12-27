@@ -3,16 +3,19 @@ import {
   Building2,
   CheckCircle2,
   Compass,
+  Copy,
   Edit3,
   Layers,
   Minus,
   Navigation,
   Plus,
+  QrCode,
   RotateCcw,
   ShieldAlert,
   X
 } from 'lucide-react';
 import { api } from '../../services/api.js';
+import { buildCampusShareUrl, buildQrSvgDataUri } from '../../utils/qrSvg.js';
 
 const ROOM_COLORS = {
   classroom: { fill: '#dbeafe', stroke: '#2563eb', text: '#1e3a8a', label: 'Classroom' },
@@ -51,6 +54,8 @@ export default function IndoorFloorViewer({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [showQrPopover, setShowQrPopover] = useState(false);
+  const [copiedQrUrl, setCopiedQrUrl] = useState(false);
 
   // Survey Floor Editor state
   const [showEditor, setShowEditor] = useState(false);
@@ -115,10 +120,10 @@ export default function IndoorFloorViewer({
     try {
       const detail = await api.getFloorLayout(bId, fId);
       setFloorDetail(detail);
-      if (highlightRoomId) {
-        const found = (detail.rooms || []).find((r) => r.roomId === highlightRoomId);
-        if (found) setSelectedRoom(found);
-      }
+      const found = highlightRoomId
+        ? (detail.rooms || []).find((r) => r.roomId === highlightRoomId) || null
+        : null;
+      setSelectedRoom(found);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -225,6 +230,16 @@ export default function IndoorFloorViewer({
             </div>
           </div>
           <div className="pm-indoor-header-actions">
+            {selectedBuildingId && (
+              <button
+                type="button"
+                className={`pm-btn-chip ${showQrPopover ? 'active' : ''}`}
+                onClick={() => setShowQrPopover((v) => !v)}
+                title="Share floor/room QR code"
+              >
+                <QrCode size={14} /> Room QR
+              </button>
+            )}
             {adminSession && (
               <button
                 type="button"
@@ -298,6 +313,44 @@ export default function IndoorFloorViewer({
         </div>
 
         {/* Provenance & Active Indoor Route Banner */}
+        {showQrPopover && selectedBuildingId && (
+          <div className="pm-qr-share-card pm-qr-indoor-bar">
+            <img
+              src={buildQrSvgDataUri(
+                buildCampusShareUrl({
+                  buildingId: selectedBuildingId,
+                  floorId: selectedFloorId,
+                  roomId: activeHighlightRoomId || undefined
+                })
+              )}
+              alt="Indoor Floor Deep-Link QR"
+              className="pm-qr-img"
+            />
+            <div className="pm-qr-info">
+              <strong>
+                {selectedRoom ? `${selectedRoom.roomNumber || ''} ${selectedRoom.name}` : floor?.floorName || buildingData?.officialName}
+              </strong>
+              <small>Direct floor/room link — opens straight to this indoor plan.</small>
+              <button
+                type="button"
+                className="pm-btn-sm-primary"
+                onClick={() => {
+                  const link = buildCampusShareUrl({
+                    buildingId: selectedBuildingId,
+                    floorId: selectedFloorId,
+                    roomId: activeHighlightRoomId || undefined
+                  });
+                  navigator.clipboard?.writeText(link).then(() => {
+                    setCopiedQrUrl(true);
+                    setTimeout(() => setCopiedQrUrl(false), 2000);
+                  }).catch(() => {});
+                }}
+              >
+                <Copy size={13} /> {copiedQrUrl ? 'Copied!' : 'Copy Floor/Room Link'}
+              </button>
+            </div>
+          </div>
+        )}
         {floor?.provenance && (
           <div className="pm-indoor-provenance-bar">
             <span className={`pm-badge pm-badge-${floor.provenance.verificationStatus === 'Verified' ? 'verified' : 'estimated'}`}>

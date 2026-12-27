@@ -10,6 +10,7 @@ import {
   RefreshCw,
   Route,
   Shield,
+  Trash2,
   UserCheck,
   X
 } from 'lucide-react';
@@ -24,6 +25,8 @@ export default function AdminDashboard({
   userPosition,
   onDataChanged,
   onStartPlacementMode,
+  onStartNodePickMode,
+  initialPathNodes = null,
   initialFacultyForCabin = null
 }) {
   const [user, setUser] = useState(null);
@@ -74,6 +77,18 @@ export default function AdminDashboard({
     toNode: '',
     distanceMeters: ''
   });
+
+  useEffect(() => {
+    if (initialPathNodes?.fromNode && initialPathNodes?.toNode) {
+      setTab('pathways');
+      setNewPath({
+        fromNode: initialPathNodes.fromNode,
+        toNode: initialPathNodes.toNode,
+        distanceMeters: initialPathNodes.distanceMeters != null ? String(initialPathNodes.distanceMeters) : ''
+      });
+      setStatusMsg(`Picked nodes from map: ${initialPathNodes.fromNode} ↔ ${initialPathNodes.toNode}. Review and click Add Walkway Edge.`);
+    }
+  }, [initialPathNodes]);
 
   // Campus Survey form
   const [surveyTargetId, setSurveyTargetId] = useState('');
@@ -194,7 +209,14 @@ export default function AdminDashboard({
     e.preventDefault();
     const nA = graphNodes.find((n) => n.nodeId === newPath.fromNode);
     const nB = graphNodes.find((n) => n.nodeId === newPath.toNode);
-    if (!nA || !nB) return;
+    if (!nA || !nB) {
+      setStatusMsg('Error: Please select both start and end graph nodes.');
+      return;
+    }
+    if (nA.nodeId === nB.nodeId) {
+      setStatusMsg('Error: Start and end nodes cannot be the same node.');
+      return;
+    }
     try {
       await api.adminCreatePathway({
         fromNode: nA.nodeId,
@@ -208,6 +230,7 @@ export default function AdminDashboard({
       setNewPath({ fromNode: '', toNode: '', distanceMeters: '' });
       setStatusMsg('New pathway segment saved to campus graph.');
       await onDataChanged();
+      await loadAdminData();
     } catch (err) {
       setStatusMsg(`Error: ${err.message}`);
     }
@@ -256,6 +279,16 @@ export default function AdminDashboard({
       await api.adminModeratePhoto(id, { verificationStatus });
       await loadAdminData();
       setStatusMsg(`Photo ${verificationStatus}.`);
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleDeleteReview = async (reviewId) => {
+    try {
+      await api.adminDeleteReview(reviewId);
+      await loadAdminData();
+      setStatusMsg(`Removed review ${reviewId}.`);
     } catch (err) {
       setStatusMsg(`Error: ${err.message}`);
     }
@@ -462,6 +495,18 @@ export default function AdminDashboard({
                       <strong>{dashboardData.analytics.totalNavigationSessions}</strong>
                       <span>Dijkstra Sessions</span>
                     </div>
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.analytics.totalReroutes ?? 0}</strong>
+                      <span>Deviation Reroutes</span>
+                    </div>
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.analytics.avgRouteDistanceMeters ?? 0} m</strong>
+                      <span>Avg Route Distance</span>
+                    </div>
+                    <div className="pm-stat-card">
+                      <strong>{dashboardData.reviewSummary?.averageRating ?? 0} ★</strong>
+                      <span>Avg Experience Rating</span>
+                    </div>
                     <div className="pm-stat-card warn">
                       <strong>{dashboardData.dataQuality.locations.conflictingRecords}</strong>
                       <span>Map Conflicts Flagged</span>
@@ -578,7 +623,21 @@ export default function AdminDashboard({
               {tab === 'pathways' && (
                 <div className="pm-admin-panel">
                   <form onSubmit={handleCreatePathway} className="pm-card-section pm-form-grid">
-                    <h4>Connect Two Graph Nodes</h4>
+                    <div className="pm-inline-row" style={{ justifyContent: 'space-between', gridColumn: '1 / -1' }}>
+                      <h4 style={{ margin: 0 }}>Connect Two Graph Nodes</h4>
+                      {onStartNodePickMode && (
+                        <button
+                          type="button"
+                          className="pm-btn-sm"
+                          onClick={() => {
+                            onClose();
+                            onStartNodePickMode();
+                          }}
+                        >
+                          <MapPin size={13} /> Pick 2 Nodes on Map
+                        </button>
+                      )}
+                    </div>
                     <select
                       value={newPath.fromNode}
                       onChange={(e) => setNewPath({ ...newPath, fromNode: e.target.value })}
@@ -687,6 +746,33 @@ export default function AdminDashboard({
                           )}
                         </div>
                       ))}
+                    </div>
+                  )}
+
+                  {user.role === 'admin' && dashboardData?.reviewSummary?.recentReviews && (
+                    <div className="pm-card-section">
+                      <h4>Campus Experience Reviews ({dashboardData.reviewSummary.recentCount})</h4>
+                      {dashboardData.reviewSummary.recentReviews.length === 0 ? (
+                        <small>No user reviews submitted yet.</small>
+                      ) : (
+                        dashboardData.reviewSummary.recentReviews.map((rev) => (
+                          <div key={rev.reviewId} className="pm-list-row">
+                            <div>
+                              <strong>{rev.rating} ★ — {rev.authorName}</strong>{' '}
+                              <span className="pm-sub-badge">{rev.userRole} • {rev.experienceTag}</span>
+                              {rev.comment && <div className="pm-sub-meta">{rev.comment}</div>}
+                            </div>
+                            <button
+                              type="button"
+                              className="pm-btn-danger-sm"
+                              title="Delete inappropriate review"
+                              onClick={() => handleDeleteReview(rev.reviewId)}
+                            >
+                              <Trash2 size={13} /> Remove
+                            </button>
+                          </div>
+                        ))
+                      )}
                     </div>
                   )}
                 </div>

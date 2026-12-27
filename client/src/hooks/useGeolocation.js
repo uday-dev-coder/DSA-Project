@@ -85,6 +85,11 @@ export function useGeolocation() {
     };
   }, []);
 
+  const clearError = useCallback(() => {
+    setErrorMessage('');
+    setStatus((prev) => (prev === 'active' || prev === 'requesting' ? prev : 'idle'));
+  }, []);
+
   const poorAccuracy = Boolean(position && position.accuracy > 35);
 
   return {
@@ -94,6 +99,7 @@ export function useGeolocation() {
     poorAccuracy,
     isTracking: status === 'active' || status === 'requesting',
     startTracking,
-    stopTracking
+    stopTracking,
+    clearError
   };
 }
