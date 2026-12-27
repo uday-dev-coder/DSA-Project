@@ -168,6 +168,14 @@ export default function App() {
   const [findingEssential, setFindingEssential] = useState('');
   const [reviewStats, setReviewStats] = useState({ totalReviews: 0, averageRating: 0 });
   const searchInputRef = useRef(null);
+  const sheetTouchStartYRef = useRef(null);
+  const sidebarScrollRef = useRef(null);
+
+  useEffect(() => {
+    if (sidebarScrollRef.current) {
+      sidebarScrollRef.current.scrollTop = 0;
+    }
+  }, [activeView, selectedLocation?.locationId]);
   const [showAdminModal, setShowAdminModal] = useState(false);
   const [adminFacultyAssignTarget, setAdminFacultyAssignTarget] = useState(null);
   const [showGpsDetails, setShowGpsDetails] = useState(false);
@@ -1220,8 +1228,11 @@ export default function App() {
     );
   }
 
+  const hasMobileRouteBar = !isNavigating && Boolean(activeRoute) && sheetState === 'collapsed';
+  const hasMobileSheetOpen = !isNavigating && sheetState !== 'collapsed';
+
   return (
-    <div className="pm-shell">
+    <div className={`pm-shell ${hasMobileRouteBar ? 'has-mobile-route-bar' : ''} ${hasMobileSheetOpen ? 'mobile-sheet-open' : ''}`}>
       {/* FULL-SCREEN INTERACTIVE CAMPUS MAP */}
       <CampusMap
         locations={filteredDirectory}
@@ -1398,8 +1409,25 @@ export default function App() {
             {sidebarOpen ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
           </button>
 
-          {/* 3-State Mobile Bottom Sheet Grabber (collapsed -> half -> full -> collapsed) */}
-          <div className="pm-sheet-grabber-wrap">
+          {/* 3-State Mobile Bottom Sheet Grabber (tap or swipe collapsed <-> half <-> full) */}
+          <div
+            className="pm-sheet-grabber-wrap"
+            onTouchStart={(e) => {
+              sheetTouchStartYRef.current = e.touches?.[0]?.clientY ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startY = sheetTouchStartYRef.current;
+              const endY = e.changedTouches?.[0]?.clientY;
+              sheetTouchStartYRef.current = null;
+              if (startY == null || endY == null) return;
+              const delta = endY - startY;
+              if (delta < -32) {
+                setSheetState((prev) => (prev === 'collapsed' ? 'half' : 'full'));
+              } else if (delta > 32) {
+                setSheetState((prev) => (prev === 'full' ? 'half' : 'collapsed'));
+              }
+            }}
+          >
             <button
               type="button"
               className="pm-sheet-grabber"
@@ -1524,47 +1552,49 @@ export default function App() {
           </div>
 
           {/* Sidebar Body */}
-          <div className="pm-sidebar-content">
-            {/* Compact Real-Time GPS Status Bar (expands details on click or alert) */}
-            <div className="pm-gps-card compact">
-              <div className="pm-gps-top">
-                <button
-                  type="button"
-                  className="pm-gps-title-btn"
-                  onClick={() => setShowGpsDetails((v) => !v)}
-                  title="Toggle GPS coordinate details"
-                >
-                  <Crosshair size={14} />
-                  <span>
-                    {userPosition
-                      ? `GPS Live (±${userPosition.accuracy}m)`
-                      : gpsError
-                        ? 'GPS Blocked (Manual Start Active)'
-                        : 'GPS Off • Default: Main Entrance'}
-                  </span>
-                </button>
-                {isTrackingGps ? (
-                  <button type="button" className="pm-btn-danger-xs" onClick={stopTracking}>
-                    <StopCircle size={13} /> Stop
+          <div className="pm-sidebar-content" ref={sidebarScrollRef}>
+            {/* Compact Real-Time GPS & Steps Strip (auto-tucked on mobile when viewing Faculty/Saved/Nearby) */}
+            <div className={`pm-gps-steps-wrap ${activeView === 'explore' || activeView === 'directions' ? 'show-mobile' : 'hide-mobile-aux'}`}>
+              <div className="pm-gps-card compact">
+                <div className="pm-gps-top">
+                  <button
+                    type="button"
+                    className="pm-gps-title-btn"
+                    onClick={() => setShowGpsDetails((v) => !v)}
+                    title="Toggle GPS coordinate details"
+                  >
+                    <Crosshair size={14} />
+                    <span>
+                      {userPosition
+                        ? `GPS Live (±${userPosition.accuracy}m)`
+                        : gpsError
+                          ? 'GPS Blocked (Manual Start Active)'
+                          : 'GPS Off • Default: Main Entrance'}
+                    </span>
                   </button>
-                ) : (
-                  <button type="button" className="pm-btn-primary-xs" onClick={startTracking}>
-                    Enable GPS
-                  </button>
-                )}
+                  {isTrackingGps ? (
+                    <button type="button" className="pm-btn-danger-xs" onClick={stopTracking}>
+                      <StopCircle size={13} /> Stop
+                    </button>
+                  ) : (
+                    <button type="button" className="pm-btn-primary-xs" onClick={startTracking}>
+                      Enable GPS
+                    </button>
+                  )}
+                </div>
+
+                {(showGpsDetails || Boolean(gpsError) || (userPosition && showGpsDetails)) &&
+                  positionBlock(userPosition, gpsStatus, gpsError, poorAccuracy, clearGpsError)}
               </div>
 
-              {(showGpsDetails || Boolean(gpsError) || (userPosition && showGpsDetails)) &&
-                positionBlock(userPosition, gpsStatus, gpsError, poorAccuracy, clearGpsError)}
+              {/* Daily Walking Steps & Customizable Goal Card (Default: 10,000 steps) */}
+              <DailyStepTracker
+                stepSummary={stepSummary}
+                campusUser={campusUser}
+                isTrackingGps={isTrackingGps}
+                onSaveTarget={handleSaveStepTarget}
+              />
             </div>
-
-            {/* Daily Walking Steps & Customizable Goal Card (Default: 10,000 steps) */}
-            <DailyStepTracker
-              stepSummary={stepSummary}
-              campusUser={campusUser}
-              isTrackingGps={isTrackingGps}
-              onSaveTarget={handleSaveStepTarget}
-            />
 
             {activeView === 'explore' && selectedLocation && (
               <DestinationCard
@@ -1942,8 +1972,12 @@ export default function App() {
               type="button"
               className={activeView === id && sheetState !== 'collapsed' ? 'active' : ''}
               onClick={() => {
-                setActiveView(id);
-                setSheetState((prev) => (prev === 'collapsed' ? (id === 'faculty' ? 'full' : 'half') : prev));
+                if (activeView === id) {
+                  setSheetState((prev) => (prev === 'collapsed' ? (id === 'faculty' ? 'full' : 'half') : 'collapsed'));
+                } else {
+                  setActiveView(id);
+                  setSheetState(id === 'faculty' ? 'full' : 'half');
+                }
               }}
             >
               <Icon size={18} />
@@ -1955,7 +1989,7 @@ export default function App() {
 
       {/* BOTTOM FLOATING ROUTE CARD (Google Maps style quick summary when route ready) */}
       {!isNavigating && activeRoute && (
-        <div className={`pm-bottom-nav-card ${sidebarOpen ? 'shifted' : ''}`}>
+        <div className={`pm-bottom-nav-card ${sidebarOpen ? 'shifted' : ''} ${sheetState !== 'collapsed' ? 'hide-on-mobile-sheet' : ''}`}>
           <div className="pm-bnc-info">
             <div className="pm-bnc-dest">
               {destinationFaculty?.label || destinationRoom?.label || destinationLocation?.officialName || 'Route Ready'}

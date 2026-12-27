@@ -607,14 +607,14 @@ export default function CampusMap({
 
         <button
           type="button"
-          className="pm-ctrl-btn"
+          className="pm-ctrl-btn pm-ctrl-hide-mobile"
           title="Recenter on Presidency University"
           onClick={handleRecenterCampus}
         >
           <RotateCcw size={18} />
         </button>
 
-        <div className="pm-ctrl-group">
+        <div className="pm-ctrl-group pm-ctrl-hide-mobile">
           <button
             type="button"
             className="pm-ctrl-btn"
@@ -653,7 +653,7 @@ export default function CampusMap({
 
         <button
           type="button"
-          className="pm-ctrl-btn"
+          className="pm-ctrl-btn pm-ctrl-hide-mobile"
           title="Toggle Fullscreen"
           onClick={toggleFullscreen}
         >
