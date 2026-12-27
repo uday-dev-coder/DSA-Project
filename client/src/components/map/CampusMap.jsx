@@ -95,6 +95,19 @@ function MapController({ focusTarget, routeCoords, mapInstanceRef }) {
 
   useEffect(() => {
     mapInstanceRef.current = map;
+    const container = map.getContainer();
+    const refreshSize = () => map.invalidateSize({ animate: false });
+    const ro = typeof ResizeObserver !== 'undefined' && container ? new ResizeObserver(refreshSize) : null;
+    if (ro && container) ro.observe(container);
+    window.addEventListener('resize', refreshSize);
+    window.addEventListener('orientationchange', refreshSize);
+    const t = setTimeout(refreshSize, 250);
+    return () => {
+      clearTimeout(t);
+      ro?.disconnect();
+      window.removeEventListener('resize', refreshSize);
+      window.removeEventListener('orientationchange', refreshSize);
+    };
   }, [map, mapInstanceRef]);
 
   useEffect(() => {

@@ -1617,50 +1617,44 @@ export default function App() {
 
             {activeView === 'explore' && !selectedLocation && (
               <div className="pm-directory-list">
-                <div className="pm-quick-jumps">
+                <div className="pm-quick-jumps scrollable" aria-label="Quick campus shortcuts and nearest facilities">
                   {[
-                    { id: 'school_of_management', label: 'SOM / MCA' },
-                    { id: 'central_library', label: 'Library' },
-                    { id: 'canteen', label: 'Canteen' },
-                    { id: 'l_block', label: 'L Block' },
-                    { id: 'auditorium', label: 'Auditorium' }
-                  ].map((q) => {
-                    const target = locations.find((l) => l.locationId === q.id);
+                    { kind: 'ess', type: 'restroom', label: 'Nearest Restroom' },
+                    { kind: 'ess', type: 'dining', label: 'Nearest Food' },
+                    { kind: 'ess', type: 'atm_fees', label: 'ATM / Fees' },
+                    { kind: 'ess', type: 'gate', label: 'Exit Gate' },
+                    { kind: 'ess', type: 'parking', label: 'Parking' },
+                    { kind: 'loc', id: 'school_of_management', label: 'SOM / MCA' },
+                    { kind: 'loc', id: 'central_library', label: 'Library' },
+                    { kind: 'loc', id: 'l_block', label: 'L Block' },
+                    { kind: 'loc', id: 'auditorium', label: 'Auditorium' }
+                  ].map((item) => {
+                    if (item.kind === 'ess') {
+                      return (
+                        <button
+                          key={`ess-${item.type}`}
+                          type="button"
+                          className="pm-essential-chip"
+                          disabled={findingEssential === item.type}
+                          onClick={() => handleFindNearestEssential(item.type, item.label)}
+                        >
+                          {findingEssential === item.type ? 'Finding...' : item.label}
+                        </button>
+                      );
+                    }
+                    const target = locations.find((l) => l.locationId === item.id);
                     if (!target) return null;
                     return (
                       <button
-                        key={`qj-${q.id}`}
+                        key={`qj-${item.id}`}
                         type="button"
                         className="pm-quick-jump-chip"
                         onClick={() => handleSelectLocation(target)}
                       >
-                        {q.label}
+                        {item.label}
                       </button>
                     );
                   })}
-                </div>
-                <div className="pm-essential-bar">
-                  <div className="pm-essential-title">Quick Find Nearest (Dijkstra Walk):</div>
-                  <div className="pm-essential-chips">
-                    {[
-                      { type: 'restroom', label: 'Restroom' },
-                      { type: 'dining', label: 'Food / Café' },
-                      { type: 'atm_fees', label: 'ATM / Fees' },
-                      { type: 'gate', label: 'Exit Gate' },
-                      { type: 'parking', label: 'Parking' },
-                      { type: 'health', label: 'Health / Help' }
-                    ].map((ess) => (
-                      <button
-                        key={ess.type}
-                        type="button"
-                        className="pm-essential-chip"
-                        disabled={findingEssential === ess.type}
-                        onClick={() => handleFindNearestEssential(ess.type, ess.label)}
-                      >
-                        {findingEssential === ess.type ? 'Finding...' : ess.label}
-                      </button>
-                    ))}
-                  </div>
                 </div>
                 <div className="pm-section-head">
                   <span>Campus Directory ({filteredDirectory.length})</span>

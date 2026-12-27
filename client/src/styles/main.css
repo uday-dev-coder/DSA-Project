@@ -30,6 +30,9 @@ body,
   color: var(--pm-text);
   background: #e5e7eb;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: contain;
 }
 
 button,
@@ -406,10 +409,23 @@ textarea {
   border-bottom-color: var(--pm-blue);
 }
 
+.pm-sidebar-content,
+.pm-dest-body,
+.pm-hud-text,
+.pm-bnc-info,
+.pm-dir-item > div,
+.pm-list-row > div,
+.pm-faculty-info {
+  min-width: 0;
+}
+
 .pm-sidebar-content {
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 12px 14px;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .pm-sidebar-footer {
@@ -1684,8 +1700,10 @@ textarea {
     top: auto;
     left: 0;
     right: 0;
+    bottom: 58px;
     bottom: calc(58px + env(safe-area-inset-bottom, 0px));
     width: 100%;
+    height: 52vh;
     height: 52dvh;
     border-radius: 20px 20px 0 0;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.16);
@@ -1705,14 +1723,55 @@ textarea {
   }
 
   .pm-sidebar.sheet-half {
+    height: 54vh;
     height: 54dvh;
   }
 
   .pm-sidebar.sheet-full {
     top: 0;
+    bottom: 58px;
     bottom: calc(58px + env(safe-area-inset-bottom, 0px));
     height: auto;
     border-radius: 0;
+  }
+
+  .pm-admin-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .pm-admin-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pm-admin-tabs button {
+    flex-shrink: 0;
+  }
+
+  .pm-list-row {
+    flex-wrap: wrap;
+  }
+
+  .pm-modal {
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 14px;
+  }
+
+  .pm-modal-header {
+    padding: 10px 14px;
+  }
+
+  .pm-modal-body {
+    padding: 12px 14px;
+    overscroll-behavior-y: contain;
+  }
+
+  .pm-qr-share-card {
+    flex-wrap: wrap;
   }
 
   .pm-brand-bar {
@@ -5043,4 +5102,35 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+/* =====================================================================
+   CROSS-BROWSER POLISH & SLIM SHORTCUT STRIP
+   ===================================================================== */
+.pm-quick-jumps.scrollable {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 6px;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pm-quick-jumps.scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.pm-quick-jumps.scrollable > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+select,
+input,
+textarea {
+  max-width: 100%;
+  box-sizing: border-box;
 }
