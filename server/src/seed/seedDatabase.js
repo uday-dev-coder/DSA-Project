@@ -167,12 +167,26 @@ export async function ensureDemoUsers() {
   };
 }
 
+export async function ensureOfficialPhotos() {
+  const photos = readJson('photos.json');
+  if (!Array.isArray(photos) || photos.length === 0) return { inserted: 0 };
+
+  const existing = await Photo.find({}, 'locationId imageUrl').lean();
+  const existingKeys = new Set(existing.map((p) => `${p.locationId}::${p.imageUrl}`));
+
+  const missing = photos.filter((p) => !existingKeys.has(`${p.locationId}::${p.imageUrl}`));
+  if (missing.length > 0) {
+    await Photo.insertMany(missing, { ordered: false }).catch(() => {});
+  }
+  return { inserted: missing.length };
+}
+
 export async function seedIfEmpty({ force = false } = {}) {
   const existingLocations = await Location.countDocuments();
   const existingBuildings = await Building.countDocuments();
   const existingFaculty = await Faculty.countDocuments();
   if (existingLocations > 0 && existingBuildings > 0 && existingFaculty > 0 && !force) {
-    await ensureDemoUsers();
+    await Promise.all([ensureDemoUsers(), ensureOfficialPhotos()]);
     return { seeded: false, reason: 'Database already populated' };
   }
 

@@ -891,3 +891,13 @@ test('Admin Department CRUD and Building Room DELETE endpoints work with auth an
   });
   assert.equal(delRoomRes.status, 200);
 });
+
+test('GET /api/locations/:id serves verified official campus photographs across blocks and facilities', async () => {
+  for (const locId of ['school_of_engineering', 'medical_room', 'basketball_court', 'hostel_mess', 'campus_restrooms']) {
+    const res = await fetch(`${baseUrl}/api/locations/${locId}`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.ok(Array.isArray(body.photos) && body.photos.length >= 1, `Expected official photo for ${locId}`);
+    assert.equal(body.photos[0].verificationStatus, 'Approved');
+  }
+});

@@ -242,8 +242,8 @@ router.post('/sync/osm', requireRole('admin'), async (_req, res) => {
   }
 });
 
-// --- CAMPUS SURVEY TOOL ENDPOINTS ---
-router.get('/survey/records', requireRole('admin', 'surveyor'), async (_req, res) => {
+// --- CAMPUS SURVEY TOOL ENDPOINTS (supports /api/admin/survey/records and /api/survey/records) ---
+router.get(['/survey/records', '/records'], requireRole('admin', 'surveyor'), async (_req, res) => {
   try {
     const records = await CampusSurveyRecord.find({}).sort({ createdAt: -1 }).lean();
     res.json({ count: records.length, records });
@@ -253,7 +253,7 @@ router.get('/survey/records', requireRole('admin', 'surveyor'), async (_req, res
 });
 
 router.post(
-  '/survey/records',
+  ['/survey/records', '/records'],
   requireRole('admin', 'surveyor'),
   imageUpload.single('photo'),
   async (req, res) => {

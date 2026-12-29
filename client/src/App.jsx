@@ -85,6 +85,13 @@ function loadVisitorStepSummary() {
   return { dateKey, steps: 0, distanceMeters: 0, targetSteps: savedGoal, walks: [] };
 }
 
+function resolvePageFromPath(pathname) {
+  if (pathname === '/login') return 'login';
+  if (pathname === '/surveyor') return 'surveyor';
+  if (pathname === '/admin') return 'admin';
+  return 'map';
+}
+
 export default function App() {
   const [locations, setLocations] = useState([]);
   const [overlays, setOverlays] = useState(null);
@@ -94,9 +101,7 @@ export default function App() {
   const [roomsList, setRoomsList] = useState([]);
   const [adminSession, setAdminSession] = useState(null);
   const [campusUser, setCampusUser] = useState(null); // null => Visitor (no auth required); object => Student/Faculty
-  const [currentPage, setCurrentPage] = useState(() =>
-    window.location.pathname === '/login' ? 'login' : 'map'
-  );
+  const [currentPage, setCurrentPage] = useState(() => resolvePageFromPath(window.location.pathname));
   const [stepSummary, setStepSummary] = useState(() => loadVisitorStepSummary());
   const prevGpsCoordRef = useRef(null);
   const gpsAccumDistRef = useRef(0);
@@ -182,7 +187,6 @@ export default function App() {
       sidebarScrollRef.current.scrollTop = 0;
     }
   }, [activeView, selectedLocation?.locationId]);
-  const [showAdminModal, setShowAdminModal] = useState(false);
   const [adminFacultyAssignTarget, setAdminFacultyAssignTarget] = useState(null);
   const [showGpsDetails, setShowGpsDetails] = useState(false);
   const [placementMode, setPlacementMode] = useState(null);
@@ -380,17 +384,24 @@ export default function App() {
     return () => clearInterval(timer);
   }, [isPreviewing, activeRoute, showToast]);
 
-  // Keep browser Back/Forward synced between '/' (Map) and '/login' (Login Interface)
+  // Keep browser Back/Forward synced across '/', '/login', '/admin', and '/surveyor'
   useEffect(() => {
     const onPopState = () => {
-      setCurrentPage(window.location.pathname === '/login' ? 'login' : 'map');
+      setCurrentPage(resolvePageFromPath(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigateToPage = useCallback((page) => {
-    const targetPath = page === 'login' ? '/login' : '/';
+    const targetPath =
+      page === 'login'
+        ? '/login'
+        : page === 'admin'
+          ? '/admin'
+          : page === 'surveyor'
+            ? '/surveyor'
+            : '/';
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
@@ -1197,12 +1208,84 @@ export default function App() {
       showToast(`Verified pin saved for ${placementMode.label} at ${lat}, ${lon}`, 'success');
       setPlacementMode(null);
       await loadCampusData();
+      navigateToPage('admin');
     } catch (err) {
       showToast(`Failed to place pin: ${err.message}`, 'error');
     }
   };
 
   const destinationLocation = locations.find((l) => l.locationId === destinationId) || selectedLocation;
+
+  if (currentPage === 'admin' || currentPage === 'surveyor') {
+    return (
+      <Suspense fallback={<div className="pm-page-loader">Loading Admin &amp; Field Survey Console...</div>}>
+        <AdminDashboard
+          isOpen
+          fullPage
+          initialRole={currentPage === 'surveyor' ? 'surveyor' : 'admin'}
+          onClose={() => {
+            setAdminFacultyAssignTarget(null);
+            api.adminMe().then((res) => setAdminSession(res.user)).catch(() => setAdminSession(null));
+            navigateToPage('map');
+          }}
+          locations={locations}
+          pathways={pathways}
+          graphNodes={graphNodes}
+          userPosition={userPosition}
+          isTrackingGps={isTrackingGps}
+          onRequestGps={startTracking}
+          onDataChanged={loadCampusData}
+          initialFacultyForCabin={adminFacultyAssignTarget}
+          initialPathNodes={adminPathNodes}
+          onStartPlacementMode={(locationId, label) => {
+            navigateToPage('map');
+            setPlacementMode({
+              locationId,
+              label,
+              onCancel: () => {
+                setPlacementMode(null);
+                navigateToPage('admin');
+              }
+            });
+          }}
+          onStartNodePickMode={() => {
+            let pickedFrom = null;
+            navigateToPage('map');
+            setNodePickMode({
+              fromNode: null,
+              onCancel: () => {
+                setNodePickMode(null);
+                navigateToPage('admin');
+              },
+              onPickNode: (node) => {
+                if (!pickedFrom) {
+                  pickedFrom = node;
+                  setNodePickMode((prev) => (prev ? { ...prev, fromNode: node } : null));
+                  showToast(`Start node selected: ${node.name}. Click second node on map.`, 'info');
+                } else if (pickedFrom.nodeId === node.nodeId) {
+                  showToast('Choose a different end node from the start node.', 'warning');
+                } else {
+                  const dist =
+                    Math.round(
+                      clientHaversineMeters(pickedFrom.latitude, pickedFrom.longitude, node.latitude, node.longitude) * 10
+                    ) / 10;
+                  setAdminPathNodes({
+                    fromNode: pickedFrom.nodeId,
+                    toNode: node.nodeId,
+                    distanceMeters: dist,
+                    ts: Date.now()
+                  });
+                  setNodePickMode(null);
+                  navigateToPage('admin');
+                }
+              }
+            });
+          }}
+        />
+        {toast && <div className={`pm-toast ${toast.tone}`}>{toast.text}</div>}
+      </Suspense>
+    );
+  }
 
   if (currentPage === 'login') {
     return (
@@ -1228,8 +1311,7 @@ export default function App() {
             navigateToPage('map');
           }}
           onOpenAdminLogin={() => {
-            navigateToPage('map');
-            setShowAdminModal(true);
+            navigateToPage('admin');
           }}
           onOpenReviews={() => setShowReviewModal(true)}
           reviewStats={reviewStats}
@@ -1880,7 +1962,7 @@ export default function App() {
                   }
                   onOpenAdminCabinAssign={(member) => {
                     setAdminFacultyAssignTarget(member);
-                    setShowAdminModal(true);
+                    navigateToPage('admin');
                   }}
                 />
               </Suspense>
@@ -2033,8 +2115,9 @@ export default function App() {
               className="pm-footer-btn"
               onClick={() => {
                 setAdminFacultyAssignTarget(null);
-                setShowAdminModal(true);
+                navigateToPage('admin');
               }}
+              title="Open Dedicated Admin & Field Surveyor Console (/admin)"
             >
               <Shield size={15} /> Admin
             </button>
@@ -2323,60 +2406,6 @@ export default function App() {
               buildingId: parsed.buildingId,
               floorId: parsed.floorId || null,
               roomId: parsed.roomId || null
-            });
-          }}
-        />
-
-        <AdminDashboard
-          isOpen={showAdminModal}
-          onClose={() => {
-            setShowAdminModal(false);
-            setAdminFacultyAssignTarget(null);
-            api.adminMe().then((res) => setAdminSession(res.user)).catch(() => setAdminSession(null));
-          }}
-          locations={locations}
-          pathways={pathways}
-          graphNodes={graphNodes}
-          userPosition={userPosition}
-          onDataChanged={loadCampusData}
-          initialFacultyForCabin={adminFacultyAssignTarget}
-          initialPathNodes={adminPathNodes}
-          onStartPlacementMode={(locationId, label) =>
-            setPlacementMode({
-              locationId,
-              label,
-              onCancel: () => setPlacementMode(null)
-            })
-          }
-          onStartNodePickMode={() => {
-            let pickedFrom = null;
-            setNodePickMode({
-              fromNode: null,
-              onCancel: () => {
-                setNodePickMode(null);
-                setShowAdminModal(true);
-              },
-              onPickNode: (node) => {
-                if (!pickedFrom) {
-                  pickedFrom = node;
-                  setNodePickMode((prev) => (prev ? { ...prev, fromNode: node } : null));
-                  showToast(`Start node selected: ${node.name}. Click second node on map.`, 'info');
-                } else if (pickedFrom.nodeId === node.nodeId) {
-                  showToast('Choose a different end node from the start node.', 'warning');
-                } else {
-                  const dist = Math.round(
-                    clientHaversineMeters(pickedFrom.latitude, pickedFrom.longitude, node.latitude, node.longitude) * 10
-                  ) / 10;
-                  setAdminPathNodes({
-                    fromNode: pickedFrom.nodeId,
-                    toNode: node.nodeId,
-                    distanceMeters: dist,
-                    ts: Date.now()
-                  });
-                  setNodePickMode(null);
-                  setShowAdminModal(true);
-                }
-              }
             });
           }}
         />

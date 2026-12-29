@@ -193,9 +193,9 @@ export const api = {
       method: 'POST',
       headers: buildHeaders({}, true)
     }),
-  getSurveyRecords: () => request('/api/survey/records', { headers: buildHeaders({}, true) }),
+  getSurveyRecords: () => request('/api/admin/survey/records', { headers: buildHeaders({}, true) }),
   createSurveyRecord: (formData) =>
-    request('/api/survey/records', {
+    request('/api/admin/survey/records', {
       method: 'POST',
       headers: buildHeaders({}, true),
       body: formData

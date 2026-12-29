@@ -5456,3 +5456,329 @@ textarea {
   border-radius: 8px;
   font-size: 11.5px;
 }
+
+/* =====================================================================
+   SEPARATE FULL-PAGE ADMIN & FIELD SURVEYOR PORTAL (/admin & /surveyor)
+   ===================================================================== */
+.pm-page-loader {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--pm-blue);
+  background: #f8fafc;
+}
+
+.pm-admin-auth-page {
+  min-height: 100dvh;
+  background: linear-gradient(145deg, #f0f6ff 0%, #f8fafc 55%, #ecfdf5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.pm-admin-auth-shell {
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+}
+
+.pm-admin-auth-hero {
+  background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 58%, #0d9488 100%);
+  color: #ffffff;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.pm-admin-auth-hero h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.pm-admin-hero-lead {
+  margin: 0;
+  font-size: 13.5px;
+  color: #dbeafe;
+  line-height: 1.55;
+}
+
+.pm-admin-role-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pm-admin-role-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: all 0.2s ease;
+}
+
+.pm-admin-role-info.active {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.pm-admin-role-info strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.pm-admin-role-info span {
+  font-size: 12px;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+.pm-admin-hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pm-btn-white-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pm-btn-white-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.pm-hero-gps-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(167, 243, 208, 0.4);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.pm-admin-auth-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pm-admin-page {
+  min-height: 100dvh;
+  background: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+}
+
+.pm-admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.pm-admin-top-left,
+.pm-admin-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pm-admin-top-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pm-admin-top-title strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--pm-text);
+}
+
+.pm-admin-top-title small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--pm-muted);
+}
+
+.pm-role-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.pm-role-pill.admin {
+  background: #e8f0fe;
+  color: #1a73e8;
+}
+
+.pm-role-pill.surveyor {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.pm-btn-sm.active-gps {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.pm-admin-shell {
+  flex: 1;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 20px 32px;
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.pm-admin-rail {
+  position: sticky;
+  top: 78px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.pm-admin-rail-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.pm-admin-rail-btn:hover {
+  background: #f1f5f9;
+}
+
+.pm-admin-rail-btn.active {
+  background: var(--pm-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(26, 115, 232, 0.25);
+}
+
+.pm-admin-workspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pm-search-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  color: var(--pm-muted);
+}
+
+.pm-search-inline input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 12.5px;
+  min-width: 150px;
+}
+
+@media (max-width: 900px) {
+  .pm-admin-auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .pm-admin-auth-hero,
+  .pm-admin-auth-card {
+    padding: 22px 18px;
+  }
+
+  .pm-admin-shell {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .pm-admin-rail {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 8px;
+    scrollbar-width: none;
+  }
+
+  .pm-admin-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pm-admin-rail-btn {
+    width: auto;
+    flex-shrink: 0;
+    padding: 8px 12px;
+  }
+
+  .pm-two-col {
+    grid-template-columns: 1fr;
+  }
+}

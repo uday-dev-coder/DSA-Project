@@ -121,7 +121,7 @@ export default function DestinationCard({
         {photos.length > 0 ? (
           photos.map((p) => (
             <div key={p._id || p.imageUrl} className="pm-photo-card">
-              <img src={resolveAssetUrl(p.imageUrl)} alt={p.caption} loading="lazy" />
+              <img src={resolveAssetUrl(p.imageUrl)} alt={p.caption} loading="eager" decoding="async" />
               {p.isRecentlyUpdated && <span className="pm-recent-tag">Recently Updated</span>}
               <div className="pm-photo-cap">
                 <div>{p.caption}</div>

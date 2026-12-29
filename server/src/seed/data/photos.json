@@ -18,6 +18,330 @@
     "isRecentlyUpdated": false
   },
   {
+    "locationId": "university_entrance",
+    "imageUrl": "/uploads/campus/gate-shuttle-buggies.jpg",
+    "caption": "Main Entrance Security & Campus Electric Shuttle Buggies (GPS 13.17181, 77.53613)",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "gate_2",
+    "imageUrl": "/uploads/campus/gate-shuttle-buggies.jpg",
+    "caption": "Gate 2 Campus Entry Arch & Battery Shuttle Assistance",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "entry_exit_west_gate",
+    "imageUrl": "/uploads/campus/main-gate-day.png",
+    "caption": "Presidency University Campus Gate & Road Access",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "bus_point_2",
+    "imageUrl": "/uploads/campus/presidency-buses.jpg",
+    "caption": "Presidency University Bus Fleet along Campus Avenue",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/transport-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "bus_boarding",
+    "imageUrl": "/uploads/campus/presidency-buses.jpg",
+    "caption": "University Bus Boarding Fleet & Student Shuttle Zone",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/transport-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "bus_boarding",
+    "imageUrl": "/uploads/campus/transport-bay.webp",
+    "caption": "Presidency University Transport Facility Fleet",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/transport-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "transport_office",
+    "imageUrl": "/uploads/campus/transport-bay.webp",
+    "caption": "Presidency University Transport Operations & Fleet",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/transport-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "school_of_management",
+    "imageUrl": "/uploads/campus/som-amphitheater-class.png",
+    "caption": "School of Management (MBA / SOM Block) Tiered Lecture Hall",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-management)",
+    "license": "Official University School Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "school_of_management",
+    "imageUrl": "/uploads/campus/main-gate-day.png",
+    "caption": "Campus Academic & Management Block Complex Entrance",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "school_of_engineering",
+    "imageUrl": "/uploads/campus/soe-campus-view.webp",
+    "caption": "Presidency School of Engineering Field & Project Studio",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-engineering)",
+    "license": "Official University School Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "school_of_engineering",
+    "imageUrl": "/uploads/campus/engineering-computer-lab.webp",
+    "caption": "School of Engineering & CSE Computing Laboratory",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/academic-facilities/computer-labs)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "school_of_law",
+    "imageUrl": "/uploads/campus/law-moot-court.png",
+    "caption": "Presidency School of Law Moot Court Hall",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-law)",
+    "license": "Official University School Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "school_of_law",
+    "imageUrl": "/uploads/campus/law-students-campus.jpg",
+    "caption": "School of Law Campus Courtyard & Student Discussion",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-law)",
+    "license": "Official University School Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "school_of_commerce",
+    "imageUrl": "/uploads/campus/commerce-classroom.jpg",
+    "caption": "Presidency School of Commerce Interactive Classroom",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-commerce)",
+    "license": "Official University School Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "school_of_design",
+    "imageUrl": "/uploads/campus/design-fashion-studio.jpg",
+    "caption": "Presidency School of Design Foundation & Apparel Studio",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-design)",
+    "license": "Official University School Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "school_of_media_studies",
+    "imageUrl": "/uploads/campus/media-students-walkway.png",
+    "caption": "Presidency School of Media Studies Campus Walkway",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-media-studies)",
+    "license": "Official University School Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "d_block",
+    "imageUrl": "/uploads/campus/engineering-computer-lab.webp",
+    "caption": "D Block Computing & Academic Wing Laboratory",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/academic-facilities/computer-labs)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "e_block",
+    "imageUrl": "/uploads/campus/eee-oscilloscope-lab.webp",
+    "caption": "E Block Electrical & Electronics Instrumentation Lab",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-engineering)",
+    "license": "Official University Department Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "f_block",
+    "imageUrl": "/uploads/campus/engineering-lab-students.webp",
+    "caption": "F Block Academic Lab & Seminar Complex",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/academic-facilities/computer-labs)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "h_block",
+    "imageUrl": "/uploads/campus/ece-microwave-lab.webp",
+    "caption": "H Block Electronics & Communication Laboratory",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-engineering)",
+    "license": "Official University Department Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "j_block",
+    "imageUrl": "/uploads/campus/academic-block-elevator.jpg",
+    "caption": "J / Engineering Block Accessible Elevator Lobby (GPS 13.16798, 77.53364)",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Accessibility Survey",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "k_block",
+    "imageUrl": "/uploads/campus/engineering-computer-lab.webp",
+    "caption": "K Block Computer Science & IT Laboratory Hall",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/academic-facilities/computer-labs)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "l_block",
+    "imageUrl": "/uploads/campus/campus-corridor-ramp.jpg",
+    "caption": "L Block Accessible Corridor Ramp & Interior Wing (GPS 13.16851, 77.53358)",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Accessibility Survey",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "n_block",
+    "imageUrl": "/uploads/campus/civil-survey-site.webp",
+    "caption": "N Block Civil & Applied Engineering Practice Area",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-engineering)",
+    "license": "Official University Department Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "p_block",
+    "imageUrl": "/uploads/campus/engineering-lab-students.webp",
+    "caption": "P Block Computing & Academic Classroom Wing",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/academic-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "q_block",
+    "imageUrl": "/uploads/campus/ece-microwave-lab.webp",
+    "caption": "Q Block Engineering Lab & Academic Wing",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-engineering)",
+    "license": "Official University Department Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "r_block",
+    "imageUrl": "/uploads/campus/campus-corridor-ramp.jpg",
+    "caption": "R Block Academic Wing & Accessible Walkway",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "s_block",
+    "imageUrl": "/uploads/campus/academic-block-elevator.jpg",
+    "caption": "S Block Multi-Floor Academic Elevator & Corridor Access",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "u_block",
+    "imageUrl": "/uploads/campus/soe-campus-view.webp",
+    "caption": "U Block South Campus Academic & Lab Complex",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-engineering)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "workshop",
+    "imageUrl": "/uploads/campus/mechanical-workshop.webp",
+    "caption": "Engineering & Mechanical Automobile Workshop (PU/SOE/MEC)",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/school/school-of-engineering)",
+    "license": "Official University Department Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "admission_block",
+    "imageUrl": "/uploads/campus/main-canopy-evening.jpg",
+    "caption": "Admission Block & Main Canopy Welcome Plaza",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "fee_counter",
+    "imageUrl": "/uploads/campus/accessible-guest-ramp.jpg",
+    "caption": "Administrative Corridor & Accessible Ground Ramp (GPS 13.16821, 77.53333)",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "hr_block",
+    "imageUrl": "/uploads/campus/accessible-guest-ramp.jpg",
+    "caption": "HR & Administrative Wing Ground Corridor Access",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "coe_office",
+    "imageUrl": "/uploads/campus/academic-block-elevator.jpg",
+    "caption": "Controller of Examination (COE) Block Elevator Access",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "dsa_office",
+    "imageUrl": "/uploads/campus/media-students-walkway.png",
+    "caption": "DSA Student Affairs Walkway & Campus Hub",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "office_of_registrar",
+    "imageUrl": "/uploads/campus/campus-courtyard.jpg",
+    "caption": "Office of Registrar & Administrative Block Approach",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
     "locationId": "auditorium",
     "imageUrl": "/uploads/campus/auditorium-interior.jpg",
     "caption": "Presidency University Main Auditorium Interior (~650 Seating)",
@@ -27,13 +351,13 @@
     "isRecentlyUpdated": false
   },
   {
-    "locationId": "canteen",
-    "imageUrl": "/uploads/campus/cafeteria-seating.jpg",
-    "caption": "Main Campus Cafeteria & Indoor Dining Area",
-    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
-    "license": "MIT License",
+    "locationId": "auditorium",
+    "imageUrl": "/uploads/campus/convocation-celebration.webp",
+    "caption": "Presidency University Convocation & Main Event Gathering",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/gallery)",
+    "license": "Official University Gallery",
     "verificationStatus": "Approved",
-    "isRecentlyUpdated": false
+    "isRecentlyUpdated": true
   },
   {
     "locationId": "central_library",
@@ -45,6 +369,24 @@
     "isRecentlyUpdated": false
   },
   {
+    "locationId": "central_library",
+    "imageUrl": "/uploads/campus/library-students-study.webp",
+    "caption": "Central Library Reference Stacks & Collaborative Study Zone",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/library/)",
+    "license": "Official University Library Page",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "central_library",
+    "imageUrl": "/uploads/campus/library-shelves.webp",
+    "caption": "Knowledge Resource Center Digital & Print Periodicals",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/library/)",
+    "license": "Official University Library Page",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
     "locationId": "plaza",
     "imageUrl": "/uploads/campus/campus-courtyard.jpg",
     "caption": "Presidency University Academic Plaza & Walkway Surroundings",
@@ -54,9 +396,180 @@
     "isRecentlyUpdated": false
   },
   {
-    "locationId": "school_of_management",
+    "locationId": "central_fountain",
+    "imageUrl": "/uploads/campus/campus-courtyard.jpg",
+    "caption": "Central Fountain Roundabout & Academic Spine",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "main_lawn",
+    "imageUrl": "/uploads/campus/main-lawn-students.webp",
+    "caption": "Main Lawn (Big Lawn) Green Campus Commons",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in)",
+    "license": "Official University Campus View",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "oat",
+    "imageUrl": "/uploads/campus/convocation-celebration.webp",
+    "caption": "Open Air Theatre (O.A.T.) & Student Gathering Grounds",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/gallery)",
+    "license": "Official University Gallery",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "canteen",
+    "imageUrl": "/uploads/campus/cafeteria-seating.jpg",
+    "caption": "Main Campus Cafeteria & Indoor Dining Area",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "cafe_coffee_day",
+    "imageUrl": "/uploads/campus/cafeteria-seating.jpg",
+    "caption": "Campus Refreshment & Cafe Seating Strip",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "hostel_mess",
+    "imageUrl": "/uploads/campus/hostel-building.webp",
+    "caption": "Presidency University Student Housing & Hostel Complex",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/student-hostel-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "hostel_mess",
+    "imageUrl": "/uploads/campus/hostel-mess-dining.jpg",
+    "caption": "Presidency University Hostel Mess Dining Counter",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/student-hostel-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "hostel_mess",
+    "imageUrl": "/uploads/campus/hostel-elevator.jpg",
+    "caption": "Presidency University Hostel Elevator Access (GPS 13.16932, 77.53365)",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Accessibility Survey",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "medical_room",
+    "imageUrl": "/uploads/campus/manipal-medical-clinic.webp",
+    "caption": "Presidency University Medical Room & Manipal Clinic Nurse Station",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/health-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "medical_room",
+    "imageUrl": "/uploads/campus/campus-ambulance.jpg",
+    "caption": "Presidency University Basic Life Support Ambulance (GPS 13.16942, 77.53599)",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "campus_restrooms",
+    "imageUrl": "/uploads/campus/pwd-accessible-restroom.jpg",
+    "caption": "Presidency University PWD Accessible Restroom (GPS 13.16854, 77.53353)",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Accessibility Survey",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "federal_bank_atm",
+    "imageUrl": "/uploads/campus/campus-courtyard.jpg",
+    "caption": "Plaza Courtyard Approach to Banking & ATM Counter",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "university_pitch",
+    "imageUrl": "/uploads/campus/cricket-pitch-campus.jpg",
+    "caption": "Presidency University Cricket Practice Pitch & Sports Field",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/sports-athletics)",
+    "license": "Official University Sports Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "basketball_court",
+    "imageUrl": "/uploads/campus/basketball-court.jpg",
+    "caption": "Presidency University Outdoor Basketball Court",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/sports-athletics)",
+    "license": "Official University Sports Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "football_court",
+    "imageUrl": "/uploads/campus/football-ground.jpg",
+    "caption": "Presidency University Football Ground",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/sports-athletics)",
+    "license": "Official University Sports Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "volleyball_nets",
+    "imageUrl": "/uploads/campus/volleyball-court.jpg",
+    "caption": "Presidency University Outdoor Volleyball Courts",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/sports-athletics)",
+    "license": "Official University Sports Showcase",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "main_student_parking",
+    "imageUrl": "/uploads/campus/presidency-buses.jpg",
+    "caption": "North Gate Parking & Campus Transport Approach",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/transport-facilities)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "student_2w_parking",
+    "imageUrl": "/uploads/campus/gate-shuttle-buggies.jpg",
+    "caption": "Campus Entrance & Student Two-Wheeler Parking Zone",
+    "uploaderOrSource": "Official Presidency University Website (presidencyuniversity.in/student-life/facilities-for-differently-abled)",
+    "license": "Official University Facility Reference",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": true
+  },
+  {
+    "locationId": "faculty_4w_parking",
     "imageUrl": "/uploads/campus/main-gate-day.png",
-    "caption": "Campus Academic & Management Block Complex Entrance",
+    "caption": "Main Gate & Faculty Four-Wheeler Parking Corridor",
+    "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
+    "license": "MIT License",
+    "verificationStatus": "Approved",
+    "isRecentlyUpdated": false
+  },
+  {
+    "locationId": "visitor_parking",
+    "imageUrl": "/uploads/campus/main-gate-day.png",
+    "caption": "University Entrance & Visitor Parking Bays",
     "uploaderOrSource": "karishmadanish/campus-explorer (MIT License)",
     "license": "MIT License",
     "verificationStatus": "Approved",

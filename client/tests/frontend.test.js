@@ -147,3 +147,18 @@ test('Ola/Uber Ride Card UI, Auto-Optimize Order, Stop Reordering, and QR Start 
   assert.ok(cssSrc.includes('.pm-ride-card'));
   assert.ok(cssSrc.includes('.pm-stop-num-pin'));
 });
+
+test('Dedicated full-page Admin & Field Surveyor portal routes (/admin & /surveyor) exist', () => {
+  const appSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'App.jsx'), 'utf-8');
+  const adminSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'admin', 'AdminDashboard.jsx'), 'utf-8');
+  const cssSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'main.css'), 'utf-8');
+
+  assert.ok(appSrc.includes('resolvePageFromPath'));
+  assert.ok(appSrc.includes("'/admin'"));
+  assert.ok(appSrc.includes("'/surveyor'"));
+  assert.ok(adminSrc.includes('pm-admin-page'));
+  assert.ok(adminSrc.includes('pm-admin-auth-page'));
+  assert.ok(adminSrc.includes('Field Surveyor'));
+  assert.ok(adminSrc.includes('Upload Verified Building Photo'));
+  assert.ok(cssSrc.includes('.pm-admin-rail'));
+});
