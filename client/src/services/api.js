@@ -148,6 +148,29 @@ export const api = {
       headers: buildHeaders({ 'Content-Type': 'application/json' }, true),
       body: JSON.stringify(payload)
     }),
+  adminDeleteLocation: (id) =>
+    request(`/api/locations/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: buildHeaders({}, true)
+    }),
+  getDepartments: () => request('/api/locations/departments'),
+  adminCreateDepartment: (payload) =>
+    request('/api/admin/departments', {
+      method: 'POST',
+      headers: buildHeaders({ 'Content-Type': 'application/json' }, true),
+      body: JSON.stringify(payload)
+    }),
+  adminUpdateDepartment: (id, payload) =>
+    request(`/api/admin/departments/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: buildHeaders({ 'Content-Type': 'application/json' }, true),
+      body: JSON.stringify(payload)
+    }),
+  adminDeleteDepartment: (id) =>
+    request(`/api/admin/departments/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: buildHeaders({}, true)
+    }),
   adminCreatePathway: (payload) =>
     request('/api/pathways', {
       method: 'POST',
@@ -159,6 +182,11 @@ export const api = {
       method: 'PUT',
       headers: buildHeaders({ 'Content-Type': 'application/json' }, true),
       body: JSON.stringify(payload)
+    }),
+  adminDeletePathway: (id) =>
+    request(`/api/pathways/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: buildHeaders({}, true)
     }),
   adminSyncOsm: () =>
     request('/api/admin/sync/osm', {
@@ -207,6 +235,14 @@ export const api = {
         method: 'PUT',
         headers: buildHeaders({ 'Content-Type': 'application/json' }, true),
         body: JSON.stringify(payload)
+      }
+    ),
+  deleteRoom: (buildingId, floorId, roomId) =>
+    request(
+      `/api/buildings/${encodeURIComponent(buildingId)}/floors/${encodeURIComponent(floorId)}/rooms/${encodeURIComponent(roomId)}`,
+      {
+        method: 'DELETE',
+        headers: buildHeaders({}, true)
       }
     ),
 

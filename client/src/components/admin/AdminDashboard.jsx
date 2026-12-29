@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
   Activity,
+  Building2,
   CheckCircle,
   ClipboardCheck,
   Download,
+  Edit3,
   Lock,
   LogOut,
   MapPin,
@@ -43,6 +45,20 @@ export default function AdminDashboard({
 
   // Faculty Cabin Verification state
   const [buildingsList, setBuildingsList] = useState([]);
+  const [departmentsList, setDepartmentsList] = useState([]);
+  const [editingLoc, setEditingLoc] = useState(null);
+  const [deptForm, setDeptForm] = useState({
+    departmentId: '',
+    name: '',
+    shortName: '',
+    schoolName: 'Presidency School of Management',
+    buildingLocationId: 'school_of_management',
+    floor: '',
+    roomInfo: '',
+    aliases: ''
+  });
+  const [editingDeptId, setEditingDeptId] = useState(null);
+  const [pathDistanceDrafts, setPathDistanceDrafts] = useState({});
   const [facultyQuery, setFacultyQuery] = useState('');
   const [facultyFilters, setFacultyFilters] = useState({
     school: 'All',
@@ -118,18 +134,20 @@ export default function AdminDashboard({
 
   const loadAdminData = async () => {
     try {
-      const [dash, rep, ph, srv, blds] = await Promise.all([
+      const [dash, rep, ph, srv, blds, depts] = await Promise.all([
         api.adminDashboard(),
         api.adminReports(),
         api.adminPhotoQueue().catch(() => ({ photos: [] })),
         api.getSurveyRecords(),
-        api.getBuildings().catch(() => ({ buildings: [] }))
+        api.getBuildings().catch(() => ({ buildings: [] })),
+        api.getDepartments().catch(() => ({ departments: [] }))
       ]);
       setDashboardData(dash);
       setReports(rep.reports || []);
       setPhotoQueue(ph.photos || []);
       setSurveyRecords(srv.records || []);
       setBuildingsList(blds.buildings || []);
+      setDepartmentsList(depts.departments || []);
       await loadFacultyList();
     } catch {
       // Ignore if surveyor lacks admin-only photo queue
@@ -294,6 +312,86 @@ export default function AdminDashboard({
     }
   };
 
+  const handleSaveLocationEdit = async (e) => {
+    e.preventDefault();
+    if (!editingLoc) return;
+    try {
+      await api.adminUpdateLocation(editingLoc.locationId, {
+        officialName: editingLoc.officialName,
+        category: editingLoc.category,
+        description: editingLoc.description,
+        openingHours: editingLoc.openingHours
+      });
+      setStatusMsg(`Updated building/location "${editingLoc.officialName}".`);
+      setEditingLoc(null);
+      await onDataChanged();
+      await loadAdminData();
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleDeleteLocation = async (loc) => {
+    try {
+      await api.adminDeleteLocation(loc.locationId);
+      setStatusMsg(`Deleted location "${loc.officialName}".`);
+      await onDataChanged();
+      await loadAdminData();
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleSaveDepartment = async (e) => {
+    e.preventDefault();
+    try {
+      if (editingDeptId) {
+        await api.adminUpdateDepartment(editingDeptId, deptForm);
+        setStatusMsg(`Updated department "${deptForm.name}".`);
+        setEditingDeptId(null);
+      } else {
+        await api.adminCreateDepartment(deptForm);
+        setStatusMsg(`Created department "${deptForm.name}".`);
+      }
+      setDeptForm({
+        departmentId: '',
+        name: '',
+        shortName: '',
+        schoolName: 'Presidency School of Management',
+        buildingLocationId: 'school_of_management',
+        floor: '',
+        roomInfo: '',
+        aliases: ''
+      });
+      await onDataChanged();
+      await loadAdminData();
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleDeleteDepartment = async (dept) => {
+    try {
+      await api.adminDeleteDepartment(dept.departmentId);
+      setStatusMsg(`Deleted department "${dept.name}".`);
+      await onDataChanged();
+      await loadAdminData();
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
+  const handleDeletePathway = async (edgeId) => {
+    try {
+      await api.adminDeletePathway(edgeId);
+      setStatusMsg(`Deleted pathway ${edgeId}.`);
+      await onDataChanged();
+      await loadAdminData();
+    } catch (err) {
+      setStatusMsg(`Error: ${err.message}`);
+    }
+  };
+
   const handleOsmSync = async () => {
     setStatusMsg('Syncing with OpenStreetMap API (read-only validation)...');
     try {
@@ -441,7 +539,10 @@ export default function AdminDashboard({
                   <Activity size={15} /> Quality & Analytics
                 </button>
                 <button type="button" className={tab === 'locations' ? 'active' : ''} onClick={() => setTab('locations')}>
-                  <MapPin size={15} /> Locations ({locations.length})
+                  <MapPin size={15} /> Buildings ({locations.length})
+                </button>
+                <button type="button" className={tab === 'departments' ? 'active' : ''} onClick={() => setTab('departments')}>
+                  <Building2 size={15} /> Departments ({departmentsList.length})
                 </button>
                 <button type="button" className={tab === 'pathways' ? 'active' : ''} onClick={() => setTab('pathways')}>
                   <Route size={15} /> Live Pathways ({pathways.length})
@@ -580,6 +681,49 @@ export default function AdminDashboard({
                     </form>
                   )}
 
+                  {user.role === 'admin' && editingLoc && (
+                    <form onSubmit={handleSaveLocationEdit} className="pm-card-section pm-form-grid">
+                      <h4 style={{ gridColumn: '1 / -1', margin: 0 }}>Edit Building / Location: {editingLoc.locationId}</h4>
+                      <input
+                        type="text"
+                        placeholder="Official Name"
+                        value={editingLoc.officialName}
+                        onChange={(e) => setEditingLoc({ ...editingLoc, officialName: e.target.value })}
+                        required
+                      />
+                      <select
+                        value={editingLoc.category}
+                        onChange={(e) => setEditingLoc({ ...editingLoc, category: e.target.value })}
+                      >
+                        <option value="Academic">Academic</option>
+                        <option value="Administrative">Administrative</option>
+                        <option value="Facility">Facility</option>
+                        <option value="Dining">Dining</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Parking">Parking</option>
+                        <option value="Health">Health</option>
+                        <option value="Entrance">Entrance</option>
+                        <option value="Landmark">Landmark</option>
+                      </select>
+                      <input
+                        type="text"
+                        placeholder="Opening hours (e.g. 8:30 AM - 5:30 PM)"
+                        value={editingLoc.openingHours || ''}
+                        onChange={(e) => setEditingLoc({ ...editingLoc, openingHours: e.target.value })}
+                      />
+                      <input
+                        type="text"
+                        placeholder="Description"
+                        value={editingLoc.description || ''}
+                        onChange={(e) => setEditingLoc({ ...editingLoc, description: e.target.value })}
+                      />
+                      <div className="pm-inline-row">
+                        <button type="submit" className="pm-btn-sm-primary">Save Changes</button>
+                        <button type="button" className="pm-btn-sm" onClick={() => setEditingLoc(null)}>Cancel</button>
+                      </div>
+                    </form>
+                  )}
+
                   <div className="pm-table-list">
                     {locations.map((loc) => (
                       <div key={loc.locationId} className="pm-list-row">
@@ -595,12 +739,19 @@ export default function AdminDashboard({
                             <button
                               type="button"
                               className="pm-btn-sm"
+                              onClick={() => setEditingLoc({ ...loc })}
+                            >
+                              <Edit3 size={12} /> Edit
+                            </button>
+                            <button
+                              type="button"
+                              className="pm-btn-sm"
                               onClick={() => {
                                 onClose();
                                 onStartPlacementMode(loc.locationId, loc.officialName);
                               }}
                             >
-                              Set Pin on Map
+                              Set Pin
                             </button>
                             {loc.provenance?.verificationStatus !== 'Verified' && loc.latitude != null && (
                               <button
@@ -608,9 +759,140 @@ export default function AdminDashboard({
                                 className="pm-btn-sm-primary"
                                 onClick={() => handleMarkVerified(loc)}
                               >
-                                Mark Verified
+                                Verify
                               </button>
                             )}
+                            <button
+                              type="button"
+                              className="pm-btn-danger-sm"
+                              onClick={() => handleDeleteLocation(loc)}
+                              title="Delete building/location"
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 2B: DEPARTMENTS CRUD */}
+              {tab === 'departments' && (
+                <div className="pm-admin-panel">
+                  {user.role === 'admin' && (
+                    <form onSubmit={handleSaveDepartment} className="pm-card-section pm-form-grid">
+                      <h4 style={{ gridColumn: '1 / -1', margin: 0 }}>
+                        {editingDeptId ? `Edit Department: ${editingDeptId}` : 'Add Campus Department'}
+                      </h4>
+                      <input
+                        type="text"
+                        placeholder="Department Name (e.g. Robotics & AI)"
+                        value={deptForm.name}
+                        onChange={(e) => setDeptForm({ ...deptForm, name: e.target.value })}
+                        required
+                      />
+                      <input
+                        type="text"
+                        placeholder="Short Code (e.g. RAI)"
+                        value={deptForm.shortName}
+                        onChange={(e) => setDeptForm({ ...deptForm, shortName: e.target.value })}
+                      />
+                      <input
+                        type="text"
+                        placeholder="School Name"
+                        value={deptForm.schoolName}
+                        onChange={(e) => setDeptForm({ ...deptForm, schoolName: e.target.value })}
+                        required
+                      />
+                      <select
+                        value={deptForm.buildingLocationId}
+                        onChange={(e) => setDeptForm({ ...deptForm, buildingLocationId: e.target.value })}
+                        required
+                      >
+                        {locations.map((l) => (
+                          <option key={l.locationId} value={l.locationId}>{l.officialName}</option>
+                        ))}
+                      </select>
+                      <input
+                        type="text"
+                        placeholder="Floor (e.g. Second Floor)"
+                        value={deptForm.floor}
+                        onChange={(e) => setDeptForm({ ...deptForm, floor: e.target.value })}
+                      />
+                      <input
+                        type="text"
+                        placeholder="Aliases (comma-separated)"
+                        value={deptForm.aliases}
+                        onChange={(e) => setDeptForm({ ...deptForm, aliases: e.target.value })}
+                      />
+                      <div className="pm-inline-row">
+                        <button type="submit" className="pm-btn-primary">
+                          {editingDeptId ? 'Update Department' : 'Add Department'}
+                        </button>
+                        {editingDeptId && (
+                          <button
+                            type="button"
+                            className="pm-btn-sm"
+                            onClick={() => {
+                              setEditingDeptId(null);
+                              setDeptForm({
+                                departmentId: '',
+                                name: '',
+                                shortName: '',
+                                schoolName: 'Presidency School of Management',
+                                buildingLocationId: 'school_of_management',
+                                floor: '',
+                                roomInfo: '',
+                                aliases: ''
+                              });
+                            }}
+                          >
+                            Cancel
+                          </button>
+                        )}
+                      </div>
+                    </form>
+                  )}
+
+                  <div className="pm-table-list">
+                    {departmentsList.map((dept) => (
+                      <div key={dept.departmentId} className="pm-list-row">
+                        <div>
+                          <strong>{dept.shortName ? `${dept.shortName} — ` : ''}{dept.name}</strong>
+                          <div className="pm-sub-meta">
+                            {dept.schoolName} • Building: <b>{dept.buildingLocationId}</b> • {dept.floor}
+                          </div>
+                        </div>
+                        {user.role === 'admin' && (
+                          <div className="pm-inline-row">
+                            <button
+                              type="button"
+                              className="pm-btn-sm"
+                              onClick={() => {
+                                setEditingDeptId(dept.departmentId);
+                                setDeptForm({
+                                  departmentId: dept.departmentId,
+                                  name: dept.name || '',
+                                  shortName: dept.shortName || '',
+                                  schoolName: dept.schoolName || '',
+                                  buildingLocationId: dept.buildingLocationId || 'school_of_management',
+                                  floor: dept.floor || '',
+                                  roomInfo: dept.roomInfo || '',
+                                  aliases: Array.isArray(dept.aliases) ? dept.aliases.join(', ') : ''
+                                });
+                              }}
+                            >
+                              <Edit3 size={12} /> Edit
+                            </button>
+                            <button
+                              type="button"
+                              className="pm-btn-danger-sm"
+                              onClick={() => handleDeleteDepartment(dept)}
+                            >
+                              <Trash2 size={12} />
+                            </button>
                           </div>
                         )}
                       </div>
@@ -677,6 +959,30 @@ export default function AdminDashboard({
                         </div>
                         {user.role === 'admin' && (
                           <div className="pm-inline-row">
+                            <div className="pm-inline-row" style={{ gap: 4 }}>
+                              <input
+                                type="number"
+                                step="0.5"
+                                style={{ width: 72, padding: '4px 6px', fontSize: 12, borderRadius: 6, border: '1px solid #dadce0' }}
+                                value={pathDistanceDrafts[pw.edgeId] ?? pw.distanceMeters}
+                                onChange={(e) =>
+                                  setPathDistanceDrafts((prev) => ({ ...prev, [pw.edgeId]: e.target.value }))
+                                }
+                                title="Pathway distance in meters"
+                              />
+                              <button
+                                type="button"
+                                className="pm-btn-sm"
+                                onClick={() => {
+                                  const nextDist = Number(pathDistanceDrafts[pw.edgeId] ?? pw.distanceMeters);
+                                  if (Number.isFinite(nextDist) && nextDist > 0) {
+                                    handlePathwayUpdate(pw.edgeId, { distanceMeters: nextDist });
+                                  }
+                                }}
+                              >
+                                Save m
+                              </button>
+                            </div>
                             <select
                               value={pw.status}
                               onChange={(e) => handlePathwayUpdate(pw.edgeId, { status: e.target.value })}
@@ -695,6 +1001,14 @@ export default function AdminDashboard({
                               <option value="Moderate">Moderate</option>
                               <option value="High">High</option>
                             </select>
+                            <button
+                              type="button"
+                              className="pm-btn-danger-sm"
+                              title="Delete pathway edge"
+                              onClick={() => handleDeletePathway(pw.edgeId)}
+                            >
+                              <Trash2 size={12} />
+                            </button>
                           </div>
                         )}
                       </div>

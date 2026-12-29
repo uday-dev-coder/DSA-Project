@@ -189,19 +189,49 @@ export default function IndoorFloorViewer({
     }
   };
 
+  const [editingRoomId, setEditingRoomId] = useState(null);
+
   const handleCreateRoom = async (e) => {
     e.preventDefault();
     if (!selectedFloorId) return;
     setEditorMessage('');
     try {
-      const res = await api.createRoom(selectedBuildingId, selectedFloorId, {
-        ...newRoomForm,
-        x: Number(newRoomForm.x),
-        y: Number(newRoomForm.y),
-        verificationStatus: 'Verified'
-      });
-      setEditorMessage(`Added "${res.room.name}" & connected to indoor Dijkstra graph.`);
+      if (editingRoomId) {
+        const res = await api.updateRoom(selectedBuildingId, selectedFloorId, editingRoomId, {
+          ...newRoomForm,
+          x: Number(newRoomForm.x),
+          y: Number(newRoomForm.y),
+          verificationStatus: 'Verified'
+        });
+        setEditorMessage(`Updated "${res.room.name}" cleanly.`);
+        setEditingRoomId(null);
+      } else {
+        const res = await api.createRoom(selectedBuildingId, selectedFloorId, {
+          ...newRoomForm,
+          x: Number(newRoomForm.x),
+          y: Number(newRoomForm.y),
+          verificationStatus: 'Verified'
+        });
+        setEditorMessage(`Added "${res.room.name}" & connected to indoor Dijkstra graph.`);
+      }
       setNewRoomForm((prev) => ({ ...prev, roomNumber: '', name: '', department: '' }));
+      await loadFloor(selectedBuildingId, selectedFloorId);
+      onSurveyUpdated?.();
+    } catch (err) {
+      setEditorMessage(`Error: ${err.message}`);
+    }
+  };
+
+  const handleDeleteRoom = async (room) => {
+    if (!selectedFloorId || !room?.roomId) return;
+    setEditorMessage('');
+    try {
+      await api.deleteRoom(selectedBuildingId, selectedFloorId, room.roomId);
+      setEditorMessage(`Removed "${room.name}" from ${floor?.floorName || 'floor'}.`);
+      if (editingRoomId === room.roomId) {
+        setEditingRoomId(null);
+        setNewRoomForm({ roomNumber: '', name: '', roomType: 'classroom', department: '', x: 240, y: 110 });
+      }
       await loadFloor(selectedBuildingId, selectedFloorId);
       onSurveyUpdated?.();
     } catch (err) {
@@ -560,7 +590,7 @@ export default function IndoorFloorViewer({
 
                 {selectedFloorId && (
                   <form className="pm-editor-box" onSubmit={handleCreateRoom}>
-                    <strong>Add Room / Cabin on {floor?.floorName}</strong>
+                    <strong>{editingRoomId ? `Edit Room on ${floor?.floorName}` : `Add Room / Cabin on ${floor?.floorName}`}</strong>
                     <input
                       type="text"
                       placeholder="Room # (e.g. D-204)"
@@ -609,8 +639,65 @@ export default function IndoorFloorViewer({
                     >
                       Pick Position on Floor SVG
                     </button>
-                    <button type="submit" className="pm-btn-primary">Save & Link to Dijkstra Graph</button>
+                    <div className="pm-inline-row">
+                      <button type="submit" className="pm-btn-primary" style={{ flex: 1 }}>
+                        {editingRoomId ? 'Update Room' : 'Save & Link to Dijkstra Graph'}
+                      </button>
+                      {editingRoomId && (
+                        <button
+                          type="button"
+                          className="pm-btn-secondary"
+                          onClick={() => {
+                            setEditingRoomId(null);
+                            setNewRoomForm({ roomNumber: '', name: '', roomType: 'classroom', department: '', x: 240, y: 110 });
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
                   </form>
+                )}
+
+                {selectedFloorId && rooms.length > 0 && (
+                  <div className="pm-editor-box">
+                    <strong>Manage Rooms on {floor?.floorName} ({rooms.length})</strong>
+                    <div className="pm-editor-room-list">
+                      {rooms.map((rm) => (
+                        <div key={`ed-${rm.roomId}`} className="pm-editor-room-row">
+                          <span>{rm.roomNumber ? `${rm.roomNumber} · ` : ''}{rm.name}</span>
+                          <div className="pm-inline-row" style={{ gap: 4 }}>
+                            <button
+                              type="button"
+                              className="pm-btn-sm"
+                              onClick={() => {
+                                setEditingRoomId(rm.roomId);
+                                setNewRoomForm({
+                                  roomNumber: rm.roomNumber || '',
+                                  name: rm.name || '',
+                                  roomType: rm.roomType || 'classroom',
+                                  department: rm.department || '',
+                                  x: rm.x ?? 240,
+                                  y: rm.y ?? 110
+                                });
+                              }}
+                            >
+                              Edit
+                            </button>
+                            {adminSession?.role === 'admin' && (
+                              <button
+                                type="button"
+                                className="pm-btn-danger-xs"
+                                onClick={() => handleDeleteRoom(rm)}
+                              >
+                                Delete
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
             ) : (

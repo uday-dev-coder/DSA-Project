@@ -545,4 +545,32 @@ router.put('/:buildingId/floors/:floorId/rooms/:roomId', requireRole('admin', 's
   }
 });
 
+// DELETE /api/buildings/:buildingId/floors/:floorId/rooms/:roomId — Admin deletes a room & unlinks indoor node
+router.delete('/:buildingId/floors/:floorId/rooms/:roomId', requireRole('admin'), async (req, res) => {
+  try {
+    const room = await Room.findOneAndDelete({
+      buildingId: req.params.buildingId,
+      floorId: req.params.floorId,
+      roomId: req.params.roomId
+    });
+    if (!room) {
+      return res.status(404).json({ error: 'Room not found.' });
+    }
+    if (room.graphNodeId) {
+      await GraphNode.deleteOne({ nodeId: room.graphNodeId });
+      await Pathway.deleteMany({
+        $or: [{ fromNode: room.graphNodeId }, { toNode: room.graphNodeId }]
+      });
+    }
+    broadcastCampusEvent('building:updated', {
+      buildingId: room.buildingId,
+      floorId: room.floorId,
+      roomId: room.roomId
+    });
+    res.json({ success: true, roomId: room.roomId });
+  } catch (err) {
+    res.status(500).json({ error: `Failed to delete room: ${err.message}` });
+  }
+});
+
 export default router;

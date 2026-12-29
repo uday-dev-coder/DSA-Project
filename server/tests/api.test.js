@@ -784,3 +784,110 @@ test('GET /api/campus/pulse and POST /api/campus/pulse/checkin return real-time 
   const { PathwayReport } = await import('../src/models/index.js');
   await PathwayReport.deleteOne({ reportId: chkData.reportId });
 });
+
+test('POST /api/navigation/multi-route supports optimizeOrder, destinationDepartmentId, and stopsMeta coordinates', async () => {
+  const res = await fetch(`${baseUrl}/api/navigation/multi-route`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      startLocationId: 'university_entrance',
+      optimizeOrder: true,
+      stops: [
+        { destinationDepartmentId: 'dept_mca' },
+        { destinationLocationId: 'canteen' },
+        { destinationLocationId: 'central_library' }
+      ]
+    })
+  });
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.equal(data.isMultiStop, true);
+  assert.equal(data.stopCount, 3);
+  assert.equal(data.optimizedOrderApplied, true);
+  assert.ok(Array.isArray(data.stopsMeta) && data.stopsMeta.length === 3);
+  assert.equal(data.stopsMeta[0].stopNumber, 1);
+  assert.ok(Number.isFinite(data.stopsMeta[0].latitude) && Number.isFinite(data.stopsMeta[0].longitude));
+  assert.equal(data.legs.length, 3);
+});
+
+test('Admin Department CRUD and Building Room DELETE endpoints work with auth and clean up', async () => {
+  const adminLogin = await fetch(`${baseUrl}/api/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      username: process.env.ADMIN_USERNAME || 'admin',
+      password: process.env.ADMIN_PASSWORD
+    })
+  }).then((r) => r.json());
+  assert.ok(adminLogin.token);
+
+  const authHeaders = {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${adminLogin.token}`
+  };
+
+  // Public departments endpoint
+  const pubDepts = await fetch(`${baseUrl}/api/locations/departments`).then((r) => r.json());
+  assert.ok(Array.isArray(pubDepts.departments) && pubDepts.departments.length >= 1);
+
+  // Admin create, update, delete department
+  const createdDept = await fetch(`${baseUrl}/api/admin/departments`, {
+    method: 'POST',
+    headers: authHeaders,
+    body: JSON.stringify({
+      name: 'Department of Test Robotics',
+      shortName: 'ROBOTICS',
+      schoolName: 'School of Engineering',
+      buildingLocationId: 'e_block',
+      floor: 'First Floor'
+    })
+  });
+  assert.equal(createdDept.status, 201);
+  const createdBody = await createdDept.json();
+  const deptId = createdBody.department.departmentId;
+  assert.ok(deptId);
+
+  const updatedDept = await fetch(`${baseUrl}/api/admin/departments/${deptId}`, {
+    method: 'PUT',
+    headers: authHeaders,
+    body: JSON.stringify({ roomInfo: 'Room E-109' })
+  });
+  assert.equal(updatedDept.status, 200);
+  const updatedBody = await updatedDept.json();
+  assert.equal(updatedBody.department.roomInfo, 'Room E-109');
+
+  const deletedDept = await fetch(`${baseUrl}/api/admin/departments/${deptId}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${adminLogin.token}` }
+  });
+  assert.equal(deletedDept.status, 200);
+
+  // Building room create + delete
+  const bRes = await fetch(`${baseUrl}/api/buildings`).then((r) => r.json());
+  const firstBuilding = (bRes.buildings || []).find((b) => Array.isArray(b.floors) && b.floors.length > 0);
+  assert.ok(firstBuilding);
+  const floorId = firstBuilding.floors[0].floorId;
+
+  const addRoomRes = await fetch(`${baseUrl}/api/buildings/${firstBuilding.buildingId}/floors/${floorId}/rooms`, {
+    method: 'POST',
+    headers: authHeaders,
+    body: JSON.stringify({
+      roomNumber: 'TEST-999',
+      name: 'Temp Survey Verification Room',
+      type: 'classroom',
+      mapX: 120,
+      mapY: 120
+    })
+  });
+  assert.equal(addRoomRes.status, 201);
+  const addRoomBody = await addRoomRes.json();
+  const tempRoomId = addRoomBody.room?.roomId;
+  assert.ok(tempRoomId);
+
+  const delRoomRes = await fetch(`${baseUrl}/api/buildings/${firstBuilding.buildingId}/floors/${floorId}/rooms/${tempRoomId}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${adminLogin.token}` }
+  });
+  assert.equal(delRoomRes.status, 200);
+});

@@ -119,3 +119,31 @@ test('Real-world campus operations: Campus Pulse modal, Nearest Essential Dijkst
   assert.ok(pulseSrc.includes('Live Campus Pulse & Operations Board'));
   assert.ok(pulseSrc.includes('Looks Crowded Here'));
 });
+
+test('Ola/Uber Ride Card UI, Auto-Optimize Order, Stop Reordering, and QR Start Scanner exist', async () => {
+  const { buildCampusShareUrl, parseCampusQrPayload } = await import('../src/utils/qrSvg.js');
+
+  const startUrl = buildCampusShareUrl({ startLocationId: 'canteen' });
+  assert.ok(startUrl.includes('?start=canteen'));
+
+  const parsedStart = parseCampusQrPayload('https://presidency-maps.vercel.app/?start=central_library');
+  assert.equal(parsedStart.type, 'start');
+  assert.equal(parsedStart.locationId, 'central_library');
+
+  const parsedDest = parseCampusQrPayload('https://presidency-maps.vercel.app/?loc=school_of_management');
+  assert.equal(parsedDest.type, 'location');
+  assert.equal(parsedDest.locationId, 'school_of_management');
+
+  const dirSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'sidebar', 'DirectionsPanel.jsx'), 'utf-8');
+  const qrModalSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'modals', 'QrScannerModal.jsx'), 'utf-8');
+  const cssSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'main.css'), 'utf-8');
+
+  assert.ok(dirSrc.includes('pm-ride-card'));
+  assert.ok(dirSrc.includes('Auto-Optimize Order'));
+  assert.ok(dirSrc.includes('Scan QR Start'));
+  assert.ok(dirSrc.includes('onMoveStop'));
+  assert.ok(qrModalSrc.includes('Scan Campus Location QR'));
+  assert.ok(qrModalSrc.includes('parseCampusQrPayload'));
+  assert.ok(cssSrc.includes('.pm-ride-card'));
+  assert.ok(cssSrc.includes('.pm-stop-num-pin'));
+});

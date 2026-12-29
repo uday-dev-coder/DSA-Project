@@ -62,6 +62,15 @@ function createDestPin() {
   });
 }
 
+function createStopNumberPin(num, isFinal) {
+  return L.divIcon({
+    className: 'pm-stop-num-wrap',
+    html: `<div class="pm-stop-num-pin ${isFinal ? 'final' : ''}">${num}</div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14]
+  });
+}
+
 function createSharedUserPin() {
   return L.divIcon({
     className: 'pm-shared-wrap',
@@ -429,7 +438,27 @@ export default function CampusMap({
               positions={routeCoords}
               pathOptions={{ color: '#1a73e8', weight: 5.5, opacity: 0.98, lineCap: 'round', lineJoin: 'round' }}
             />
-            <Marker position={routeCoords[routeCoords.length - 1]} icon={createDestPin()} zIndexOffset={900} />
+            {activeRoute?.isMultiStop && activeRoute?.stopsMeta?.length > 1 ? (
+              activeRoute.stopsMeta.map((stop, idx) => {
+                if (stop.latitude == null || stop.longitude == null) return null;
+                const isFinal = idx === activeRoute.stopsMeta.length - 1;
+                return (
+                  <Marker
+                    key={`stop-pin-${stop.stopNumber}-${stop.locationId || idx}`}
+                    position={[stop.latitude, stop.longitude]}
+                    icon={createStopNumberPin(stop.stopNumber, isFinal)}
+                    zIndexOffset={isFinal ? 920 : 905}
+                  >
+                    <Tooltip direction="top" offset={[0, -14]}>
+                      <strong>Stop {stop.stopNumber}: {stop.label}</strong><br />
+                      Leg: {stop.fromPreviousMeters} m (~{stop.estimatedMinutes} min)
+                    </Tooltip>
+                  </Marker>
+                );
+              })
+            ) : (
+              <Marker position={routeCoords[routeCoords.length - 1]} icon={createDestPin()} zIndexOffset={900} />
+            )}
           </>
         )}
 

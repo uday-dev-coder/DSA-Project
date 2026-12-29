@@ -21,6 +21,16 @@ router.get('/overlays', (_req, res) => {
   }
 });
 
+// GET /api/locations/departments — list all academic departments mapped to buildings
+router.get('/departments', async (_req, res) => {
+  try {
+    const departments = await Department.find({}).sort({ name: 1 }).lean();
+    res.json({ count: departments.length, departments });
+  } catch (err) {
+    res.status(500).json({ error: `Failed to fetch departments: ${err.message}` });
+  }
+});
+
 // GET /api/locations/search?q=mca — intelligent autocomplete across Locations, Departments, Rooms & Faculty
 router.get('/search', async (req, res) => {
   try {

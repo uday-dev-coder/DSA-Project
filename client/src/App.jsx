@@ -16,6 +16,7 @@ import {
   Mic,
   MicOff,
   Navigation,
+  QrCode,
   Search,
   Share2,
   Shield,
@@ -47,6 +48,7 @@ const FacultyDirectory = lazy(() => import('./components/faculty/FacultyDirector
 const LoginPage = lazy(() => import('./components/auth/LoginPage.jsx'));
 const ReviewModal = lazy(() => import('./components/modals/ReviewModal.jsx'));
 const CampusPulseModal = lazy(() => import('./components/pulse/CampusPulseModal.jsx'));
+const QrScannerModal = lazy(() => import('./components/modals/QrScannerModal.jsx'));
 
 const QUICK_CATEGORIES = ['All', 'Academic', 'Administrative', 'Dining', 'Facility', 'Sports', 'Parking', 'Health'];
 
@@ -88,6 +90,8 @@ export default function App() {
   const [overlays, setOverlays] = useState(null);
   const [pathways, setPathways] = useState([]);
   const [graphNodes, setGraphNodes] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  const [roomsList, setRoomsList] = useState([]);
   const [adminSession, setAdminSession] = useState(null);
   const [campusUser, setCampusUser] = useState(null); // null => Visitor (no auth required); object => Student/Faculty
   const [currentPage, setCurrentPage] = useState(() =>
@@ -125,6 +129,7 @@ export default function App() {
   const [manualStartId, setManualStartId] = useState('university_entrance');
   const [destinationId, setDestinationId] = useState('');
   const [waypoints, setWaypoints] = useState([]);
+  const [optimizeStopOrder, setOptimizeStopOrder] = useState(true);
   const [destinationRoom, setDestinationRoom] = useState(null);
   const [destinationFaculty, setDestinationFaculty] = useState(null);
   const [preferences, setPreferences] = useState({
@@ -165,6 +170,7 @@ export default function App() {
   const [showReportModal, setShowReportModal] = useState(false);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showPulseModal, setShowPulseModal] = useState(false);
+  const [showQrScanner, setShowQrScanner] = useState(false);
   const [findingEssential, setFindingEssential] = useState('');
   const [reviewStats, setReviewStats] = useState({ totalReviews: 0, averageRating: 0 });
   const searchInputRef = useRef(null);
@@ -275,15 +281,19 @@ export default function App() {
   // Load initial campus dataset
   const loadCampusData = useCallback(async () => {
     try {
-      const [locsRes, ovRes, pwRes] = await Promise.all([
+      const [locsRes, ovRes, pwRes, deptRes, rmRes] = await Promise.all([
         api.getLocations(),
         api.getOverlays(),
-        api.getPathways()
+        api.getPathways(),
+        api.getDepartments().catch(() => ({ departments: [] })),
+        api.searchRooms('').catch(() => ({ rooms: [] }))
       ]);
       setLocations(locsRes.locations || []);
       setOverlays(ovRes);
       setPathways(pwRes.pathways || []);
       setGraphNodes(pwRes.nodes || []);
+      setDepartments(deptRes.departments || []);
+      setRoomsList(rmRes.rooms || []);
     } catch (err) {
       showToast(`Failed to load campus data: ${err.message}`, 'error');
     }
@@ -299,17 +309,32 @@ export default function App() {
       .catch(() => {});
   }, [loadCampusData]);
 
-  // Deep-link URL restoration (?loc=... or ?building=...&floor=...&room=...)
+  // Deep-link & QR URL restoration (?start=... sets origin; ?loc=... / ?building=... opens destination)
   const deepLinkAppliedRef = useRef(false);
   useEffect(() => {
     if (deepLinkAppliedRef.current || locations.length === 0) return;
     deepLinkAppliedRef.current = true;
     const params = new URLSearchParams(window.location.search);
+    const startQrId = params.get('start');
     const locId = params.get('loc');
     const bId = params.get('building');
     const fId = params.get('floor');
     const rId = params.get('room');
-    if (bId) {
+    if (startQrId) {
+      const matchedStart = locations.find((l) => l.locationId === startQrId);
+      if (matchedStart) {
+        setStartMode('manual');
+        setManualStartId(matchedStart.locationId);
+        setSelectedLocation(matchedStart);
+        setActiveView('directions');
+        setSidebarOpen(true);
+        setSheetState('half');
+        if (matchedStart.latitude != null && matchedStart.longitude != null) {
+          setFocusTarget({ lat: matchedStart.latitude, lon: matchedStart.longitude, zoom: 18, ts: Date.now() });
+        }
+        showToast(`QR Checked In! Starting point set to ${matchedStart.officialName}.`, 'success');
+      }
+    } else if (bId) {
       const matchedLoc = locations.find((l) => l.locationId === bId);
       if (matchedLoc) {
         setSelectedLocation(matchedLoc);
@@ -802,12 +827,23 @@ export default function App() {
           payload.startLocationId = manualStartId || 'university_entrance';
         }
 
+        const decodeStopTarget = (rawVal) => {
+          const str = String(rawVal || '').trim();
+          if (!str) return null;
+          if (str.startsWith('dept:')) return { destinationDepartmentId: str.slice(5) };
+          if (str.startsWith('room:')) return { destinationRoomId: str.slice(5) };
+          return { destinationLocationId: str };
+        };
+
         const validWaypoints = waypoints.filter(Boolean);
         let result;
         if (validWaypoints.length > 0 && !roomObj && !facultyObj) {
-          const stops = [...validWaypoints, locId].filter(Boolean).map((id) => ({ destinationLocationId: id }));
+          const stops = [...validWaypoints, locId]
+            .map(decodeStopTarget)
+            .filter(Boolean);
           const multiPayload = {
             stops,
+            optimizeOrder: optimizeStopOrder,
             preferences: effPrefs,
             timeSlot: payload.timeSlot,
             ...(payload.startCoordinates
@@ -816,7 +852,11 @@ export default function App() {
           };
           result = await api.calculateMultiRoute(multiPayload);
         } else {
-          result = await api.calculateRoute(payload);
+          const singleDecoded = !roomObj && !facultyObj ? decodeStopTarget(locId) : null;
+          const singlePayload = singleDecoded
+            ? { ...payload, destinationLocationId: undefined, ...singleDecoded }
+            : payload;
+          result = await api.calculateRoute(singlePayload);
         }
         setActiveRoute(result);
         try {
@@ -841,7 +881,7 @@ export default function App() {
         setCalculatingRoute(false);
       }
     },
-    [crowdTimeSlot, destinationFaculty, destinationId, destinationRoom, gpsStatus, manualStartId, preferences, showToast, startMode, userPosition, waypoints]
+    [crowdTimeSlot, destinationFaculty, destinationId, destinationRoom, gpsStatus, manualStartId, optimizeStopOrder, preferences, showToast, startMode, userPosition, waypoints]
   );
 
   const handleOpenDirectionsTo = (loc) => {
@@ -1218,6 +1258,32 @@ export default function App() {
           }}
           onRouteToLocation={(loc) => handleOpenDirectionsTo(loc)}
         />
+
+        <QrScannerModal
+          isOpen={showQrScanner}
+          onClose={() => setShowQrScanner(false)}
+          locations={mappedLocations}
+          onScannedStartLocation={(loc) => {
+            setStartMode('manual');
+            setManualStartId(loc.locationId);
+            setSelectedLocation(loc);
+            setActiveView('directions');
+            setSidebarOpen(true);
+            setSheetState('half');
+            if (loc.latitude != null && loc.longitude != null) {
+              setFocusTarget({ lat: loc.latitude, lon: loc.longitude, zoom: 18, ts: Date.now() });
+            }
+            showToast(`QR Checked In! Starting point set to ${loc.officialName}.`, 'success');
+          }}
+          onScannedDestination={(parsed) => {
+            setIndoorViewer({
+              isOpen: true,
+              buildingId: parsed.buildingId,
+              floorId: parsed.floorId || null,
+              roomId: parsed.roomId || null
+            });
+          }}
+        />
         <WalkingAvatar
           campusUser={campusUser}
           stepSummary={stepSummary}
@@ -1314,7 +1380,7 @@ export default function App() {
             <input
               ref={searchInputRef}
               type="text"
-              placeholder="Search buildings, classrooms, labs, MCA, or faculty names... (/)"
+              placeholder="Where to on campus? (MCA, library, Dr...)"
               value={searchQuery}
               onFocus={() => setShowDropdown(true)}
               onChange={(e) => {
@@ -1345,6 +1411,15 @@ export default function App() {
                 {voiceSearchListening ? <MicOff size={17} /> : <Mic size={17} />}
               </button>
             )}
+            <button
+              type="button"
+              className="pm-icon-ghost"
+              title="Scan Campus QR to set Starting Point"
+              aria-label="Scan Campus QR Code"
+              onClick={() => setShowQrScanner(true)}
+            >
+              <QrCode size={17} />
+            </button>
             <button
               type="button"
               className="pm-dir-quick-btn"
@@ -1695,6 +1770,8 @@ export default function App() {
             {activeView === 'directions' && (
               <DirectionsPanel
                 mappedLocations={mappedLocations}
+                departments={departments}
+                roomsList={roomsList}
                 startMode={startMode}
                 setStartMode={setStartMode}
                 manualStartId={manualStartId}
@@ -1702,13 +1779,27 @@ export default function App() {
                 destinationId={destinationId}
                 setDestinationId={setDestinationId}
                 waypoints={waypoints}
-                onAddWaypoint={() => setWaypoints((prev) => (prev.length < 3 ? [...prev, ''] : prev))}
+                onAddWaypoint={() => setWaypoints((prev) => (prev.length < 4 ? [...prev, ''] : prev))}
                 onUpdateWaypoint={(idx, val) =>
                   setWaypoints((prev) => prev.map((item, i) => (i === idx ? val : item)))
                 }
                 onRemoveWaypoint={(idx) =>
                   setWaypoints((prev) => prev.filter((_, i) => i !== idx))
                 }
+                onMoveStop={(idx, delta) => {
+                  const combined = [...waypoints, destinationId];
+                  const nextIdx = idx + delta;
+                  if (idx < 0 || idx >= combined.length || nextIdx < 0 || nextIdx >= combined.length) return;
+                  const copy = [...combined];
+                  const tmp = copy[idx];
+                  copy[idx] = copy[nextIdx];
+                  copy[nextIdx] = tmp;
+                  setWaypoints(copy.slice(0, -1));
+                  setDestinationId(copy[copy.length - 1] || '');
+                }}
+                optimizeStopOrder={optimizeStopOrder}
+                onToggleOptimizeStopOrder={setOptimizeStopOrder}
+                onOpenQrScanner={() => setShowQrScanner(true)}
                 indoorTargetLabel={destinationFaculty?.label || destinationRoom?.label || null}
                 onClearIndoorTarget={() => {
                   setDestinationRoom(null);
@@ -1986,7 +2077,13 @@ export default function App() {
         <div className={`pm-bottom-nav-card ${sidebarOpen ? 'shifted' : ''} ${sheetState !== 'collapsed' ? 'hide-on-mobile-sheet' : ''}`}>
           <div className="pm-bnc-info">
             <div className="pm-bnc-dest">
-              {destinationFaculty?.label || destinationRoom?.label || destinationLocation?.officialName || 'Route Ready'}
+              {activeRoute.isMultiStop && activeRoute.stopsMeta?.length > 0
+                ? `${activeRoute.stopsMeta.length}-Stop Walk → ${activeRoute.stopsMeta[activeRoute.stopsMeta.length - 1].label}`
+                : destinationFaculty?.label ||
+                  destinationRoom?.label ||
+                  activeRoute.destination?.officialName ||
+                  destinationLocation?.officialName ||
+                  'Route Ready'}
             </div>
             <div className="pm-bnc-meta">
               <strong>{activeRoute.estimatedMinutes} min</strong> ({formatDistance(activeRoute.totalDistanceMeters)}) •{' '}
@@ -2202,6 +2299,32 @@ export default function App() {
             showToast('Starting point updated to selected campus gate.', 'info');
           }}
           onRouteToLocation={(loc) => handleOpenDirectionsTo(loc)}
+        />
+
+        <QrScannerModal
+          isOpen={showQrScanner}
+          onClose={() => setShowQrScanner(false)}
+          locations={mappedLocations}
+          onScannedStartLocation={(loc) => {
+            setStartMode('manual');
+            setManualStartId(loc.locationId);
+            setSelectedLocation(loc);
+            setActiveView('directions');
+            setSidebarOpen(true);
+            setSheetState('half');
+            if (loc.latitude != null && loc.longitude != null) {
+              setFocusTarget({ lat: loc.latitude, lon: loc.longitude, zoom: 18, ts: Date.now() });
+            }
+            showToast(`QR Checked In! Starting point set to ${loc.officialName}.`, 'success');
+          }}
+          onScannedDestination={(parsed) => {
+            setIndoorViewer({
+              isOpen: true,
+              buildingId: parsed.buildingId,
+              floorId: parsed.floorId || null,
+              roomId: parsed.roomId || null
+            });
+          }}
         />
 
         <AdminDashboard

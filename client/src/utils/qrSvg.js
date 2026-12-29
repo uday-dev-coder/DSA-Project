@@ -249,11 +249,39 @@ export function buildQrSvgDataUri(text) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-export function buildCampusShareUrl({ locationId, buildingId, floorId, roomId } = {}) {
-  const url = new URL(window.location.origin);
+export function buildCampusShareUrl({ locationId, startLocationId, buildingId, floorId, roomId } = {}) {
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://presidency-maps.vercel.app';
+  const url = new URL(origin);
+  if (startLocationId) url.searchParams.set('start', startLocationId);
   if (locationId) url.searchParams.set('loc', locationId);
   if (buildingId) url.searchParams.set('building', buildingId);
   if (floorId) url.searchParams.set('floor', floorId);
   if (roomId) url.searchParams.set('room', roomId);
   return url.toString();
+}
+
+export function parseCampusQrPayload(rawValue) {
+  const clean = String(rawValue || '').trim();
+  if (!clean) return null;
+
+  try {
+    const parsedUrl = clean.startsWith('http') ? new URL(clean) : new URL(clean.startsWith('/') ? clean : `/?${clean}`, 'https://presidency-maps.local');
+    const startId = parsedUrl.searchParams.get('start');
+    if (startId) return { type: 'start', locationId: startId.trim() };
+    const bId = parsedUrl.searchParams.get('building');
+    if (bId) {
+      return {
+        type: 'building',
+        buildingId: bId.trim(),
+        floorId: parsedUrl.searchParams.get('floor')?.trim() || null,
+        roomId: parsedUrl.searchParams.get('room')?.trim() || null
+      };
+    }
+    const locId = parsedUrl.searchParams.get('loc');
+    if (locId) return { type: 'location', locationId: locId.trim() };
+  } catch {
+    // Fallback to raw location ID string
+  }
+
+  return { type: 'start', locationId: clean };
 }

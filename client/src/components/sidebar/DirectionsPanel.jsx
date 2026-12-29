@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import {
   Accessibility,
+  ArrowDown,
   ArrowRightLeft,
+  ArrowUp,
   ChevronDown,
   ChevronUp,
   Clock,
@@ -11,8 +13,10 @@ import {
   Pause,
   Play,
   Plus,
+  QrCode,
   Route,
   SlidersHorizontal,
+  Sparkles,
   Trash2,
   Users,
   X
@@ -21,6 +25,8 @@ import { formatDistance } from '../../utils/mapConfig.js';
 
 export default function DirectionsPanel({
   mappedLocations,
+  departments = [],
+  roomsList = [],
   startMode,
   setStartMode,
   manualStartId,
@@ -31,6 +37,10 @@ export default function DirectionsPanel({
   onAddWaypoint,
   onUpdateWaypoint,
   onRemoveWaypoint,
+  onMoveStop,
+  optimizeStopOrder = true,
+  onToggleOptimizeStopOrder,
+  onOpenQrScanner,
   indoorTargetLabel,
   onClearIndoorTarget,
   onOpenIndoorRoute,
@@ -72,106 +82,208 @@ export default function DirectionsPanel({
     preferences.avoidCrowds
   ].filter(Boolean).length;
 
+  const totalMultiStops = waypoints.filter(Boolean).length + (destinationId ? 1 : 0);
+
+  const renderStopOptions = () => (
+    <>
+      <optgroup label="Buildings & Facilities">
+        {mappedLocations.map((loc) => (
+          <option key={`loc-${loc.locationId}`} value={loc.locationId}>
+            {loc.officialName}
+          </option>
+        ))}
+      </optgroup>
+      {departments.length > 0 && (
+        <optgroup label="Departments">
+          {departments.map((d) => (
+            <option key={`dept-${d.departmentId}`} value={`dept:${d.departmentId}`}>
+              {d.shortName ? `${d.shortName} Dept — ${d.name}` : d.name}
+            </option>
+          ))}
+        </optgroup>
+      )}
+      {roomsList.length > 0 && (
+        <optgroup label="Classrooms, Labs & Offices">
+          {roomsList.slice(0, 45).map((rm) => (
+            <option key={`room-${rm.roomId}`} value={`room:${rm.roomId}`}>
+              {rm.roomNumber ? `${rm.roomNumber} · ` : ''}{rm.name}
+            </option>
+          ))}
+        </optgroup>
+      )}
+    </>
+  );
+
   return (
     <div className="pm-directions-panel">
-      <div className="pm-dir-header">
-        <Route size={18} />
-        <span>Pedestrian Directions (Dijkstra)</span>
-      </div>
-
-      <div className="pm-dir-inputs">
-        <div className="pm-dir-field">
-          <label>Starting Point</label>
-          <select
-            value={startMode === 'gps' ? '__gps__' : manualStartId}
-            onChange={(e) => {
-              if (e.target.value === '__gps__') {
-                setStartMode('gps');
-                onRequestGps?.();
-              } else {
-                setStartMode('manual');
-                setManualStartId(e.target.value);
-              }
-            }}
-          >
-            <option value="__gps__">
-              {userPosition
-                ? `Live GPS (${userPosition.latitude.toFixed(5)}, ${userPosition.longitude.toFixed(5)}, ±${userPosition.accuracy}m)`
-                : gpsStatus === 'denied' || gpsStatus === 'unavailable'
-                  ? 'Retry Live GPS Position (Blocked in Current Browser)'
-                  : 'Use Live GPS Position'}
-            </option>
-            {mappedLocations.map((loc) => (
-              <option key={loc.locationId} value={loc.locationId}>
-                {loc.officialName}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="pm-dir-swap-row">
-          <button
-            type="button"
-            className="pm-swap-btn"
-            title="Swap manual start and destination"
-            disabled={startMode === 'gps' || !destinationId}
-            onClick={() => {
-              const prevStart = manualStartId;
-              setManualStartId(destinationId);
-              setDestinationId(prevStart);
-            }}
-          >
-            <ArrowRightLeft size={14} /> Swap
-          </button>
-        </div>
-
-        {waypoints.map((wpId, idx) => (
-          <div key={`wp-${idx}`} className="pm-dir-field pm-wp-row">
-            <label>Stop {idx + 1} (Optional Waypoint)</label>
-            <div className="pm-wp-input-wrap">
-              <select
-                value={wpId}
-                onChange={(e) => onUpdateWaypoint?.(idx, e.target.value)}
+      {/* Ola / Uber Hybrid Pickup -> Stops -> Drop-off Card */}
+      <div className="pm-ride-card">
+        <div className="pm-ride-card-top">
+          <span className="pm-ride-heading">
+            <Route size={15} color="#1a73e8" /> Plan Campus Walk
+          </span>
+          <div className="pm-inline-row" style={{ gap: 6 }}>
+            {onOpenQrScanner && (
+              <button
+                type="button"
+                className="pm-ride-mini-btn"
+                onClick={onOpenQrScanner}
+                title="Scan a campus QR code to set your starting point"
               >
-                <option value="">Choose intermediate stop...</option>
+                <QrCode size={13} /> Scan QR Start
+              </button>
+            )}
+            <button
+              type="button"
+              className="pm-ride-mini-btn"
+              title="Swap manual start and destination"
+              disabled={startMode === 'gps' || !destinationId || String(destinationId).includes(':')}
+              onClick={() => {
+                const prevStart = manualStartId;
+                setManualStartId(destinationId);
+                setDestinationId(prevStart);
+              }}
+            >
+              <ArrowRightLeft size={13} /> Swap
+            </button>
+          </div>
+        </div>
+
+        <div className="pm-timeline-list">
+          {/* Pickup / Start */}
+          <div className="pm-timeline-row">
+            <span className="pm-tl-dot pickup" aria-hidden="true" />
+            <div className="pm-tl-field">
+              <label>Starting Point</label>
+              <select
+                value={startMode === 'gps' ? '__gps__' : manualStartId}
+                onChange={(e) => {
+                  if (e.target.value === '__gps__') {
+                    setStartMode('gps');
+                    onRequestGps?.();
+                  } else {
+                    setStartMode('manual');
+                    setManualStartId(e.target.value);
+                  }
+                }}
+              >
+                <option value="__gps__">
+                  {userPosition
+                    ? `Live GPS (±${userPosition.accuracy}m)`
+                    : gpsStatus === 'denied' || gpsStatus === 'unavailable'
+                      ? 'Retry Live GPS Position'
+                      : 'Use Live GPS Position'}
+                </option>
                 {mappedLocations.map((loc) => (
                   <option key={loc.locationId} value={loc.locationId}>
                     {loc.officialName}
                   </option>
                 ))}
               </select>
-              <button
-                type="button"
-                className="pm-icon-ghost"
-                title="Remove stop"
-                onClick={() => onRemoveWaypoint?.(idx)}
-              >
-                <Trash2 size={14} />
-              </button>
             </div>
           </div>
-        ))}
 
-        <div className="pm-dir-field">
-          <div className="pm-dir-label-row">
-            <label>Final Destination</label>
-            {waypoints.length < 3 && onAddWaypoint && (
-              <button type="button" className="pm-add-stop-link" onClick={onAddWaypoint}>
-                <Plus size={12} /> Add Stop
-              </button>
-            )}
+          {/* Intermediate Waypoints (Manual Order + Up/Down) */}
+          {waypoints.map((wpVal, idx) => (
+            <div key={`wp-${idx}`} className="pm-timeline-row">
+              <span className="pm-tl-dot stop" aria-hidden="true">{idx + 1}</span>
+              <div className="pm-tl-field">
+                <div className="pm-dir-label-row">
+                  <label>Stop {idx + 1} (Department / Building / Room)</label>
+                  <div className="pm-reorder-group">
+                    <button
+                      type="button"
+                      className="pm-reorder-btn"
+                      disabled={idx === 0}
+                      onClick={() => onMoveStop?.(idx, -1)}
+                      title="Move stop up"
+                      aria-label={`Move stop ${idx + 1} up`}
+                    >
+                      <ArrowUp size={12} />
+                    </button>
+                    <button
+                      type="button"
+                      className="pm-reorder-btn"
+                      onClick={() => onMoveStop?.(idx, 1)}
+                      title="Move stop down"
+                      aria-label={`Move stop ${idx + 1} down`}
+                    >
+                      <ArrowDown size={12} />
+                    </button>
+                    <button
+                      type="button"
+                      className="pm-reorder-btn danger"
+                      onClick={() => onRemoveWaypoint?.(idx)}
+                      title="Remove stop"
+                      aria-label={`Remove stop ${idx + 1}`}
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
+                </div>
+                <select
+                  value={wpVal}
+                  onChange={(e) => onUpdateWaypoint?.(idx, e.target.value)}
+                >
+                  <option value="">Choose stop building, department, or room...</option>
+                  {renderStopOptions()}
+                </select>
+              </div>
+            </div>
+          ))}
+
+          {/* Final Drop-off Destination */}
+          <div className="pm-timeline-row last">
+            <span className="pm-tl-dot drop" aria-hidden="true" />
+            <div className="pm-tl-field">
+              <div className="pm-dir-label-row">
+                <label>{waypoints.length > 0 ? `Stop ${waypoints.length + 1} (Final Destination)` : 'Where to?'}</label>
+                {waypoints.length > 0 && (
+                  <div className="pm-reorder-group">
+                    <button
+                      type="button"
+                      className="pm-reorder-btn"
+                      onClick={() => onMoveStop?.(waypoints.length, -1)}
+                      title="Move final destination up"
+                      aria-label="Move final destination up"
+                    >
+                      <ArrowUp size={12} />
+                    </button>
+                  </div>
+                )}
+              </div>
+              <select
+                value={destinationId}
+                onChange={(e) => {
+                  setDestinationId(e.target.value);
+                  onClearIndoorTarget?.();
+                }}
+              >
+                <option value="">Select destination building, department, or room...</option>
+                {renderStopOptions()}
+              </select>
+            </div>
           </div>
-          <select value={destinationId} onChange={(e) => {
-            setDestinationId(e.target.value);
-            onClearIndoorTarget?.();
-          }}>
-            <option value="">Select destination...</option>
-            {mappedLocations.map((loc) => (
-              <option key={loc.locationId} value={loc.locationId}>
-                {loc.officialName}
-              </option>
-            ))}
-          </select>
+        </div>
+
+        {/* Multi-Stop Add & Auto-Optimize Controls */}
+        <div className="pm-ride-footer-bar">
+          {waypoints.length < 4 && onAddWaypoint && (
+            <button type="button" className="pm-add-stop-link" onClick={onAddWaypoint}>
+              <Plus size={13} /> Add Stop
+            </button>
+          )}
+          {waypoints.length > 0 && onToggleOptimizeStopOrder && (
+            <label className="pm-optimize-toggle">
+              <input
+                type="checkbox"
+                checked={optimizeStopOrder}
+                onChange={(e) => onToggleOptimizeStopOrder(e.target.checked)}
+              />
+              <Sparkles size={12} color="#1a73e8" />
+              <span>Auto-Optimize Order</span>
+            </label>
+          )}
         </div>
 
         {indoorTargetLabel && (
@@ -188,7 +300,7 @@ export default function DirectionsPanel({
 
       {startMode === 'gps' && poorAccuracy && (
         <div className="pm-warning-box">
-          GPS accuracy is ±{userPosition.accuracy}m (weak or indoor signal). You may switch Starting Point to{' '}
+          GPS accuracy is ±{userPosition.accuracy}m (weak or indoor signal). Switch Starting Point to{' '}
           <strong>University Main Entrance (Main Gate)</strong> for exact routing.
         </div>
       )}
@@ -196,9 +308,9 @@ export default function DirectionsPanel({
       {offCampusInfo && (
         <div className="pm-offcampus-box">
           <div>
-            <strong>Off-Campus Detected ({offCampusInfo.distanceKm} km from Presidency Gate)</strong>
+            <strong>Off-Campus ({offCampusInfo.distanceKm} km from Presidency Gate)</strong>
             <small>
-              You are outside the Rajanukunte campus walking graph. Use external turn-by-turn directions to reach Main Gate, or switch Starting Point to Main Gate to preview campus paths.
+              Use external turn-by-turn directions to reach Main Gate, or switch Starting Point to Main Gate to preview campus paths.
             </small>
           </div>
           <div className="pm-inline-row" style={{ marginTop: 6, flexWrap: 'wrap' }}>
@@ -219,18 +331,22 @@ export default function DirectionsPanel({
         </div>
       )}
 
-      {/* Primary Step 1 CTA Right Below From/To */}
+      {/* Primary Step 1 CTA */}
       <button
         type="button"
-        className="pm-btn-primary full"
+        className="pm-btn-primary full pm-btn-pill-lg"
         disabled={!destinationId || calculating}
         onClick={onCalculateRoute}
       >
         <Navigation size={16} />
-        {calculating ? 'Computing Shortest Path...' : 'Calculate Shortest Route (Dijkstra)'}
+        {calculating
+          ? 'Calculating Shortest Path...'
+          : totalMultiStops > 1
+            ? `Calculate ${totalMultiStops}-Stop Route (Dijkstra)`
+            : 'Calculate Shortest Route (Dijkstra)'}
       </button>
 
-      {/* Collapsible Step 2 Options: Accessibility & Time-Based Crowd Relocation */}
+      {/* Collapsible Accessibility & Time-Based Crowd Options */}
       <div className="pm-acc-prefs">
         <button
           type="button"
@@ -301,7 +417,6 @@ export default function DirectionsPanel({
               </label>
             </div>
 
-            {/* Time-Window & Event Crowd Selector */}
             <div className="pm-crowd-slot-box">
               <div className="pm-crowd-slot-head">
                 <span>
@@ -370,12 +485,23 @@ export default function DirectionsPanel({
         </div>
       )}
 
+      {/* Ola / Uber Style Selected Route & Alternatives Summary */}
       {activeRoute && (
-        <div className="pm-route-summary">
+        <div className="pm-route-summary pm-ride-summary">
           {activeRoute.isProvisionalRoute && (
             <div className="pm-provisional-banner">
               <strong>PROVISIONAL — NOT VERIFIED</strong>
               <div>{activeRoute.provisionalWarning}</div>
+            </div>
+          )}
+
+          {activeRoute.optimizedOrderApplied && (
+            <div className="pm-opt-saved-banner">
+              <Sparkles size={14} />
+              <span>
+                Auto-Optimized Visit Order
+                {activeRoute.savedMeters > 0 ? ` — saved ${formatDistance(activeRoute.savedMeters)}` : ' (already optimal)'}
+              </span>
             </div>
           )}
 
@@ -398,10 +524,12 @@ export default function DirectionsPanel({
 
           {activeRoute.isMultiStop && activeRoute.legs?.length > 1 && (
             <div className="pm-multistop-legs">
-              <strong>Multi-Stop Legs ({activeRoute.legs.length})</strong>
+              <strong>Stop-by-Stop Legs ({activeRoute.legs.length})</strong>
               {activeRoute.legs.map((leg) => (
                 <div key={`leg-${leg.legIndex}`} className="pm-leg-row">
-                  <span>{leg.legIndex + 1}. {leg.fromName} → {leg.toName}</span>
+                  <span>
+                    <b className="pm-leg-badge">{leg.legIndex + 1}</b> {leg.fromName} → {leg.toName}
+                  </span>
                   <small>{formatDistance(leg.distanceMeters)} ({leg.estimatedMinutes} min)</small>
                 </div>
               ))}
@@ -411,7 +539,7 @@ export default function DirectionsPanel({
           {activeRoute.alternativeRoutes?.length > 1 && (
             <div className="pm-alt-routes-box">
               <div className="pm-alt-routes-head">
-                <Route size={13} /> Suggested Routes ({activeRoute.alternativeRoutes.length} Paths)
+                <Route size={13} /> Choose Path Option ({activeRoute.alternativeRoutes.length})
               </div>
               <div className="pm-alt-routes-list">
                 {activeRoute.alternativeRoutes.map((opt) => {
@@ -432,7 +560,7 @@ export default function DirectionsPanel({
                       <div className="pm-alt-meta">
                         <span>{formatDistance(opt.totalDistanceMeters)} (~{opt.estimatedMinutes} min)</span>
                         <span>
-                          {opt.deltaMeters > 0 ? `+${formatDistance(opt.deltaMeters)}` : 'Optimal'}
+                          {opt.deltaMeters > 0 ? `+${formatDistance(opt.deltaMeters)}` : 'Fastest'}
                           {opt.congestionWarnings?.length > 0
                             ? ` • ${opt.congestionWarnings.length} busy`
                             : ' • Clear'}
@@ -476,7 +604,7 @@ export default function DirectionsPanel({
             <div className="pm-crowd-relocated-banner">
               <strong>Crowd-Relocated Alternate Route ({activeRoute.crowdContext?.label})</strong>
               <div>
-                Bypassed {activeRoute.crowdRelocation.avoidedCrowdedEdges.length} congested walkway segment(s)
+                Bypassed {activeRoute.crowdRelocation.avoidedCrowdedEdges.length} congested segment(s)
                 {activeRoute.crowdRelocation.detourMeters > 0
                   ? ` (+${activeRoute.crowdRelocation.detourMeters} m alternate detour vs baseline).`
                   : ' with minimal extra distance.'}
@@ -487,7 +615,7 @@ export default function DirectionsPanel({
           {activeRoute.congestionWarnings?.length > 0 && (
             <div className="pm-warning-box">
               <div>
-                {activeRoute.crowdContext?.label || 'Schedule'} crowd / congestion along{' '}
+                {activeRoute.crowdContext?.label || 'Schedule'} crowd along{' '}
                 {activeRoute.congestionWarnings.length} segment(s):{' '}
                 {activeRoute.congestionWarnings
                   .slice(0, 2)
@@ -501,7 +629,7 @@ export default function DirectionsPanel({
                   style={{ marginTop: 6 }}
                   onClick={onRelocateAvoidCrowds}
                 >
-                  Relocate Route Away From Crowds
+                  Relocate Away From Crowds
                 </button>
               )}
             </div>
@@ -509,7 +637,7 @@ export default function DirectionsPanel({
 
           <div className="pm-route-actions">
             <button type="button" className="pm-btn-go" onClick={onStartNavigation}>
-              <Play size={16} /> Start Navigation
+              <Play size={16} /> Start Walk
             </button>
             {onTogglePreview && (
               <button
@@ -529,7 +657,7 @@ export default function DirectionsPanel({
                 onClick={() => onLogRouteWalk(activeRoute)}
                 title="Add this route's steps to your daily walking goal"
               >
-                <Footprints size={15} /> Log Walk
+                <Footprints size={15} /> Log
               </button>
             )}
             <button type="button" className="pm-btn-outline" onClick={onClearRoute}>

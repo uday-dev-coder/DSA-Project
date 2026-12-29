@@ -80,7 +80,8 @@ router.post('/multi-route', async (req, res) => {
       startLabel,
       stops = [],
       preferences = {},
-      timeSlot = null
+      timeSlot = null,
+      optimizeOrder = false
     } = req.body || {};
 
     const execution = await executeMultiStopRoute({
@@ -89,7 +90,8 @@ router.post('/multi-route', async (req, res) => {
       startLabel,
       stops,
       preferences,
-      timeSlot
+      timeSlot,
+      optimizeOrder: Boolean(optimizeOrder)
     });
 
     if (!execution.ok) {

@@ -38,6 +38,7 @@ export default function DestinationCard({
   const [uploadMsg, setUploadMsg] = useState('');
   const [uploading, setUploading] = useState(false);
   const [showQrCard, setShowQrCard] = useState(false);
+  const [qrMode, setQrMode] = useState('destination'); // 'destination' | 'start'
   const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
@@ -212,25 +213,51 @@ export default function DestinationCard({
         {showQrCard && (
           <div className="pm-qr-share-card">
             <img
-              src={buildQrSvgDataUri(buildCampusShareUrl({ locationId: loc.locationId }))}
+              src={buildQrSvgDataUri(
+                qrMode === 'start'
+                  ? buildCampusShareUrl({ startLocationId: loc.locationId })
+                  : buildCampusShareUrl({ locationId: loc.locationId })
+              )}
               alt={`QR Code for ${loc.officialName}`}
               className="pm-qr-img"
             />
             <div className="pm-qr-info">
-              <strong>Campus Deep-Link QR</strong>
-              <small>Scan or share to jump straight to {loc.officialName}.</small>
+              <div className="pm-qr-mode-pills">
+                <button
+                  type="button"
+                  className={qrMode === 'destination' ? 'active' : ''}
+                  onClick={() => setQrMode('destination')}
+                >
+                  Destination QR
+                </button>
+                <button
+                  type="button"
+                  className={qrMode === 'start' ? 'active' : ''}
+                  onClick={() => setQrMode('start')}
+                >
+                  Start-Here QR
+                </button>
+              </div>
+              <small>
+                {qrMode === 'start'
+                  ? `Wall QR: sets ${loc.officialName} as Starting Point.`
+                  : `Share QR: opens ${loc.officialName} directly.`}
+              </small>
               <button
                 type="button"
                 className="pm-btn-sm-primary"
                 onClick={() => {
-                  const url = buildCampusShareUrl({ locationId: loc.locationId });
+                  const url =
+                    qrMode === 'start'
+                      ? buildCampusShareUrl({ startLocationId: loc.locationId })
+                      : buildCampusShareUrl({ locationId: loc.locationId });
                   navigator.clipboard?.writeText(url).then(() => {
                     setCopiedLink(true);
                     setTimeout(() => setCopiedLink(false), 2200);
                   }).catch(() => {});
                 }}
               >
-                <Copy size={13} /> {copiedLink ? 'Link Copied!' : 'Copy Share URL'}
+                <Copy size={13} /> {copiedLink ? 'Link Copied!' : 'Copy QR Link'}
               </button>
             </div>
           </div>

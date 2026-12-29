@@ -1,10 +1,11 @@
 import crypto from 'crypto';
-import { Building, Floor, GraphNode, Location, Pathway, Room, Faculty } from '../models/index.js';
-import { computeAlternativeRoutes } from '../routing/dijkstra.js';
+import { Building, Department, Floor, GraphNode, Location, Pathway, Room, Faculty } from '../models/index.js';
+import { computeAlternativeRoutes, computeDijkstraRoute } from '../routing/dijkstra.js';
 import { buildCrowdAdvisory } from './crowdAdvisor.js';
 
 export async function resolveRouteDestination({
   destinationLocationId,
+  destinationDepartmentId,
   destinationNodeId,
   destinationRoomId,
   destinationFacultyId,
@@ -18,6 +19,15 @@ export async function resolveRouteDestination({
   let resolvedLabel = destinationNodeId || null;
   let isProvisionalRoute = false;
   let provisionalWarning = '';
+
+  if (destinationDepartmentId && !destinationLocationId && !destinationRoomId && !destinationFacultyId) {
+    const dept = await Department.findOne({ departmentId: destinationDepartmentId }).lean();
+    if (!dept) {
+      return { status: 404, error: 'Department not found.' };
+    }
+    destinationLocationId = dept.buildingLocationId;
+    resolvedLabel = `${dept.shortName ? `${dept.shortName} Dept` : dept.name}`;
+  }
 
   if (destinationFacultyId) {
     targetFaculty = await Faculty.findOne({ facultyId: destinationFacultyId }).lean();
@@ -170,6 +180,7 @@ export async function executeCampusRoute({
   startCoordinates,
   startLabel,
   destinationLocationId,
+  destinationDepartmentId,
   destinationNodeId,
   destinationRoomId,
   destinationFacultyId,
@@ -179,6 +190,7 @@ export async function executeCampusRoute({
 }) {
   const resolved = await resolveRouteDestination({
     destinationLocationId,
+    destinationDepartmentId,
     destinationNodeId,
     destinationRoomId,
     destinationFacultyId,
@@ -341,7 +353,32 @@ export async function executeCampusRoute({
 }
 
 /**
- * Multi-stop shortest path: stitches consecutive verified Dijkstra legs cleanly.
+ * Generate all permutations of [0..n-1] for exact TSP optimization (n <= 5 -> max 120 perms).
+ */
+function buildPermutations(n) {
+  const results = [];
+  const used = new Array(n).fill(false);
+  const cur = [];
+  const backtrack = () => {
+    if (cur.length === n) {
+      results.push([...cur]);
+      return;
+    }
+    for (let i = 0; i < n; i++) {
+      if (used[i]) continue;
+      used[i] = true;
+      cur.push(i);
+      backtrack();
+      cur.pop();
+      used[i] = false;
+    }
+  };
+  backtrack();
+  return results;
+}
+
+/**
+ * Multi-stop shortest path: supports manual order or automatic TSP route optimization over Dijkstra distances.
  */
 export async function executeMultiStopRoute({
   startLocationId,
@@ -349,7 +386,8 @@ export async function executeMultiStopRoute({
   startLabel,
   stops = [],
   preferences = {},
-  timeSlot = null
+  timeSlot = null,
+  optimizeOrder = false
 }) {
   if (!Array.isArray(stops) || stops.length === 0) {
     return { ok: false, status: 400, error: 'Provide at least 1 stop in stops[].' };
@@ -358,7 +396,129 @@ export async function executeMultiStopRoute({
     return { ok: false, status: 400, error: 'Multi-stop navigation supports up to 5 stops per trip.' };
   }
 
+  let effectiveStops = [...stops];
+  let optimizedOrderApplied = false;
+  let savedMeters = 0;
+
+  if (optimizeOrder && effectiveStops.length >= 2) {
+    // Resolve start + each stop once, compute pairwise Dijkstra weights, pick globally shortest order
+    const [nodesList, pathways, allLocations] = await Promise.all([
+      GraphNode.find({}).lean(),
+      Pathway.find({}).lean(),
+      Location.find({}).lean()
+    ]);
+    const advisory = buildCrowdAdvisory({
+      timeSlot: timeSlot || preferences?.timeSlot || 'auto',
+      pathways,
+      locations: allLocations
+    });
+
+    let originArg = null;
+    if (startLocationId) {
+      const sLoc = allLocations.find((l) => l.locationId === startLocationId);
+      if (sLoc && sLoc.latitude != null && sLoc.longitude != null) {
+        originArg = sLoc.entranceCoordinates?.graphNodeId
+          ? { nodeId: sLoc.entranceCoordinates.graphNodeId, label: sLoc.officialName }
+          : { latitude: sLoc.latitude, longitude: sLoc.longitude, label: sLoc.officialName };
+      }
+    } else if (startCoordinates?.latitude != null && startCoordinates?.longitude != null) {
+      originArg = {
+        latitude: startCoordinates.latitude,
+        longitude: startCoordinates.longitude,
+        label: startLabel || 'Start'
+      };
+    }
+
+    const resolvedStops = [];
+    let allResolved = Boolean(originArg);
+    for (const st of effectiveStops) {
+      const res = await resolveRouteDestination({
+        destinationLocationId: st.destinationLocationId,
+        destinationDepartmentId: st.destinationDepartmentId,
+        destinationNodeId: st.destinationNodeId,
+        destinationRoomId: st.destinationRoomId,
+        destinationFacultyId: st.destinationFacultyId,
+        allowProvisionalDemo: Boolean(st.allowProvisionalDemo)
+      });
+      if (res.error) {
+        allResolved = false;
+        break;
+      }
+      resolvedStops.push({ stop: st, resolved: res });
+    }
+
+    if (allResolved) {
+      const n = resolvedStops.length;
+      const fromStart = new Array(n).fill(Infinity);
+      const pairDist = Array.from({ length: n }, () => new Array(n).fill(Infinity));
+
+      for (let j = 0; j < n; j++) {
+        const dRes = computeDijkstraRoute({
+          nodesList,
+          pathways,
+          source: originArg,
+          destination: resolvedStops[j].resolved.destArg,
+          preferences,
+          crowdPenalties: advisory.penaltyMap
+        });
+        if (dRes.ok) fromStart[j] = dRes.totalDistanceMeters;
+      }
+
+      for (let i = 0; i < n; i++) {
+        const rI = resolvedStops[i].resolved;
+        const srcI =
+          rI.destArg?.nodeId
+            ? { nodeId: rI.destArg.nodeId, label: rI.destArg.label }
+            : rI.destLocation?.entranceCoordinates?.graphNodeId
+              ? { nodeId: rI.destLocation.entranceCoordinates.graphNodeId, label: rI.destLocation.officialName }
+              : rI.destArg;
+        for (let j = 0; j < n; j++) {
+          if (i === j) continue;
+          const dRes = computeDijkstraRoute({
+            nodesList,
+            pathways,
+            source: srcI,
+            destination: resolvedStops[j].resolved.destArg,
+            preferences,
+            crowdPenalties: advisory.penaltyMap
+          });
+          if (dRes.ok) pairDist[i][j] = dRes.totalDistanceMeters;
+        }
+      }
+
+      const evalPerm = (perm) => {
+        let sum = fromStart[perm[0]];
+        for (let k = 0; k < perm.length - 1; k++) {
+          sum += pairDist[perm[k]][perm[k + 1]];
+        }
+        return sum;
+      };
+
+      const identityPerm = Array.from({ length: n }, (_, i) => i);
+      const originalDist = evalPerm(identityPerm);
+      let bestPerm = identityPerm;
+      let bestDist = originalDist;
+
+      for (const perm of buildPermutations(n)) {
+        const d = evalPerm(perm);
+        if (d < bestDist) {
+          bestDist = d;
+          bestPerm = perm;
+        }
+      }
+
+      if (Number.isFinite(bestDist) && bestDist <= originalDist) {
+        effectiveStops = bestPerm.map((idx) => stops[idx]);
+        optimizedOrderApplied = true;
+        if (Number.isFinite(originalDist)) {
+          savedMeters = Math.max(0, Math.round(originalDist - bestDist));
+        }
+      }
+    }
+  }
+
   const legs = [];
+  const stopsMeta = [];
   const mergedCoordinates = [];
   const mergedOutdoorCoordinates = [];
   const mergedInstructions = [];
@@ -380,14 +540,15 @@ export async function executeMultiStopRoute({
   let lastPayload = null;
   let firstStartSnapMeters = 0;
 
-  for (let i = 0; i < stops.length; i++) {
-    const stop = stops[i] || {};
+  for (let i = 0; i < effectiveStops.length; i++) {
+    const stop = effectiveStops[i] || {};
     const legExec = await executeCampusRoute({
       startLocationId: curStartLocationId,
       startNodeId: curStartNodeId,
       startCoordinates: curStartCoordinates,
       startLabel: curStartLabel,
       destinationLocationId: stop.destinationLocationId,
+      destinationDepartmentId: stop.destinationDepartmentId,
       destinationNodeId: stop.destinationNodeId,
       destinationRoomId: stop.destinationRoomId,
       destinationFacultyId: stop.destinationFacultyId,
@@ -441,7 +602,7 @@ export async function executeMultiStopRoute({
       }
     }
 
-    const stopTag = stops.length > 1 ? `[Stop ${i + 1}/${stops.length}: ${legExec.destLabel}] ` : '';
+    const stopTag = effectiveStops.length > 1 ? `[Stop ${i + 1}/${effectiveStops.length}: ${legExec.destLabel}] ` : '';
     for (const step of rp.instructions || []) {
       mergedInstructions.push({
         ...step,
@@ -450,6 +611,26 @@ export async function executeMultiStopRoute({
         instruction: `${stopTag}${step.instruction}`
       });
     }
+
+    const endCoord =
+      rp.destination?.latitude != null && rp.destination?.longitude != null
+        ? [rp.destination.latitude, rp.destination.longitude]
+        : rp.outdoorCoordinates?.[rp.outdoorCoordinates.length - 1] ||
+          rp.coordinates?.[rp.coordinates.length - 1] ||
+          null;
+
+    stopsMeta.push({
+      stopNumber: i + 1,
+      label: legExec.destLabel,
+      locationId: rp.destination?.locationId || null,
+      departmentId: stop.destinationDepartmentId || null,
+      roomId: stop.destinationRoomId || null,
+      latitude: endCoord?.[0] ?? null,
+      longitude: endCoord?.[1] ?? null,
+      fromPreviousMeters: rp.totalDistanceMeters,
+      estimatedMinutes: rp.estimatedMinutes,
+      isMultiLevel: Boolean(rp.isMultiLevel)
+    });
 
     legs.push({
       legIndex: i,
@@ -488,9 +669,12 @@ export async function executeMultiStopRoute({
     routePayload: {
       sessionId: `mnav_${crypto.randomBytes(8).toString('hex')}`,
       ok: true,
-      algorithm: stops.length > 1 ? 'Dijkstra (Multi-Stop)' : 'Dijkstra',
-      isMultiStop: stops.length > 1,
-      stopCount: stops.length,
+      algorithm: effectiveStops.length > 1 ? 'Dijkstra (Multi-Stop)' : 'Dijkstra',
+      isMultiStop: effectiveStops.length > 1,
+      stopCount: effectiveStops.length,
+      optimizedOrderApplied,
+      savedMeters,
+      stopsMeta,
       legs,
       destination: lastPayload?.destination || null,
       targetRoom: lastPayload?.targetRoom || null,
@@ -506,7 +690,7 @@ export async function executeMultiStopRoute({
       crowdContext: lastPayload?.crowdContext || null,
       crowdRelocation: lastPayload?.crowdRelocation || { enabled: Boolean(preferences.avoidCrowds), relocated: false, avoidedCrowdedEdges: [], detourMeters: 0 },
       congestionWarnings: mergedCongestionWarnings,
-      alternativeRoutes: stops.length === 1 ? lastPayload?.alternativeRoutes || [] : [],
+      alternativeRoutes: effectiveStops.length === 1 ? lastPayload?.alternativeRoutes || [] : [],
       coordinates: mergedCoordinates,
       outdoorCoordinates: mergedOutdoorCoordinates,
       instructions: mergedInstructions,

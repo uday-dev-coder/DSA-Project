@@ -4,6 +4,7 @@ import crypto from 'crypto';
 import rateLimit from 'express-rate-limit';
 import {
   CampusSurveyRecord,
+  Department,
   GraphNode,
   Location,
   NavigationSession,
@@ -378,6 +379,88 @@ router.put('/survey/records/:id/approve', requireRole('admin'), async (req, res)
     res.json({ record: rec, message: 'Survey record approved and applied to verified campus database.' });
   } catch (err) {
     res.status(400).json({ error: err.message });
+  }
+});
+
+// GET /api/admin/departments — list all campus departments
+router.get('/departments', requireRole('admin', 'surveyor'), async (_req, res) => {
+  try {
+    const departments = await Department.find({}).sort({ name: 1 }).lean();
+    res.json({ count: departments.length, departments });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// POST /api/admin/departments — add new department
+router.post('/departments', requireRole('admin'), async (req, res) => {
+  try {
+    const { departmentId, name, shortName, schoolName, buildingLocationId, floor, roomInfo, aliases } = req.body || {};
+    if (!name || !schoolName || !buildingLocationId) {
+      return res.status(400).json({ error: 'name, schoolName, and buildingLocationId are required.' });
+    }
+    const cleanId =
+      (departmentId && String(departmentId).trim()) ||
+      `dept_${String(shortName || name).toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+    const created = await Department.create({
+      departmentId: cleanId,
+      name: String(name).trim(),
+      shortName: String(shortName || '').trim(),
+      schoolName: String(schoolName).trim(),
+      buildingLocationId: String(buildingLocationId).trim(),
+      floor: floor || 'Pending verification',
+      roomInfo: roomInfo || '',
+      aliases: Array.isArray(aliases)
+        ? aliases
+        : typeof aliases === 'string'
+          ? aliases.split(',').map((s) => s.trim()).filter(Boolean)
+          : [],
+      provenance: {
+        source: `Admin (${req.user.username})`,
+        verificationStatus: 'Verified',
+        lastVerifiedAt: new Date(),
+        verificationMethod: 'Admin Dashboard Entry'
+      }
+    });
+    broadcastCampusEvent('location:updated', { action: 'department_created', department: created });
+    res.status(201).json({ department: created });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// PUT /api/admin/departments/:id — edit department
+router.put('/departments/:id', requireRole('admin'), async (req, res) => {
+  try {
+    const dept = await Department.findOne({ departmentId: req.params.id });
+    if (!dept) return res.status(404).json({ error: 'Department not found.' });
+    const fields = ['name', 'shortName', 'schoolName', 'buildingLocationId', 'floor', 'roomInfo'];
+    for (const f of fields) {
+      if (req.body?.[f] !== undefined) dept[f] = req.body[f];
+    }
+    if (req.body?.aliases !== undefined) {
+      dept.aliases = Array.isArray(req.body.aliases)
+        ? req.body.aliases
+        : String(req.body.aliases).split(',').map((s) => s.trim()).filter(Boolean);
+    }
+    dept.provenance.lastVerifiedAt = new Date();
+    await dept.save();
+    broadcastCampusEvent('location:updated', { action: 'department_updated', department: dept });
+    res.json({ department: dept });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// DELETE /api/admin/departments/:id — delete department
+router.delete('/departments/:id', requireRole('admin'), async (req, res) => {
+  try {
+    const deleted = await Department.findOneAndDelete({ departmentId: req.params.id });
+    if (!deleted) return res.status(404).json({ error: 'Department not found.' });
+    broadcastCampusEvent('location:updated', { action: 'department_deleted', departmentId: req.params.id });
+    res.json({ success: true, departmentId: req.params.id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
