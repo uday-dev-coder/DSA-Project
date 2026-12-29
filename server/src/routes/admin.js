@@ -42,12 +42,12 @@ router.post('/login', loginLimiter, async (req, res) => {
 
     const user = await User.findOne({ username: String(username).trim() });
     if (!user || !['admin', 'surveyor'].includes(user.role)) {
-      return res.status(401).json({ error: 'Invalid administrator credentials.' });
+      return res.status(401).json({ error: 'Invalid admin or surveyor credentials.' });
     }
 
     const valid = await bcrypt.compare(rawInput, user.passwordHash);
     if (!valid) {
-      return res.status(401).json({ error: 'Invalid administrator credentials.' });
+      return res.status(401).json({ error: 'Invalid admin or surveyor credentials.' });
     }
 
     user.lastLoginAt = new Date();

@@ -181,12 +181,57 @@ export async function ensureOfficialPhotos() {
   return { inserted: missing.length };
 }
 
+export async function ensureStaffUsers() {
+  const accounts = [
+    {
+      username: (process.env.ADMIN_USERNAME || 'admin').trim(),
+      password: process.env.ADMIN_PASSWORD,
+      role: 'admin',
+      email: 'admin@presidencyuniversity.in',
+      displayName: 'Campus GIS Administrator'
+    },
+    {
+      username: (process.env.SURVEYOR_USERNAME || 'surveyor').trim(),
+      password: process.env.SURVEYOR_PASSWORD,
+      role: 'surveyor',
+      email: 'surveyor@presidencyuniversity.in',
+      displayName: 'Campus Field Surveyor'
+    }
+  ];
+
+  let synced = 0;
+  for (const acct of accounts) {
+    if (!acct.username || !acct.password) continue;
+    const existing = await User.findOne({ username: acct.username });
+    if (!existing) {
+      await User.create({
+        username: acct.username,
+        email: acct.email,
+        passwordHash: await bcrypt.hash(acct.password, 10),
+        role: acct.role,
+        displayName: acct.displayName
+      });
+      synced += 1;
+    } else {
+      const passwordMatches = await bcrypt.compare(acct.password, existing.passwordHash);
+      if (!passwordMatches || existing.role !== acct.role) {
+        existing.passwordHash = await bcrypt.hash(acct.password, 10);
+        existing.role = acct.role;
+        if (!existing.displayName) existing.displayName = acct.displayName;
+        await existing.save();
+        synced += 1;
+      }
+    }
+  }
+  return { synced };
+}
+
 export async function seedIfEmpty({ force = false } = {}) {
   const existingLocations = await Location.countDocuments();
   const existingBuildings = await Building.countDocuments();
   const existingFaculty = await Faculty.countDocuments();
   if (existingLocations > 0 && existingBuildings > 0 && existingFaculty > 0 && !force) {
-    await Promise.all([ensureDemoUsers(), ensureOfficialPhotos()]);
+    await Promise.all([ensureDemoUsers(), ensureOfficialPhotos(), ensureStaffUsers()]);
     return { seeded: false, reason: 'Database already populated' };
   }
 
@@ -233,38 +278,7 @@ export async function seedIfEmpty({ force = false } = {}) {
     await Faculty.updateOne({ facultyId: vf.facultyId }, { $set: fields });
   }
 
-  // Seed admin and surveyor accounts from environment variables (never hardcoded in production)
-  const isProd = process.env.NODE_ENV === 'production';
-  const adminUser = process.env.ADMIN_USERNAME || (isProd ? null : 'admin');
-  const adminPass = process.env.ADMIN_PASSWORD;
-  if (adminUser && adminPass) {
-    const existingAdmin = await User.findOne({ username: adminUser });
-    if (!existingAdmin) {
-      await User.create({
-        username: adminUser,
-        email: 'admin@presidencyuniversity.in',
-        passwordHash: await bcrypt.hash(adminPass, 10),
-        role: 'admin',
-        displayName: 'Campus GIS Administrator'
-      });
-    }
-  }
-
-  const surveyorUser = process.env.SURVEYOR_USERNAME || (isProd ? null : 'surveyor');
-  const surveyorPass = process.env.SURVEYOR_PASSWORD;
-  if (surveyorUser && surveyorPass) {
-    const existingSurveyor = await User.findOne({ username: surveyorUser });
-    if (!existingSurveyor) {
-      await User.create({
-        username: surveyorUser,
-        email: 'surveyor@presidencyuniversity.in',
-        passwordHash: await bcrypt.hash(surveyorPass, 10),
-        role: 'surveyor',
-        displayName: 'Campus Field Surveyor'
-      });
-    }
-  }
-
+  await ensureStaffUsers();
   await ensureDemoUsers();
 
   return {

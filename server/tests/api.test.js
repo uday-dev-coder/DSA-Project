@@ -901,3 +901,28 @@ test('GET /api/locations/:id serves verified official campus photographs across 
     assert.equal(body.photos[0].verificationStatus, 'Approved');
   }
 });
+
+test('Surveyor login succeeds and ensureStaffUsers syncs env passwords even on populated DB', async () => {
+  const { ensureStaffUsers } = await import('../src/seed/seedDatabase.js');
+  const origSurveyorPass = process.env.SURVEYOR_PASSWORD;
+  try {
+    process.env.SURVEYOR_PASSWORD = 'temp-sync-surveyor-pass';
+    const syncRes = await ensureStaffUsers();
+    assert.ok(syncRes.synced >= 1);
+
+    const loginRes = await fetch(`${baseUrl}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: process.env.SURVEYOR_USERNAME || 'surveyor',
+        password: 'temp-sync-surveyor-pass'
+      })
+    });
+    assert.equal(loginRes.status, 200);
+    const body = await loginRes.json();
+    assert.equal(body.user?.role, 'surveyor');
+  } finally {
+    process.env.SURVEYOR_PASSWORD = origSurveyorPass;
+    await ensureStaffUsers();
+  }
+});
