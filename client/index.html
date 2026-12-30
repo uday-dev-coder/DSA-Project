@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1a73e8" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" href="/presidency-logo.png" />
+    <link rel="apple-touch-icon" href="/presidency-logo.png" />
     <title>Presidency Maps — Presidency University Smart Campus Navigation</title>
     <meta
       name="description"
@@ -19,7 +20,25 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#0b1b3a 0%,#102a5c 55%,#1a4088 100%);color:#ffffff;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;text-align:center;"
+      >
+        <div>
+          <img
+            src="/presidency-logo.png"
+            alt="Presidency University Official Emblem"
+            style="width:116px;height:116px;border-radius:999px;object-fit:cover;border:3px solid rgba(255,255,255,0.85);box-shadow:0 16px 40px rgba(0,0,0,0.35);background:#0d2148;"
+          />
+          <h1 style="margin:18px 0 6px;font-size:26px;font-weight:800;letter-spacing:-0.02em;">
+            Welcome to Presidency
+          </h1>
+          <p style="margin:0;font-size:13.5px;color:#dbeafe;">
+            Presidency University, Bengaluru &bull; Loading Presidency Maps...
+          </p>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

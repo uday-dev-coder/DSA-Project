@@ -37,6 +37,7 @@ import TurnByTurnHUD from './components/navigation/TurnByTurnHUD.jsx';
 import CampusChatbot from './components/chat/CampusChatbot.jsx';
 import DailyStepTracker from './components/steps/DailyStepTracker.jsx';
 import WalkingAvatar from './components/avatar/WalkingAvatar.jsx';
+import WelcomeLoader from './components/common/WelcomeLoader.jsx';
 import { CAMPUS_CENTER, formatDistance, formatTimeAgo } from './utils/mapConfig.js';
 import { io as ioClient } from 'socket.io-client';
 
@@ -102,6 +103,9 @@ export default function App() {
   const [adminSession, setAdminSession] = useState(null);
   const [campusUser, setCampusUser] = useState(null); // null => Visitor (no auth required); object => Student/Faculty
   const [currentPage, setCurrentPage] = useState(() => resolvePageFromPath(window.location.pathname));
+  const [initialCampusLoaded, setInitialCampusLoaded] = useState(false);
+  const [minSplashDone, setMinSplashDone] = useState(false);
+  const [welcomePhase, setWelcomePhase] = useState('visible'); // 'visible' | 'exiting' | 'done'
   const [stepSummary, setStepSummary] = useState(() => loadVisitorStepSummary());
   const prevGpsCoordRef = useRef(null);
   const gpsAccumDistRef = useRef(0);
@@ -300,8 +304,35 @@ export default function App() {
       setRoomsList(rmRes.rooms || []);
     } catch (err) {
       showToast(`Failed to load campus data: ${err.message}`, 'error');
+    } finally {
+      setInitialCampusLoaded(true);
     }
   }, [showToast]);
+
+  const dismissWelcome = useCallback(() => {
+    setWelcomePhase((prev) => (prev === 'done' ? 'done' : 'exiting'));
+  }, []);
+
+  useEffect(() => {
+    const minTimer = setTimeout(() => setMinSplashDone(true), 1650);
+    const maxTimer = setTimeout(() => setInitialCampusLoaded(true), 4500);
+    return () => {
+      clearTimeout(minTimer);
+      clearTimeout(maxTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (welcomePhase === 'visible' && initialCampusLoaded && minSplashDone) {
+      setWelcomePhase('exiting');
+    }
+  }, [welcomePhase, initialCampusLoaded, minSplashDone]);
+
+  useEffect(() => {
+    if (welcomePhase !== 'exiting') return undefined;
+    const hideTimer = setTimeout(() => setWelcomePhase('done'), 380);
+    return () => clearTimeout(hideTimer);
+  }, [welcomePhase]);
 
   useEffect(() => {
     loadCampusData();
@@ -1216,9 +1247,18 @@ export default function App() {
 
   const destinationLocation = locations.find((l) => l.locationId === destinationId) || selectedLocation;
 
+  const welcomeOverlay =
+    welcomePhase !== 'done' ? (
+      <WelcomeLoader
+        isExiting={welcomePhase === 'exiting'}
+        isReady={initialCampusLoaded}
+        onSkip={dismissWelcome}
+      />
+    ) : null;
+
   if (currentPage === 'admin' || currentPage === 'surveyor') {
     return (
-      <Suspense fallback={<div className="pm-page-loader">Loading Admin &amp; Field Survey Console...</div>}>
+      <Suspense fallback={<WelcomeLoader isReady={false} />}>
         <AdminDashboard
           isOpen
           fullPage
@@ -1283,13 +1323,14 @@ export default function App() {
           }}
         />
         {toast && <div className={`pm-toast ${toast.tone}`}>{toast.text}</div>}
+        {welcomeOverlay}
       </Suspense>
     );
   }
 
   if (currentPage === 'login') {
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<WelcomeLoader isReady={false} />}>
         <LoginPage
           campusUser={campusUser}
           onLoginSuccess={(user) => {
@@ -1372,6 +1413,7 @@ export default function App() {
           activeRoute={activeRoute}
           isLoginPage={true}
         />
+        {welcomeOverlay}
       </Suspense>
     );
   }
@@ -2419,6 +2461,7 @@ export default function App() {
           isLoginPage={false}
         />
       )}
+      {welcomeOverlay}
     </div>
   );
 }

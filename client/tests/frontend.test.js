@@ -162,3 +162,19 @@ test('Dedicated full-page Admin & Field Surveyor portal routes (/admin & /survey
   assert.ok(adminSrc.includes('Upload Verified Building Photo'));
   assert.ok(cssSrc.includes('.pm-admin-rail'));
 });
+
+test('Presidency University welcome splash loader displays official logo and Welcome to Presidency message', () => {
+  const indexSrc = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf-8');
+  const loaderSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'common', 'WelcomeLoader.jsx'), 'utf-8');
+  const appSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'App.jsx'), 'utf-8');
+  const cssSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'main.css'), 'utf-8');
+  const logoExists = fs.existsSync(path.join(__dirname, '..', 'public', 'presidency-logo.png'));
+
+  assert.equal(logoExists, true);
+  assert.ok(indexSrc.includes('/presidency-logo.png'));
+  assert.ok(indexSrc.includes('Welcome to Presidency'));
+  assert.ok(loaderSrc.includes('/presidency-logo.png'));
+  assert.ok(loaderSrc.includes('Welcome to Presidency'));
+  assert.ok(appSrc.includes('WelcomeLoader'));
+  assert.ok(cssSrc.includes('.pm-welcome-loader'));
+});

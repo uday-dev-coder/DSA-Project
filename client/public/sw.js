@@ -1,5 +1,5 @@
-const CACHE_NAME = 'presidency-maps-v2';
-const STATIC_ASSETS = ['/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'presidency-maps-v3';
+const STATIC_ASSETS = ['/manifest.webmanifest', '/icon.svg', '/presidency-logo.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -32,6 +32,8 @@ self.addEventListener('fetch', (event) => {
     request.mode === 'navigate' ||
     url.pathname === '/' ||
     url.pathname === '/login' ||
+    url.pathname === '/admin' ||
+    url.pathname === '/surveyor' ||
     url.pathname.endsWith('.html');
 
   if (isNavigation) {

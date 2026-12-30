@@ -5782,3 +5782,193 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   PRESIDENCY UNIVERSITY WELCOME SPLASH LOADER
+   ========================================================= */
+.pm-welcome-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(250, 204, 21, 0.14), transparent 42%),
+    linear-gradient(135deg, #0b1b3a 0%, #102a5c 52%, #1a4088 100%);
+  color: #ffffff;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+
+.pm-welcome-loader.exiting {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.pm-welcome-card {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 28px 30px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 28px 64px rgba(5, 12, 32, 0.45);
+  backdrop-filter: blur(14px);
+}
+
+.pm-welcome-logo-stage {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.pm-welcome-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.pm-welcome-ring-outer {
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: #facc15;
+  border-right-color: #60a5fa;
+  animation: pmWelcomeSpin 1.45s linear infinite;
+}
+
+.pm-welcome-ring-inner {
+  inset: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-bottom-color: #ffffff;
+  animation: pmWelcomeSpinReverse 2.1s linear infinite;
+}
+
+.pm-welcome-logo-wrap {
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #0d2148;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pmWelcomePulse 2.4s ease-in-out infinite;
+}
+
+.pm-welcome-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pm-welcome-title {
+  margin: 0 0 6px;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: clamp(23px, 5vw, 29px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pm-welcome-subtitle {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #dbeafe;
+}
+
+.pm-welcome-progress {
+  width: 100%;
+  max-width: 260px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.pm-welcome-progress-bar {
+  display: block;
+  width: 48%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #60a5fa, #facc15, #ffffff);
+  animation: pmWelcomeIndeterminate 1.25s ease-in-out infinite;
+}
+
+.pm-welcome-progress-bar.ready {
+  width: 100%;
+  animation: none;
+  transition: width 0.25s ease;
+}
+
+.pm-welcome-status {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: #bfdbfe;
+  min-height: 18px;
+}
+
+.pm-welcome-skip {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.pm-welcome-skip:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+@keyframes pmWelcomeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pmWelcomeSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pmWelcomePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes pmWelcomeIndeterminate {
+  0% {
+    transform: translateX(-105%);
+  }
+  100% {
+    transform: translateX(225%);
+  }
+}
