@@ -215,18 +215,20 @@ function encodeQrMatrix(text) {
     up = !up;
   }
 
-  // Write format info (mask 0, ECC L)
+  // Write format info (mask 0, ECC L) — MSB (bit 14) -> LSB (bit 0)
   const fmt = computeFormatBits(0);
   for (let i = 0; i < 15; i++) {
-    const bit = (fmt >> i) & 1;
+    const bit = (fmt >> (14 - i)) & 1;
+    // Copy 1 (around top-left finder)
     if (i < 6) mat[8][i] = bit;
-    else if (i < 8) mat[8][i + 1] = bit;
-    else mat[8][size - 15 + i] = bit;
-
-    if (i < 7) mat[size - 1 - i][8] = bit;
+    else if (i === 6) mat[8][7] = bit;
     else if (i === 7) mat[8][8] = bit;
     else if (i === 8) mat[7][8] = bit;
     else mat[14 - i][8] = bit;
+
+    // Copy 2 (bottom-left vertical + top-right horizontal)
+    if (i < 7) mat[size - 1 - i][8] = bit;
+    else mat[8][size - 15 + i] = bit;
   }
 
   return mat;
