@@ -176,5 +176,6 @@ test('Presidency University welcome splash loader displays official logo and Wel
   assert.ok(loaderSrc.includes('/presidency-logo.png'));
   assert.ok(loaderSrc.includes('Welcome to Presidency'));
   assert.ok(appSrc.includes('WelcomeLoader'));
+  assert.ok(appSrc.includes('10000'));
   assert.ok(cssSrc.includes('.pm-welcome-loader'));
 });

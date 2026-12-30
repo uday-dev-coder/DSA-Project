@@ -314,8 +314,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const minTimer = setTimeout(() => setMinSplashDone(true), 1650);
-    const maxTimer = setTimeout(() => setInitialCampusLoaded(true), 4500);
+    const minTimer = setTimeout(() => setMinSplashDone(true), 10000);
+    const maxTimer = setTimeout(() => setInitialCampusLoaded(true), 10000);
     return () => {
       clearTimeout(minTimer);
       clearTimeout(maxTimer);
